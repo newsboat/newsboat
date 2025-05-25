@@ -32,43 +32,34 @@ public:
 	/// \brief Reloads given feed.
 	///
 	/// Reloads the feed at position \a pos in the feeds list (as kept by
-	/// feedscontainer). Only updates status bar if \a unattended is false.
-	void reload(unsigned int pos, bool unattended = false)
+	/// feedscontainer).
+	void reload(unsigned int pos)
 	{
 		CurlHandle easyHandle;
-		reload(pos, easyHandle, false, unattended);
+		reload(pos, easyHandle, false);
 	}
 
 	/// \brief Reloads all feeds, spawning threads as necessary.
 	///
-	/// Only updates status bar if \a unattended is false. The number of
-	/// threads spawned is controlled by the user via reload-threads
-	/// setting.
-	void reload_all(bool unattended = false);
+	/// The number of threads spawned is controlled by the user via
+	/// reload-threads setting.
+	void reload_all();
 
 private:
 	/// \brief Reloads all feeds with given indexes in feedlist.
-	///
-	/// Only updates status bar if \a unattended is false.
-	void reload_indexes(const std::vector<unsigned int>& indexes,
-		bool unattended = false);
+	void reload_indexes(const std::vector<unsigned int>& indexes);
 
-	void reload_indexes_impl(std::vector<unsigned int> indexes,
-		bool unattended);
+	void reload_indexes_impl(std::vector<unsigned int> indexes);
 
 	/// \brief Reloads given feed.
 	///
 	/// Reloads the feed at position \a pos in the feeds list (as kept by
 	/// feedscontainer). \a show_progress specifies if a progress indicator
 	/// (`[<progress>/<total_feeds>]`) should be included when updating the status
-	/// message (at the bottom of the screen). Status messages are only shown
-	/// if \a unattended is false. All network requests are made through
-	/// \a easyhandle. If the handle is not provided, this method creates
+	/// message (at the bottom of the screen). All network requests are made
+	/// through \a easyhandle. If the handle is not provided, this method creates
 	/// a temporary handle which is destroyed before returning from it.
-	void reload(unsigned int pos,
-		CurlHandle& easyhandle,
-		bool show_progress,
-		bool unattended);
+	void reload(unsigned int pos, CurlHandle& easyhandle, bool show_progress);
 
 	/// \brief Notify in various ways that there are new unread feeds or
 	/// articles.
