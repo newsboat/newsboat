@@ -11,6 +11,10 @@ for this release also includes TK
 ### Deprecated
 ### Removed
 ### Fixed
+
+- `-x`/`--execute` with an unknown command returned a successfull exit code
+  (Dennis van der Schagt)
+
 ### Security
 
 

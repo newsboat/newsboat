@@ -64,10 +64,7 @@ bool Reloader::trylock_reload_mutex()
 	return false;
 }
 
-void Reloader::reload(unsigned int pos,
-	CurlHandle& easyhandle,
-	bool show_progress,
-	bool unattended)
+void Reloader::reload(unsigned int pos, CurlHandle& easyhandle, bool show_progress)
 {
 	ScopeMeasure sm("Reloader::reload");
 	LOG(Level::DEBUG, "Reloader::reload: pos = %u", pos);
@@ -83,16 +80,13 @@ void Reloader::reload(unsigned int pos,
 		}
 
 		std::string errmsg;
-		std::shared_ptr<AutoDiscardMessage> message_lifetime;
-		if (!unattended) {
-			const std::string progress = show_progress ?
-				strprintf::fmt("(%u/%u) ", ++reload_progress, reload_progress_max) :
-				"";
-			message_lifetime = ctrl.get_view()->get_statusline().show_message_until_finished(
-					strprintf::fmt(_("%sLoading %s..."),
-						progress,
-						utils::censor_url(oldfeed->rssurl())));
-		}
+		const std::string progress = show_progress ?
+			strprintf::fmt("(%u/%u) ", ++reload_progress, reload_progress_max) :
+			"";
+		auto message_lifetime = ctrl.get_view()->get_statusline().show_message_until_finished(
+				strprintf::fmt(_("%sLoading %s..."),
+					progress,
+					utils::censor_url(oldfeed->rssurl())));
 
 		const bool ignore_dl =
 			(cfg.get_configvalue("ignore-mode") == "download");
@@ -116,8 +110,7 @@ void Reloader::reload(unsigned int pos,
 			std::shared_ptr<RssFeed> newfeed = parser.parse(feed);
 			sm.stopover("start replacing feed");
 			if (newfeed != nullptr) {
-				ctrl.replace_feed(
-					*oldfeed, *newfeed, pos, unattended);
+				ctrl.replace_feed(*oldfeed, *newfeed, pos);
 				if (newfeed->total_item_count() == 0) {
 					LOG(Level::DEBUG,
 						"Reloader::reload: feed is empty");
@@ -192,7 +185,7 @@ void Reloader::partition_reload_to_threads(
 	}
 }
 
-void Reloader::reload_all(bool unattended)
+void Reloader::reload_all()
 {
 	ScopeMeasure sm("Reloader::reload_all");
 
@@ -208,7 +201,7 @@ void Reloader::reload_all(bool unattended)
 	for (unsigned int i = 0; i < num_feeds; ++i) {
 		v.push_back(i);
 	}
-	reload_indexes_impl(v, unattended);
+	reload_indexes_impl(v);
 
 	// refresh query feeds (update and sort)
 	LOG(Level::DEBUG, "Reloader::reload_all: refresh query feeds");
@@ -230,7 +223,7 @@ void Reloader::reload_all(bool unattended)
 	notify_reload_finished(unread_feeds, unread_articles);
 }
 
-void Reloader::reload_indexes_impl(std::vector<unsigned int> indexes, bool unattended)
+void Reloader::reload_indexes_impl(std::vector<unsigned int> indexes)
 {
 	auto extract = [](std::string& s, const std::string& url) {
 		size_t p = url.find("//");
@@ -265,12 +258,12 @@ void Reloader::reload_indexes_impl(std::vector<unsigned int> indexes, bool unatt
 			LOG(Level::DEBUG,
 				"Reloader::reload_indexes_impl: reloading feed #%u",
 				feed_index);
-			reload(feed_index, easyhandle, true, unattended);
+			reload(feed_index, easyhandle, true);
 		}
 	}, indexes.size());
 }
 
-void Reloader::reload_indexes(const std::vector<unsigned int>& indexes, bool unattended)
+void Reloader::reload_indexes(const std::vector<unsigned int>& indexes)
 {
 	ScopeMeasure m1("Reloader::reload_indexes");
 	const auto unread_feeds =
@@ -278,7 +271,7 @@ void Reloader::reload_indexes(const std::vector<unsigned int>& indexes, bool una
 	const auto unread_articles =
 		ctrl.get_feedcontainer().unread_item_count();
 
-	reload_indexes_impl(indexes, unattended);
+	reload_indexes_impl(indexes);
 
 	notify_reload_finished(unread_feeds, unread_articles);
 }
