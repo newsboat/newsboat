@@ -655,19 +655,6 @@ void utils::set_common_curl_options(CurlHandle& handle, ConfigContainer& cfg)
 	}
 }
 
-std::string utils::get_content(xmlNode* node)
-{
-	std::string retval;
-	if (node) {
-		xmlChar* content = xmlNodeGetContent(node);
-		if (content) {
-			retval = (const char*)content;
-			xmlFree(content);
-		}
-	}
-	return retval;
-}
-
 std::string utils::get_basename(const std::string& url)
 {
 	return std::string(utils::bridged::get_basename(url));

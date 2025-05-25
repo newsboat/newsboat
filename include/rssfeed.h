@@ -109,12 +109,6 @@ public:
 		}
 		items_.erase(begin, end);
 	}
-	void erase_item(std::vector<std::shared_ptr<RssItem>>::iterator pos)
-	{
-		items_guid_map.erase((*pos)->guid());
-		items_.erase(pos);
-	}
-
 	std::shared_ptr<RssItem> get_item_by_guid(const std::string& guid);
 	std::shared_ptr<RssItem> get_item_by_guid_unlocked(
 		const std::string& guid);
