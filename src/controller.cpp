@@ -880,20 +880,8 @@ void Controller::edit_urls_file()
 	std::string cmdline = strprintf::fmt("%s \"%s\"",
 			editor,
 			utils::replace_all(configpaths.url_file().to_locale_string(), "\"", "\\\""));
-	edit_urls_file(cmdline);
+	v->edit_urls_file(cmdline);
 
-}
-
-void Controller::edit_urls_file(const std::string& cmdline)
-{
-	v->push_empty_formaction();
-	Stfl::reset();
-	utils::run_interactively(cmdline, "Controller::edit_urls_file");
-	v->drop_queued_input();
-
-	v->pop_current_formaction();
-
-	reload_urls_file();
 }
 
 Filepath Controller::get_urls_file()
