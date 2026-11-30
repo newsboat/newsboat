@@ -2,6 +2,7 @@
 
 #include <cinttypes>
 #include <limits>
+#include <utility>
 
 #include "3rd-party/catch.hpp"
 
@@ -234,6 +235,22 @@ TEST_CASE("strprintf::fmt() formats arguments that share a string", "[strprintf]
 
 	const auto prefix = std::string_view(input).substr(0, 5);
 	REQUIRE(strprintf::fmt("%s / %s", prefix, input) == "hello / hello world");
+}
+
+TEST_CASE("strprintf::fmt() formats a string passed as both an lvalue and an rvalue",
+	"[strprintf]")
+{
+	std::string input = "hello world";
+
+	SECTION("lvalue first") {
+		REQUIRE(strprintf::fmt("%s / %s", input, std::move(input)) ==
+			"hello world / hello world");
+	}
+
+	SECTION("rvalue first") {
+		REQUIRE(strprintf::fmt("%s / %s", std::move(input), input) ==
+			"hello world / hello world");
+	}
 }
 
 TEST_CASE("strprintf::fmt() works fine with 2MB format string", "[strprintf]")
