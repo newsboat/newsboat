@@ -97,7 +97,9 @@ std::string fmt(std::string_view format,
 	const std::string& argument,
 	Args&& ... args)
 {
-	return fmt(format, argument.c_str(), std::forward<Args>(args)...);
+	// A later argument can refer to the same string. Keep our own buffer.
+	const auto copy = argument;
+	return fmt(format, copy.c_str(), std::forward<Args>(args)...);
 }
 
 template<typename... Args>
@@ -105,7 +107,8 @@ std::string fmt(std::string_view format,
 	std::string_view argument,
 	Args&& ... args)
 {
-	return fmt(format, argument.data(), std::forward<Args>(args)...);
+	const std::string copy(argument);
+	return fmt(format, copy.c_str(), std::forward<Args>(args)...);
 }
 
 template<typename... Args>
@@ -113,7 +116,7 @@ std::string fmt(std::string_view format,
 	const std::string* argument,
 	Args&& ... args)
 {
-	return fmt(format, argument->c_str(), std::forward<Args>(args)...);
+	return fmt(format, *argument, std::forward<Args>(args)...);
 }
 
 template<typename... Args>
@@ -121,7 +124,8 @@ std::string fmt(std::string_view format,
 	const Filepath& argument,
 	Args&& ... args)
 {
-	return fmt(format, argument.display(), std::forward<Args>(args)...);
+	const auto path = argument.display();
+	return fmt(format, path.c_str(), std::forward<Args>(args)...);
 }
 
 namespace detail {
