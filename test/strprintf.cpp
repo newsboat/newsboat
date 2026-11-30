@@ -226,6 +226,16 @@ TEST_CASE("strprintf::fmt() formats std::string*", "[strprintf]")
 	REQUIRE(strprintf::fmt("%-15s", input) == "Hello, world!  ");
 }
 
+TEST_CASE("strprintf::fmt() formats arguments that share a string", "[strprintf]")
+{
+	std::string input = "hello world";
+	REQUIRE(strprintf::fmt("%s / %s", input, input) == "hello world / hello world");
+	REQUIRE(strprintf::fmt("%s / %s", &input, input) == "hello world / hello world");
+
+	const auto prefix = std::string_view(input).substr(0, 5);
+	REQUIRE(strprintf::fmt("%s / %s", prefix, input) == "hello / hello world");
+}
+
 TEST_CASE("strprintf::fmt() works fine with 2MB format string", "[strprintf]")
 {
 	const auto spacer = std::string(1024 * 1024, ' ');
@@ -236,6 +246,7 @@ TEST_CASE("strprintf::fmt() works fine with 2MB format string", "[strprintf]")
 
 TEST_CASE("strprintf::fmt() formats Filepath", "[strprintf]")
 {
-	const auto input = "/run/shm/"_path;
+	auto input = "/run/shm/"_path;
 	REQUIRE(strprintf::fmt("%s", input) == "/run/shm/");
+	REQUIRE(strprintf::fmt("%s %s", input, input) == "/run/shm/ /run/shm/");
 }
