@@ -23,6 +23,17 @@ TEST_CASE("strprintf::fmt()", "[strprintf]")
 		long_input_without_formats);
 }
 
+TEST_CASE("strprintf::fmt() formats mixed trailing arguments", "[strprintf]")
+{
+	const std::string word = "newsboat";
+	const auto prefix = std::string_view(word).substr(0, 4);
+	const auto formatted_null = strprintf::fmt("%p", static_cast<const void*>(nullptr));
+
+	REQUIRE(strprintf::fmt("%u %s %s %s %s %.1f %p", 1U, word.c_str(), word,
+			prefix, "/tmp"_path, 2.5f, nullptr) ==
+		"1 newsboat newsboat news /tmp 2.5 " + formatted_null);
+}
+
 TEST_CASE("strprintf::split_format()", "[strprintf]")
 {
 	std::string first, rest;
