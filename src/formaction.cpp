@@ -21,7 +21,7 @@ namespace newsboat {
 History FormAction::searchhistory;
 History FormAction::cmdlinehistory;
 
-FormAction::FormAction(View& vv, std::string formstr, ConfigContainer* cfg)
+FormAction::FormAction(View& vv, std::string formstr, ConfigContainer& cfg)
 	: v(vv)
 	, cfg(cfg)
 	, f(formstr)
@@ -34,13 +34,13 @@ FormAction::FormAction(View& vv, std::string formstr, ConfigContainer* cfg)
 	, qna_history(nullptr)
 	, tab_count(0)
 {
-	if (cfg->get_configvalue_as_bool("show-keymap-hint") == false) {
+	if (cfg.get_configvalue_as_bool("show-keymap-hint") == false) {
 		set_value("showhint", "0");
 	}
-	if (cfg->get_configvalue_as_bool("show-title-bar") == false) {
+	if (cfg.get_configvalue_as_bool("show-title-bar") == false) {
 		set_value("showtitle", "0");
 	}
-	if (cfg->get_configvalue_as_bool("swap-title-and-hints") ==
+	if (cfg.get_configvalue_as_bool("swap-title-and-hints") ==
 		true) {
 		std::string hints = f.dump("hints", "", 0);
 		std::string title = f.dump("title", "", 0);
@@ -176,7 +176,7 @@ bool FormAction::process_op(Operation op,
 			if (args.size() == 2) {
 				const std::string key = args.at(0);
 				const std::string value = args.at(1);
-				cfg->set_configvalue(key, value);
+				cfg.set_configvalue(key, value);
 				set_redraw(true);
 				return true;
 			}
@@ -238,7 +238,7 @@ std::vector<std::string> FormAction::get_suggestions(
 						variable_fragment = tokens[1];
 					}
 					variable_suggestions =
-						cfg->get_suggestions(
+						cfg.get_suggestions(
 							variable_fragment);
 					for (const auto& suggestion :
 						variable_suggestions) {
@@ -292,7 +292,6 @@ void FormAction::handle_cmdline(const std::string& cmdline)
 	 */
 	constexpr auto delimiters = " \t=";
 	const auto command = FormAction::parse_command(cmdline, delimiters);
-	assert(cfg != nullptr);
 	handle_parsed_command(command);
 }
 
@@ -304,12 +303,12 @@ void FormAction::handle_set(const std::vector<std::string>& args)
 		}
 		v.get_statusline().show_message(strprintf::fmt("  %s=%s",
 				args[0],
-				utils::quote_if_necessary(cfg->get_configvalue(args[0]))));
+				utils::quote_if_necessary(cfg.get_configvalue(args[0]))));
 	} else if (args.size() == 2) {
 		std::string value = ConfigParser::evaluate_backticks(args[1]);
 		utils::trim_end(value);
 		const auto& key = args[0];
-		const auto result = cfg->set_configvalue(key, value);
+		const auto result = cfg.set_configvalue(key, value);
 		if (!result) {
 			v.get_statusline().show_error(strprintf::fmt(_("error setting '%s' to '%s': %s"),
 					key,
@@ -408,10 +407,10 @@ bool FormAction::handle_list_operations(ListWidget& list, Operation op)
 {
 	switch (op) {
 	case OP_SK_UP:
-		list.move_up(cfg->get_configvalue_as_bool("wrap-scroll"));
+		list.move_up(cfg.get_configvalue_as_bool("wrap-scroll"));
 		break;
 	case OP_SK_DOWN:
-		list.move_down(cfg->get_configvalue_as_bool("wrap-scroll"));
+		list.move_down(cfg.get_configvalue_as_bool("wrap-scroll"));
 		break;
 	case OP_SK_HOME:
 		list.move_to_first();
@@ -420,16 +419,16 @@ bool FormAction::handle_list_operations(ListWidget& list, Operation op)
 		list.move_to_last();
 		break;
 	case OP_SK_PGUP:
-		list.move_page_up(cfg->get_configvalue_as_bool("wrap-scroll"));
+		list.move_page_up(cfg.get_configvalue_as_bool("wrap-scroll"));
 		break;
 	case OP_SK_PGDOWN:
-		list.move_page_down(cfg->get_configvalue_as_bool("wrap-scroll"));
+		list.move_page_down(cfg.get_configvalue_as_bool("wrap-scroll"));
 		break;
 	case OP_SK_HALF_PAGE_UP:
-		list.scroll_halfpage_up(cfg->get_configvalue_as_bool("wrap-scroll"));
+		list.scroll_halfpage_up(cfg.get_configvalue_as_bool("wrap-scroll"));
 		break;
 	case OP_SK_HALF_PAGE_DOWN:
-		list.scroll_halfpage_down(cfg->get_configvalue_as_bool("wrap-scroll"));
+		list.scroll_halfpage_down(cfg.get_configvalue_as_bool("wrap-scroll"));
 		break;
 	default:
 		report_unhandled_operation(op);
@@ -476,13 +475,13 @@ bool FormAction::handle_single_argument_set(std::string argument)
 {
 	if (argument.size() >= 1 && argument.back() == '!') {
 		argument.pop_back();
-		cfg->toggle(argument);
+		cfg.toggle(argument);
 		set_redraw(true);
 		return true;
 	}
 	if (argument.size() >= 1 && argument.back() == '&') {
 		argument.pop_back();
-		cfg->reset_to_default(argument);
+		cfg.reset_to_default(argument);
 		set_redraw(true);
 		return true;
 	}
@@ -717,7 +716,7 @@ void FormAction::start_bookmark_qna(const std::string& default_title,
 		default_feed_title);
 	std::vector<QnaPair> prompts;
 
-	bool is_bm_autopilot = cfg->get_configvalue_as_bool("bookmark-autopilot");
+	bool is_bm_autopilot = cfg.get_configvalue_as_bool("bookmark-autopilot");
 	prompts.push_back(QnaPair(_("URL: "), default_url));
 	// call the function to figure out title from url only if the default_title is no good
 	if (default_title.empty()) {
@@ -852,9 +851,9 @@ std::string FormAction::bookmark(const std::string& url,
 	const std::string& description,
 	const std::string& feed_title)
 {
-	std::string bookmark_cmd = cfg->get_configvalue("bookmark-cmd");
+	std::string bookmark_cmd = cfg.get_configvalue("bookmark-cmd");
 	bool is_interactive =
-		cfg->get_configvalue_as_bool("bookmark-interactive");
+		cfg.get_configvalue_as_bool("bookmark-interactive");
 	if (bookmark_cmd.length() > 0) {
 		std::string cmdline = strprintf::fmt("%s '%s' '%s' '%s' '%s'",
 				bookmark_cmd,

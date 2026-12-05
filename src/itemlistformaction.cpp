@@ -31,7 +31,7 @@ ItemListFormAction::ItemListFormAction(View& vv,
 	std::string formstr,
 	Cache* cc,
 	FilterContainer& f,
-	ConfigContainer* cfg,
+	ConfigContainer& cfg,
 	RegexManager& r)
 	: ListFormAction(vv, Dialog::ArticleList, formstr, "items", cfg, r)
 	, old_itempos(-1)
@@ -102,7 +102,7 @@ bool ItemListFormAction::process_operation(Operation op,
 	}
 	break;
 	case OP_DELETE_ALL: {
-		if (!cfg->get_configvalue_as_bool("confirm-delete-all-articles") ||
+		if (!cfg.get_configvalue_as_bool("confirm-delete-all-articles") ||
 			v.confirm(_("Do you really want to delete all articles (y:Yes n:No)? "),
 				_("yn")) == *_("y")) {
 			ScopeMeasure m1("OP_DELETE_ALL");
@@ -144,7 +144,7 @@ bool ItemListFormAction::process_operation(Operation op,
 		auto item = visible_items[itempos].first;
 		item->set_unread(false);
 		v.get_ctrl().mark_article_read(item->guid(), true);
-		if (cfg->get_configvalue_as_bool("openbrowser-and-mark-jumps-to-next-unread")) {
+		if (cfg.get_configvalue_as_bool("openbrowser-and-mark-jumps-to-next-unread")) {
 			std::vector<std::string> args;
 			process_operation(OP_NEXTUNREAD, args);
 		} else {
@@ -260,11 +260,11 @@ bool ItemListFormAction::process_operation(Operation op,
 						_("Error while toggling read flag: %s"),
 						e.what()));
 			}
-			if (cfg->get_configvalue_as_bool(
+			if (cfg.get_configvalue_as_bool(
 					"toggleitemread-jumps-to-next-unread")) {
 				std::vector<std::string> args;
 				process_operation(OP_NEXTUNREAD, args);
-			} else if (cfg->get_configvalue_as_bool(
+			} else if (cfg.get_configvalue_as_bool(
 					"toggleitemread-jumps-to-next")) {
 				if (itempos < visible_items.size() - 1) {
 					list.set_position(itempos + 1);
@@ -277,7 +277,7 @@ bool ItemListFormAction::process_operation(Operation op,
 	case OP_SHOWURLS:
 		if (!visible_items.empty()) {
 			if (itempos < visible_items.size()) {
-				const auto urlviewer = cfg->get_configvalue_as_filepath("external-url-viewer");
+				const auto urlviewer = cfg.get_configvalue_as_filepath("external-url-viewer");
 				if (urlviewer == Filepath{}) {
 					Links links;
 					std::vector<std::pair<LineType, std::string>> lines;
@@ -513,7 +513,7 @@ bool ItemListFormAction::process_operation(Operation op,
 		}
 		break;
 	case OP_MARKFEEDREAD:
-		if (!cfg->get_configvalue_as_bool(
+		if (!cfg.get_configvalue_as_bool(
 				"confirm-mark-feed-read") ||
 			v.confirm(_("Do you really want to mark this feed as read (y:Yes n:No)? "),
 				_("yn")) == *_("y")) {
@@ -543,12 +543,12 @@ bool ItemListFormAction::process_operation(Operation op,
 						item.first->set_unread_nowrite_notify(false, notify);
 					}
 				}
-				if (cfg->get_configvalue_as_bool("markfeedread-jumps-to-next-unread")) {
+				if (cfg.get_configvalue_as_bool("markfeedread-jumps-to-next-unread")) {
 					std::vector<std::string> args;
 					process_operation(OP_NEXTUNREAD, args);
 				} else { // reposition to first/last item
 					std::string sortorder =
-						cfg->get_configvalue("article-sort-order");
+						cfg.get_configvalue("article-sort-order");
 
 					if (sortorder == "date-desc") {
 						LOG(Level::DEBUG,
@@ -586,7 +586,7 @@ bool ItemListFormAction::process_operation(Operation op,
 						true);
 				}
 			}
-			if (!cfg->get_configvalue_as_bool(
+			if (!cfg.get_configvalue_as_bool(
 					"show-read-articles")) {
 				list.set_position(0);
 			}
@@ -597,10 +597,10 @@ bool ItemListFormAction::process_operation(Operation op,
 	case OP_TOGGLESHOWREAD:
 		LOG(Level::DEBUG,
 			"ItemListFormAction: toggling show-read-articles");
-		if (cfg->get_configvalue_as_bool("show-read-articles")) {
-			cfg->set_configvalue("show-read-articles", "no");
+		if (cfg.get_configvalue_as_bool("show-read-articles")) {
+			cfg.set_configvalue("show-read-articles", "no");
 		} else {
-			cfg->set_configvalue("show-read-articles", "yes");
+			cfg.set_configvalue("show-read-articles", "yes");
 		}
 		store_selection();
 		invalidate_list();
@@ -775,20 +775,20 @@ bool ItemListFormAction::process_operation(Operation op,
 		}
 
 		if (c == input_options.at(0)) {
-			cfg->set_configvalue("article-sort-order", "date-asc");
+			cfg.set_configvalue("article-sort-order", "date-asc");
 		} else if (c == input_options.at(1)) {
-			cfg->set_configvalue("article-sort-order", "title-asc");
+			cfg.set_configvalue("article-sort-order", "title-asc");
 		} else if (c == input_options.at(2)) {
-			cfg->set_configvalue("article-sort-order", "flags-asc");
+			cfg.set_configvalue("article-sort-order", "flags-asc");
 		} else if (c == input_options.at(3)) {
-			cfg->set_configvalue(
+			cfg.set_configvalue(
 				"article-sort-order", "author-asc");
 		} else if (c == input_options.at(4)) {
-			cfg->set_configvalue("article-sort-order", "link-asc");
+			cfg.set_configvalue("article-sort-order", "link-asc");
 		} else if (c == input_options.at(5)) {
-			cfg->set_configvalue("article-sort-order", "guid-asc");
+			cfg.set_configvalue("article-sort-order", "guid-asc");
 		} else if (c == input_options.at(6)) {
-			cfg->set_configvalue("article-sort-order", "random");
+			cfg.set_configvalue("article-sort-order", "random");
 		}
 	}
 	break;
@@ -813,22 +813,22 @@ bool ItemListFormAction::process_operation(Operation op,
 		}
 
 		if (c == input_options.at(0)) {
-			cfg->set_configvalue("article-sort-order", "date-desc");
+			cfg.set_configvalue("article-sort-order", "date-desc");
 		} else if (c == input_options.at(1)) {
-			cfg->set_configvalue(
+			cfg.set_configvalue(
 				"article-sort-order", "title-desc");
 		} else if (c == input_options.at(2)) {
-			cfg->set_configvalue(
+			cfg.set_configvalue(
 				"article-sort-order", "flags-desc");
 		} else if (c == input_options.at(3)) {
-			cfg->set_configvalue(
+			cfg.set_configvalue(
 				"article-sort-order", "author-desc");
 		} else if (c == input_options.at(4)) {
-			cfg->set_configvalue("article-sort-order", "link-desc");
+			cfg.set_configvalue("article-sort-order", "link-desc");
 		} else if (c == input_options.at(5)) {
-			cfg->set_configvalue("article-sort-order", "guid-desc");
+			cfg.set_configvalue("article-sort-order", "guid-desc");
 		} else if (c == input_options.at(6)) {
-			cfg->set_configvalue("article-sort-order", "random");
+			cfg.set_configvalue("article-sort-order", "random");
 		}
 	}
 	break;
@@ -1010,7 +1010,7 @@ void ItemListFormAction::do_update_visible_items()
 	 * (if applicable) whether an items matches the currently active filter.
 	 */
 
-	bool show_read = cfg->get_configvalue_as_bool("show-read-articles");
+	bool show_read = cfg.get_configvalue_as_bool("show-read-articles");
 
 	unsigned int i = 0;
 	for (const auto& item : items) {
@@ -1054,9 +1054,9 @@ void ItemListFormAction::do_update_visible_items()
 
 void ItemListFormAction::draw_items()
 {
-	auto datetime_format = cfg->get_configvalue("datetime-format");
+	auto datetime_format = cfg.get_configvalue("datetime-format");
 	auto itemlist_format =
-		cfg->get_configvalue("articlelist-format");
+		cfg.get_configvalue("articlelist-format");
 
 	auto render_line = [this, itemlist_format, datetime_format](std::uint32_t line,
 	std::uint32_t width) -> StflRichText {
@@ -1079,7 +1079,7 @@ void ItemListFormAction::prepare()
 
 	std::lock_guard<std::mutex> mtx(redraw_mtx);
 
-	const auto sort_strategy = cfg->get_article_sort_strategy();
+	const auto sort_strategy = cfg.get_article_sort_strategy();
 	if (!old_sort_strategy || sort_strategy != *old_sort_strategy) {
 		feed->sort(sort_strategy);
 		old_sort_strategy = sort_strategy;
@@ -1094,7 +1094,7 @@ void ItemListFormAction::prepare()
 		return;
 	}
 
-	if (cfg->get_configvalue_as_bool("mark-as-read-on-hover")) {
+	if (cfg.get_configvalue_as_bool("mark-as-read-on-hover")) {
 		if (!visible_items.empty()) {
 			const unsigned int itempos = list.get_position();
 			if (visible_items[itempos].first->unread()) {
@@ -1219,7 +1219,7 @@ void ItemListFormAction::init()
 	invalidate_list();
 	do_update_visible_items();
 	draw_items();
-	if (cfg->get_configvalue_as_bool("goto-first-unread")) {
+	if (cfg.get_configvalue_as_bool("goto-first-unread")) {
 		jump_to_next_unread_item(true);
 	}
 
@@ -1263,7 +1263,7 @@ void ItemListFormAction::set_head(const std::string& s,
 
 	const unsigned int width = utils::to_u(f.get("title:w"));
 	set_title(fmt.do_format(
-			cfg->get_configvalue("articlelist-title-format"),
+			cfg.get_configvalue("articlelist-title-format"),
 			width));
 }
 
@@ -1451,7 +1451,7 @@ void ItemListFormAction::restore_selected_position()
 	// this fix.
 	const unsigned int itempos = list.get_position();
 	if ((old_itempos != -1) && itempos > (unsigned int)old_itempos &&
-		!cfg->get_configvalue_as_bool("show-read-articles")) {
+		!cfg.get_configvalue_as_bool("show-read-articles")) {
 		list.set_position(old_itempos);
 		old_itempos = -1; // Reset
 	}

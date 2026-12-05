@@ -9,7 +9,7 @@ namespace newsboat {
 
 class HelpFormAction : public FormAction {
 public:
-	HelpFormAction(View&, std::string formstr, ConfigContainer* cfg, Dialog ctx);
+	HelpFormAction(View&, std::string formstr, ConfigContainer& cfg, Dialog ctx);
 	~HelpFormAction() override = default;
 	void prepare() override;
 	void init() override;

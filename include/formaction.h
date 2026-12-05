@@ -59,7 +59,7 @@ enum class QnaFinishAction {
 
 class FormAction {
 public:
-	FormAction(View&, std::string formstr, ConfigContainer* cfg);
+	FormAction(View&, std::string formstr, ConfigContainer& cfg);
 	virtual ~FormAction() = default;
 	virtual void prepare() = 0;
 	virtual void init() = 0;
@@ -163,7 +163,7 @@ protected:
 	bool handle_textview_operations(TextviewWidget& textview, Operation op);
 
 	View& v;
-	ConfigContainer* cfg;
+	ConfigContainer& cfg;
 	Stfl::Form f;
 	bool do_redraw;
 

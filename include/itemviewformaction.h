@@ -20,7 +20,7 @@ public:
 		std::shared_ptr<ItemListFormAction> il,
 		std::string formstr,
 		Cache* cc,
-		ConfigContainer* cfg,
+		ConfigContainer& cfg,
 		RegexManager& r);
 	~ItemViewFormAction() override = default;
 	void prepare() override;

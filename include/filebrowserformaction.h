@@ -20,7 +20,7 @@ public:
 		FileSelection,
 		DirectorySelection,
 	};
-	FileBrowserFormAction(View&, std::string formstr, ConfigContainer* cfg, Variant variant);
+	FileBrowserFormAction(View&, std::string formstr, ConfigContainer& cfg, Variant variant);
 	~FileBrowserFormAction() override = default;
 	void prepare() override;
 	void init() override;

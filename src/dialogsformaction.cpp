@@ -14,7 +14,7 @@ namespace newsboat {
 
 DialogsFormAction::DialogsFormAction(View& vv,
 	std::string formstr,
-	ConfigContainer* cfg, RegexManager& r)
+	ConfigContainer& cfg, RegexManager& r)
 	: ListFormAction(vv, Dialog::DialogList, formstr, "dialogs", cfg, r)
 {
 }
@@ -54,7 +54,7 @@ void DialogsFormAction::update_heading()
 {
 
 	const unsigned int width = list.get_width();
-	const std::string title_format = cfg->get_configvalue("dialogs-title-format");
+	const std::string title_format = cfg.get_configvalue("dialogs-title-format");
 	FmtStrFormatter fmt;
 	fmt.register_fmt('N', PROGRAM_NAME);
 	fmt.register_fmt('V', utils::program_version());
@@ -92,10 +92,10 @@ bool DialogsFormAction::process_operation(Operation op,
 	}
 	break;
 	case OP_PREV:
-		list.move_up(cfg->get_configvalue_as_bool("wrap-scroll"));
+		list.move_up(cfg.get_configvalue_as_bool("wrap-scroll"));
 		break;
 	case OP_NEXT:
-		list.move_down(cfg->get_configvalue_as_bool("wrap-scroll"));
+		list.move_down(cfg.get_configvalue_as_bool("wrap-scroll"));
 		break;
 	case OP_QUIT:
 		v.pop_current_formaction();

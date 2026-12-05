@@ -70,7 +70,7 @@ TEST_CASE_METHOD(CliArgsParserTest, "OP_OPEN displays article using an external 
 
 	c.set_view(&v);
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &c.get_config(),
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
 		rxman);
 	itemlist.set_feed(feed);
 
@@ -97,7 +97,7 @@ TEST_CASE_METHOD(CliArgsParserTest, "OP_PURGE_DELETED purges previously deleted 
 
 	c.set_view(&v);
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &c.get_config(),
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
 		rxman);
 	itemlist.set_feed(feed);
 
@@ -139,7 +139,7 @@ TEST_CASE_METHOD(CliArgsParserTest,
 
 	c.set_view(&v);
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &c.get_config(),
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
 		rxman);
 	itemlist.set_feed(feed);
 	const std::vector<std::string> args;
@@ -172,7 +172,7 @@ TEST_CASE_METHOD(CliArgsParserTest,
 
 	c.set_view(&v);
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &c.get_config(),
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
 		rxman);
 	itemlist.set_feed(feed);
 	const std::vector<std::string> args;
@@ -202,7 +202,7 @@ TEST_CASE_METHOD(CliArgsParserTest, "OP_OPENINBROWSER passes the url to the brow
 
 	c.set_view(&v);
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &c.get_config(),
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
 		rxman);
 	itemlist.set_feed(feed);
 	const std::vector<std::string> args;
@@ -235,7 +235,7 @@ TEST_CASE_METHOD(CliArgsParserTest,
 
 	c.set_view(&v);
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &c.get_config(),
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
 		rxman);
 	itemlist.set_feed(feed);
 	const std::vector<std::string> args;
@@ -276,7 +276,7 @@ TEST_CASE_METHOD(CliArgsParserTest,
 
 	c.set_view(&v);
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &c.get_config(),
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
 		rxman);
 	itemlist.set_feed(feed);
 
@@ -359,7 +359,7 @@ TEST_CASE_METHOD(CliArgsParserTest,
 
 	c.set_view(&v);
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &c.get_config(),
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
 		rxman);
 	itemlist.set_feed(feed);
 
@@ -442,7 +442,7 @@ TEST_CASE_METHOD(CliArgsParserTest, "OP_SHOWURLS shows the article's properties"
 	item->set_author(test_author);
 	item->set_description(test_description, "text/plain");
 	item->set_pubDate(test_pubDate);
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &c.get_config(),
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
 		rxman);
 
 	SECTION("with external-url-viewer") {
@@ -501,7 +501,7 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	item->set_link(test_url);
 	item->set_title(test_title);
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &c.get_config(),
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
 		rxman);
 
 	feed->add_item(item);
@@ -549,7 +549,7 @@ TEST_CASE_METHOD(CliArgsParserTest, "OP_EDITFLAGS arguments are added to an item
 	std::shared_ptr<RssFeed> feed = std::make_shared<RssFeed>(rsscache.get(), "");
 	std::shared_ptr<RssItem> item = std::make_shared<RssItem>(rsscache.get());
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &c.get_config(),
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
 		rxman);
 
 	feed->add_item(item);
@@ -623,7 +623,7 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	item->set_pubDate(test_pubDate);
 	item->set_description(test_description, "text/plain");
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &c.get_config(),
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
 		rxman);
 
 	feed->add_item(item);
@@ -678,7 +678,7 @@ TEST_CASE_METHOD(CliArgsParserTest, "OP_HARDQUIT command is processed",
 
 	std::shared_ptr<RssFeed> feed = std::make_shared<RssFeed>(rsscache.get(), "");
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &c.get_config(),
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
 		rxman);
 	itemlist.set_feed(feed);
 
@@ -797,7 +797,7 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	item->set_pubDate(test_pubDate);
 	item->set_description(test_description, "text/plain");
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &c.get_config(),
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
 		rxman);
 
 	feed->add_item(item);

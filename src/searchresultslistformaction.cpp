@@ -8,7 +8,7 @@ SearchResultsListFormAction::SearchResultsListFormAction(View& vv,
 	std::string formstr,
 	Cache* cc,
 	FilterContainer& f,
-	ConfigContainer* cfg,
+	ConfigContainer& cfg,
 	RegexManager& r)
 	: ItemListFormAction(vv, formstr, cc, f, cfg, r) {};
 
@@ -80,7 +80,7 @@ void SearchResultsListFormAction::set_head(const std::string& s,
 
 	const unsigned int width = utils::to_u(f.get("title:w"));
 	set_title(fmt.do_format(
-			cfg->get_configvalue("searchresult-title-format"),
+			cfg.get_configvalue("searchresult-title-format"),
 			width));
 }
 

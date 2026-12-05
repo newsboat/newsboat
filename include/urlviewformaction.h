@@ -12,7 +12,7 @@ public:
 	UrlViewFormAction(View&,
 		std::shared_ptr<RssFeed>& feed,
 		std::string formstr,
-		ConfigContainer* cfg);
+		ConfigContainer& cfg);
 	~UrlViewFormAction() override = default;
 	void prepare() override;
 	void init() override;

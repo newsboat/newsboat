@@ -26,7 +26,7 @@ ItemViewFormAction::ItemViewFormAction(View& vv,
 	std::shared_ptr<ItemListFormAction> il,
 	std::string formstr,
 	Cache* cc,
-	ConfigContainer* cfg,
+	ConfigContainer& cfg,
 	RegexManager& r)
 	: FormAction(vv, formstr, cfg)
 	, show_source(false)
@@ -49,7 +49,7 @@ void ItemViewFormAction::init()
 	textview.set_scroll_offset(0);
 	links.clear();
 	num_lines = 0;
-	if (!cfg->get_configvalue_as_bool("display-article-progress")) {
+	if (!cfg.get_configvalue_as_bool("display-article-progress")) {
 		set_value("percentwidth", "0");
 	} else {
 		const size_t min_field_width = 6;
@@ -101,7 +101,7 @@ void ItemViewFormAction::prepare()
 		const unsigned int window_width = textview.get_width();
 
 		unsigned int text_width =
-			cfg->get_configvalue_as_int("text-width");
+			cfg.get_configvalue_as_int("text-width");
 		if (text_width == 0 || text_width > window_width) {
 			text_width = window_width;
 			if (text_width > 5) {
@@ -129,9 +129,7 @@ void ItemViewFormAction::prepare()
 
 			std::tie(formatted_text, num_lines) =
 				item_renderer::to_stfl_list(
-					// cfg can't be nullptr because that's a long-lived object
-					// created at the very start of the program.
-					*cfg,
+					cfg,
 					*item,
 					text_width,
 					window_width,
@@ -352,7 +350,7 @@ bool ItemViewFormAction::process_operation(Operation op,
 		}
 		break;
 	case OP_SHOWURLS: {
-		const auto urlviewer = cfg->get_configvalue_as_filepath("external-url-viewer");
+		const auto urlviewer = cfg.get_configvalue_as_filepath("external-url-viewer");
 		LOG(Level::DEBUG, "ItemViewFormAction::process_operation: showing URLs");
 		if (urlviewer == Filepath{}) {
 			if (links.size() > 0) {
@@ -606,7 +604,7 @@ void ItemViewFormAction::set_head(const std::string& s,
 
 	const unsigned int width = textview.get_width();
 
-	set_title(fmt.do_format(cfg->get_configvalue("itemview-title-format"), width));
+	set_title(fmt.do_format(cfg.get_configvalue("itemview-title-format"), width));
 }
 
 void ItemViewFormAction::handle_cmdline(const std::string& cmd)
@@ -701,7 +699,7 @@ void ItemViewFormAction::register_format_styles()
 
 void ItemViewFormAction::update_percent()
 {
-	if (cfg->get_configvalue_as_bool("display-article-progress")) {
+	if (cfg.get_configvalue_as_bool("display-article-progress")) {
 		unsigned int percent = 0;
 		unsigned int offset = utils::to_u(f.get("article_offset"), 0);
 
@@ -765,7 +763,7 @@ void ItemViewFormAction::highlight_text(const std::string& searchphrase)
 	params.push_back(searchphrase);
 
 	std::vector<std::string> colors = utils::tokenize(
-			cfg->get_configvalue("search-highlight-colors"), " ");
+			cfg.get_configvalue("search-highlight-colors"), " ");
 	std::copy(colors.begin(), colors.end(), std::back_inserter(params));
 
 	try {

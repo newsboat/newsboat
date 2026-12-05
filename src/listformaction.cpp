@@ -10,9 +10,9 @@ ListFormAction::ListFormAction(View& v,
 	Dialog context,
 	std::string formstr,
 	std::string list_name,
-	ConfigContainer* cfg, RegexManager& r)
+	ConfigContainer& cfg, RegexManager& r)
 	: FormAction(v, formstr, cfg)
-	, list(list_name, context, FormAction::f, r, cfg->get_configvalue_as_int("scrolloff"))
+	, list(list_name, context, FormAction::f, r, cfg.get_configvalue_as_int("scrolloff"))
 {
 }
 
@@ -64,7 +64,7 @@ std::optional<std::uint8_t> ListFormAction::open_unread_items_in_browser(
 	std::vector<std::string> guids_of_read_articles;
 	for (const auto& item : feed->items()) {
 		if (tabcount <
-			cfg->get_configvalue_as_int("max-browser-tabs")) {
+			cfg.get_configvalue_as_int("max-browser-tabs")) {
 			if (item->unread()) {
 				const bool interactive = true;
 				const auto exit_code = v.open_in_browser(item->link(), item->feedurl(),

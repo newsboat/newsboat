@@ -11,7 +11,7 @@ class SelectFormAction : public FormAction {
 public:
 	enum class SelectionType { TAG, FILTER };
 
-	SelectFormAction(View&, std::string formstr, ConfigContainer* cfg);
+	SelectFormAction(View&, std::string formstr, ConfigContainer& cfg);
 	~SelectFormAction() override = default;
 	void prepare() override;
 	void init() override;
