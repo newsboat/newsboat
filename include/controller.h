@@ -12,6 +12,7 @@
 #include "feedcontainer.h"
 #include "filtercontainer.h"
 #include "fslock.h"
+#include "keymap.h"
 #include "queuemanager.h"
 #include "regexmanager.h"
 #include "reloader.h"
@@ -32,6 +33,10 @@ public:
 	View* get_view()
 	{
 		return v;
+	}
+	KeyMap& get_keymap()
+	{
+		return keys;
 	}
 	int run(const CliArgsParser& args);
 
@@ -123,6 +128,7 @@ private:
 	void import_read_information(const Filepath& readinfofile);
 	void export_read_information(const Filepath& readinfofile);
 
+	KeyMap keys;
 	View* v;
 	std::unique_ptr<RemoteApi> api;
 	std::unique_ptr<UrlReader> urlcfg;

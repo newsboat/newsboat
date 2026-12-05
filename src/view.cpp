@@ -62,7 +62,7 @@ namespace newsboat {
 View::View(Controller& c)
 	: ctrl(c)
 	, cfg(0)
-	, keys(0)
+	, keys(c.get_keymap())
 	, current_formaction(0)
 	, status_line(*this)
 	, rxman(c.get_regexmanager())
@@ -85,11 +85,6 @@ View::~View()
 void View::set_config_container(ConfigContainer* cfgcontainer)
 {
 	cfg = cfgcontainer;
-}
-
-void View::set_keymap(KeyMap* k)
-{
-	keys = k;
 }
 
 std::shared_ptr<FormAction> View::get_current_formaction()
@@ -157,7 +152,7 @@ int View::run()
 
 	curs_set(0);
 
-	if (!run_commands(keys->get_startup_operation_sequence(), BindingType::Macro)) {
+	if (!run_commands(keys.get_startup_operation_sequence(), BindingType::Macro)) {
 		Stfl::reset();
 		std::cerr << _("Error: failed to execute startup commands") << std::endl;
 		return EXIT_FAILURE;
@@ -211,7 +206,7 @@ int View::run()
 			LOG(Level::DEBUG,
 				"View::run: running macro `%s'",
 				event.name);
-			run_commands(keys->get_macro(key_combination), BindingType::Macro);
+			run_commands(keys.get_macro(key_combination), BindingType::Macro);
 		} else {
 			if (key_combination == KeyCombination("ESC") && !key_sequence.empty()) {
 				key_sequence.clear();
@@ -220,7 +215,7 @@ int View::run()
 			}
 			auto binding_state = MultiKeyBindingState::NotFound;
 			BindingType type = BindingType::Bind;
-			auto cmds = keys->get_operation(key_sequence, fa->id(), binding_state, type);
+			auto cmds = keys.get_operation(key_sequence, fa->id(), binding_state, type);
 
 			if (binding_state != MultiKeyBindingState::MoreInputNeeded) {
 				key_sequence.clear();
@@ -288,7 +283,7 @@ void View::run_modal(std::shared_ptr<FormAction> f)
 
 		auto binding_state = MultiKeyBindingState::NotFound;
 		BindingType type = BindingType::Bind;
-		auto cmds = keys->get_operation(key_sequence, fa->id(), binding_state, type);
+		auto cmds = keys.get_operation(key_sequence, fa->id(), binding_state, type);
 
 		if (binding_state != MultiKeyBindingState::MoreInputNeeded) {
 			key_sequence.clear();
@@ -717,7 +712,7 @@ char View::confirm(const std::string& prompt, const std::string& charset)
 				"cancel confirmation dialog");
 			break;
 		}
-		result = keys->get_key(event.name);
+		result = keys.get_key(event.name);
 		LOG(Level::DEBUG,
 			"View::confirm: key = %c (%u)",
 			result,

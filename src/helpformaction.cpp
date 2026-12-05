@@ -105,7 +105,7 @@ void HelpFormAction::prepare()
 			return text;
 		};
 
-		const auto help_info = v.get_keymap()->get_help_info(context);
+		const auto help_info = v.get_keymap().get_help_info(context);
 
 		const auto& bindings = help_info.bindings;
 		for (const auto& desc : bindings) {

@@ -661,9 +661,6 @@ TEST_CASE_METHOD(CliArgsParserTest, "OP_HELP command is processed", "[ItemListFo
 	ConfigContainer cfg;
 	auto rsscache = Cache::in_memory(cfg);
 
-	KeyMap k(KM_NEWSBOAT);
-	v.set_keymap(&k);
-
 	v.set_config_container(&cfg);
 	c.set_view(&v);
 
@@ -685,9 +682,6 @@ TEST_CASE_METHOD(CliArgsParserTest, "OP_HARDQUIT command is processed",
 	auto rsscache = Cache::in_memory(cfg);
 	FilterContainer filters;
 	RegexManager rxman;
-
-	KeyMap k(KM_NEWSBOAT);
-	v.set_keymap(&k);
 
 	v.set_config_container(&cfg);
 	c.set_view(&v);
@@ -717,9 +711,6 @@ TEST_CASE_METHOD(CliArgsParserTest, "Navigate back and forth using OP_NEXT and O
 	std::string first_article_title = "First_Article";
 	std::string second_article_title = "Second_Article";
 	std::string prefix_title = "Title: ";
-
-	KeyMap k(KM_NEWSBOAT);
-	v.set_keymap(&k);
 
 	v.set_config_container(&cfg);
 	c.set_view(&v);
@@ -758,9 +749,6 @@ TEST_CASE_METHOD(CliArgsParserTest,
 {
 	ConfigContainer cfg;
 	auto rsscache = Cache::in_memory(cfg);
-
-	KeyMap k(KM_NEWSBOAT);
-	v.set_keymap(&k);
 
 	v.set_config_container(&cfg);
 	c.set_view(&v);
@@ -854,9 +842,7 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	"[ItemListFormAction]")
 {
 	ConfigContainer cfg;
-	KeyMap k(KM_NEWSBOAT);
 	v.set_config_container(&cfg);
-	v.set_keymap(&k);
 	auto rsscache = Cache::in_memory(cfg);
 	FilterContainer filters;
 	RegexManager rxman;

@@ -65,7 +65,7 @@ void FormAction::report_unhandled_operation(Operation op)
 
 void FormAction::set_keymap_hints()
 {
-	set_value("help", v.get_keymap()->prepare_keymap_hint(this->get_keymap_hint(),
+	set_value("help", v.get_keymap().prepare_keymap_hint(this->get_keymap_hint(),
 			this->id()).stfl_quoted());
 }
 
@@ -260,7 +260,7 @@ std::vector<std::string> FormAction::get_suggestions(
 			} else if (tokens[0] == "exec") {
 				if (tokens.size() <= 2) {
 					const std::string start = (tokens.size() == 2) ? tokens[1] : "";
-					const std::vector<KeyMapDesc> descs = v.get_keymap()->get_keymap_descriptions(
+					const std::vector<KeyMapDesc> descs = v.get_keymap().get_keymap_descriptions(
 							this->id()
 						);
 					for (const KeyMapDesc& desc: descs) {
@@ -366,7 +366,7 @@ void FormAction::handle_exec(const std::vector<std::string>& args)
 	if (args.size() != 1) {
 		v.get_statusline().show_error(_("usage: exec <operation>"));
 	} else {
-		const auto op = v.get_keymap()->get_opcode(args[0]);
+		const auto op = v.get_keymap().get_opcode(args[0]);
 		if (op != OP_NIL) {
 			std::vector<std::string> args;
 			process_op(op, args);
