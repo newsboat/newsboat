@@ -39,22 +39,12 @@ public:
 
 	void set_feedlist(std::vector<std::shared_ptr<RssFeed>> feeds);
 	void update_visible_feeds(std::vector<std::shared_ptr<RssFeed>> feeds);
-	void set_keymap(KeyMap* k);
-	void set_config_container(ConfigContainer* cfgcontainer);
 	StatusLine& get_statusline();
 	Controller& get_ctrl()
 	{
 		return ctrl;
 	}
-	ConfigContainer* get_cfg()
-	{
-		return cfg;
-	}
-	KeyMap* get_keymap()
-	{
-		return keys;
-	}
-	const KeyMap* get_keymap() const
+	KeyMap& get_keymap()
 	{
 		return keys;
 	}
@@ -151,8 +141,8 @@ protected:
 
 	Controller& ctrl;
 
-	ConfigContainer* cfg;
-	KeyMap* keys;
+	ConfigContainer& cfg;
+	KeyMap& keys;
 	std::mutex mtx;
 
 	std::vector<std::shared_ptr<FormAction>> formaction_stack;

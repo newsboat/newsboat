@@ -14,7 +14,7 @@ namespace newsboat {
 
 HelpFormAction::HelpFormAction(View& vv,
 	std::string formstr,
-	ConfigContainer* cfg,
+	ConfigContainer& cfg,
 	Dialog ctx)
 	: FormAction(vv, formstr, cfg)
 	, apply_search(false)
@@ -70,12 +70,12 @@ void HelpFormAction::prepare()
 		FmtStrFormatter fmt;
 		fmt.register_fmt('N', PROGRAM_NAME);
 		fmt.register_fmt('V', utils::program_version());
-		set_title(fmt.do_format(cfg->get_configvalue("help-title-format"), width));
+		set_title(fmt.do_format(cfg.get_configvalue("help-title-format"), width));
 
 		ListFormatter listfmt;
 
 		std::vector<std::string> colors = utils::tokenize(
-				cfg->get_configvalue("search-highlight-colors"), " ");
+				cfg.get_configvalue("search-highlight-colors"), " ");
 		set_value("highlight", make_colorstring(colors));
 
 		const auto should_bind_be_visible = [&](const HelpBindInfo& bind) {
@@ -105,7 +105,7 @@ void HelpFormAction::prepare()
 			return text;
 		};
 
-		const auto help_info = v.get_keymap()->get_help_info(context);
+		const auto help_info = v.get_keymap().get_help_info(context);
 
 		const auto& bindings = help_info.bindings;
 		for (const auto& desc : bindings) {

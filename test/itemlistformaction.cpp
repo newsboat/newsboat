@@ -50,12 +50,12 @@ TEST_CASE_METHOD(CliArgsParserTest, "OP_OPEN displays article using an external 
 		"%a, %d %b %Y %H:%M:%S %z",
 		localtime(&test_pubDate));
 
-	ConfigContainer cfg;
 	FilterContainer filters;
 	RegexManager rxman;
 
-	auto rsscache = Cache::in_memory(cfg);
-	cfg.set_configvalue("pager", "cat %f > " + pagerfile.get_path().to_locale_string());
+	auto rsscache = Cache::in_memory(c.get_config());
+	c.get_config().set_configvalue("pager",
+		"cat %f > " + pagerfile.get_path().to_locale_string());
 
 	std::shared_ptr<RssFeed> feed = std::make_shared<RssFeed>(rsscache.get(), "");
 
@@ -68,10 +68,10 @@ TEST_CASE_METHOD(CliArgsParserTest, "OP_OPEN displays article using an external 
 	item->set_unread(true);
 	feed->add_item(item);
 
-	v.set_config_container(&cfg);
 	c.set_view(&v);
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &cfg, rxman);
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
+		rxman);
 	itemlist.set_feed(feed);
 
 	const std::vector<std::string> args;
@@ -88,18 +88,17 @@ TEST_CASE_METHOD(CliArgsParserTest, "OP_OPEN displays article using an external 
 TEST_CASE_METHOD(CliArgsParserTest, "OP_PURGE_DELETED purges previously deleted items",
 	"[ItemListFormAction]")
 {
-	ConfigContainer cfg;
-	auto rsscache = Cache::in_memory(cfg);
+	auto rsscache = Cache::in_memory(c.get_config());
 	FilterContainer filters;
 	RegexManager rxman;
 	std::shared_ptr<RssFeed> feed = std::make_shared<RssFeed>(rsscache.get(), "");
 	std::shared_ptr<RssItem> item = std::make_shared<RssItem>(rsscache.get());
 	feed->add_item(item);
 
-	v.set_config_container(&cfg);
 	c.set_view(&v);
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &cfg, rxman);
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
+		rxman);
 	itemlist.set_feed(feed);
 
 	SECTION("No items to purge") {
@@ -125,10 +124,10 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	const std::string test_url = "http://test_url";
 	std::string line;
 
-	ConfigContainer cfg;
-	cfg.set_configvalue("browser", "echo %u >> " + browserfile.get_path().to_locale_string());
+	c.get_config().set_configvalue("browser",
+		"echo %u >> " + browserfile.get_path().to_locale_string());
 
-	auto rsscache = Cache::in_memory(cfg);
+	auto rsscache = Cache::in_memory(c.get_config());
 	FilterContainer filters;
 	RegexManager rxman;
 
@@ -138,10 +137,10 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	item->set_unread(true);
 	feed->add_item(item);
 
-	v.set_config_container(&cfg);
 	c.set_view(&v);
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &cfg, rxman);
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
+		rxman);
 	itemlist.set_feed(feed);
 	const std::vector<std::string> args;
 	itemlist.process_op(OP_OPENBROWSER_AND_MARK, args);
@@ -159,10 +158,9 @@ TEST_CASE_METHOD(CliArgsParserTest,
 {
 	const std::string test_url = "http://test_url";
 
-	ConfigContainer cfg;
-	cfg.set_configvalue("browser", "false %u");
+	c.get_config().set_configvalue("browser", "false %u");
 
-	auto rsscache = Cache::in_memory(cfg);
+	auto rsscache = Cache::in_memory(c.get_config());
 	FilterContainer filters;
 	RegexManager rxman;
 
@@ -172,10 +170,10 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	item->set_unread(true);
 	feed->add_item(item);
 
-	v.set_config_container(&cfg);
 	c.set_view(&v);
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &cfg, rxman);
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
+		rxman);
 	itemlist.set_feed(feed);
 	const std::vector<std::string> args;
 	itemlist.process_op(OP_OPENBROWSER_AND_MARK, args);
@@ -190,10 +188,10 @@ TEST_CASE_METHOD(CliArgsParserTest, "OP_OPENINBROWSER passes the url to the brow
 	const std::string test_url = "http://test_url";
 	std::string line;
 
-	ConfigContainer cfg;
-	cfg.set_configvalue("browser", "echo %u >> " + browserfile.get_path().to_locale_string());
+	c.get_config().set_configvalue("browser",
+		"echo %u >> " + browserfile.get_path().to_locale_string());
 
-	auto rsscache = Cache::in_memory(cfg);
+	auto rsscache = Cache::in_memory(c.get_config());
 	FilterContainer filters;
 	RegexManager rxman;
 
@@ -202,10 +200,10 @@ TEST_CASE_METHOD(CliArgsParserTest, "OP_OPENINBROWSER passes the url to the brow
 	item->set_link(test_url);
 	feed->add_item(item);
 
-	v.set_config_container(&cfg);
 	c.set_view(&v);
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &cfg, rxman);
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
+		rxman);
 	itemlist.set_feed(feed);
 	const std::vector<std::string> args;
 	itemlist.process_op(OP_OPENINBROWSER, args);
@@ -223,10 +221,10 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	const std::string test_url = "http://test_url";
 	std::string line;
 
-	ConfigContainer cfg;
-	cfg.set_configvalue("browser", "echo %u >> " + browserfile.get_path().to_locale_string());
+	c.get_config().set_configvalue("browser",
+		"echo %u >> " + browserfile.get_path().to_locale_string());
 
-	auto rsscache = Cache::in_memory(cfg);
+	auto rsscache = Cache::in_memory(c.get_config());
 	FilterContainer filters;
 	RegexManager rxman;
 
@@ -235,10 +233,10 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	item->set_link(test_url);
 	feed->add_item(item);
 
-	v.set_config_container(&cfg);
 	c.set_view(&v);
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &cfg, rxman);
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
+		rxman);
 	itemlist.set_feed(feed);
 	const std::vector<std::string> args;
 	itemlist.process_op(newsboat::OP_OPENINBROWSER_NONINTERACTIVE, args);
@@ -258,10 +256,10 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	std::string line;
 	int itemCount = 6;
 
-	ConfigContainer cfg;
-	cfg.set_configvalue("browser", "echo %u >> " + browserfile.get_path().to_locale_string());
+	c.get_config().set_configvalue("browser",
+		"echo %u >> " + browserfile.get_path().to_locale_string());
 
-	auto rsscache = Cache::in_memory(cfg);
+	auto rsscache = Cache::in_memory(c.get_config());
 	FilterContainer filters;
 	RegexManager rxman;
 
@@ -276,16 +274,16 @@ TEST_CASE_METHOD(CliArgsParserTest,
 		feed->add_item(item);
 	}
 
-	v.set_config_container(&cfg);
 	c.set_view(&v);
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &cfg, rxman);
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
+		rxman);
 	itemlist.set_feed(feed);
 
 	SECTION("unread >= max-browser-tabs") {
 		int maxItemsToOpen = 4;
 		int openedItemsCount = 0;
-		cfg.set_configvalue(
+		c.get_config().set_configvalue(
 			"max-browser-tabs", std::to_string(maxItemsToOpen));
 
 		const std::vector<std::string> args;
@@ -309,7 +307,7 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	SECTION("unread < max-browser-tabs") {
 		int maxItemsToOpen = 9;
 		int openedItemsCount = 0;
-		cfg.set_configvalue(
+		c.get_config().set_configvalue(
 			"max-browser-tabs", std::to_string(maxItemsToOpen));
 
 		const std::vector<std::string> args;
@@ -341,10 +339,10 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	std::string line;
 	const unsigned int itemCount = 6;
 
-	ConfigContainer cfg;
-	cfg.set_configvalue("browser", "echo %u >> " + browserfile.get_path().to_locale_string());
+	c.get_config().set_configvalue("browser",
+		"echo %u >> " + browserfile.get_path().to_locale_string());
 
-	auto rsscache = Cache::in_memory(cfg);
+	auto rsscache = Cache::in_memory(c.get_config());
 	FilterContainer filters;
 	RegexManager rxman;
 
@@ -359,16 +357,16 @@ TEST_CASE_METHOD(CliArgsParserTest,
 		feed->add_item(item);
 	}
 
-	v.set_config_container(&cfg);
 	c.set_view(&v);
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &cfg, rxman);
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
+		rxman);
 	itemlist.set_feed(feed);
 
 	SECTION("unread >= max-browser-tabs") {
 		const unsigned int maxItemsToOpen = 4;
 		unsigned int openedItemsCount = 0;
-		cfg.set_configvalue(
+		c.get_config().set_configvalue(
 			"max-browser-tabs", std::to_string(maxItemsToOpen));
 
 		const std::vector<std::string> args;
@@ -393,7 +391,7 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	SECTION("unread < max-browser-tabs") {
 		int maxItemsToOpen = 9;
 		int openedItemsCount = 0;
-		cfg.set_configvalue(
+		c.get_config().set_configvalue(
 			"max-browser-tabs", std::to_string(maxItemsToOpen));
 
 		const std::vector<std::string> args;
@@ -418,8 +416,7 @@ TEST_CASE_METHOD(CliArgsParserTest,
 TEST_CASE_METHOD(CliArgsParserTest, "OP_SHOWURLS shows the article's properties",
 	"[ItemListFormAction]")
 {
-	ConfigContainer cfg;
-	auto rsscache = Cache::in_memory(cfg);
+	auto rsscache = Cache::in_memory(c.get_config());
 	FilterContainer filters;
 	RegexManager rxman;
 	test_helpers::TempFile urlFile;
@@ -435,7 +432,6 @@ TEST_CASE_METHOD(CliArgsParserTest, "OP_SHOWURLS shows the article's properties"
 		"%a, %d %b %Y %H:%M:%S %z",
 		localtime(&test_pubDate));
 
-	v.set_config_container(&cfg);
 	c.set_view(&v);
 
 	std::shared_ptr<RssFeed> feed = std::make_shared<RssFeed>(rsscache.get(), "");
@@ -446,12 +442,13 @@ TEST_CASE_METHOD(CliArgsParserTest, "OP_SHOWURLS shows the article's properties"
 	item->set_author(test_author);
 	item->set_description(test_description, "text/plain");
 	item->set_pubDate(test_pubDate);
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &cfg, rxman);
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
+		rxman);
 
 	SECTION("with external-url-viewer") {
 		feed->add_item(item);
 		itemlist.set_feed(feed);
-		cfg.set_configvalue(
+		c.get_config().set_configvalue(
 			"external-url-viewer", "tee > " + urlFile.get_path().to_locale_string());
 
 		const std::vector<std::string> args;
@@ -482,8 +479,7 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	"OP_BOOKMARK pipes articles url and title to bookmark-command",
 	"[ItemListFormAction]")
 {
-	ConfigContainer cfg;
-	auto rsscache = Cache::in_memory(cfg);
+	auto rsscache = Cache::in_memory(c.get_config());
 	FilterContainer filters;
 	RegexManager rxman;
 	test_helpers::TempFile bookmarkFile;
@@ -496,7 +492,6 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	std::string separator = " ";
 	std::string extra_arg = "extra arg";
 
-	v.set_config_container(&cfg);
 	c.set_view(&v);
 
 	std::shared_ptr<RssFeed> feed = std::make_shared<RssFeed>(rsscache.get(), "");
@@ -506,12 +501,13 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	item->set_link(test_url);
 	item->set_title(test_title);
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &cfg, rxman);
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
+		rxman);
 
 	feed->add_item(item);
 	itemlist.set_feed(feed);
 
-	cfg.set_configvalue(
+	c.get_config().set_configvalue(
 		"bookmark-cmd", "echo > " + bookmarkFile.get_path().to_locale_string());
 
 	bookmark_args.push_back(extra_arg);
@@ -542,20 +538,19 @@ TEST_CASE_METHOD(CliArgsParserTest,
 TEST_CASE_METHOD(CliArgsParserTest, "OP_EDITFLAGS arguments are added to an item's flags",
 	"[ItemListFormAction]")
 {
-	ConfigContainer cfg;
-	auto rsscache = Cache::in_memory(cfg);
+	auto rsscache = Cache::in_memory(c.get_config());
 	FilterContainer filters;
 	RegexManager rxman;
 
 	std::vector<std::string> op_args;
 
-	v.set_config_container(&cfg);
 	c.set_view(&v);
 
 	std::shared_ptr<RssFeed> feed = std::make_shared<RssFeed>(rsscache.get(), "");
 	std::shared_ptr<RssItem> item = std::make_shared<RssItem>(rsscache.get());
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &cfg, rxman);
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
+		rxman);
 
 	feed->add_item(item);
 	itemlist.set_feed(feed);
@@ -599,8 +594,7 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	"[ItemListFormAction]")
 {
 	test_helpers::TempFile saveFile;
-	ConfigContainer cfg;
-	auto rsscache = Cache::in_memory(cfg);
+	auto rsscache = Cache::in_memory(c.get_config());
 	FilterContainer filters;
 	RegexManager rxman;
 
@@ -618,7 +612,6 @@ TEST_CASE_METHOD(CliArgsParserTest,
 		"%a, %d %b %Y %H:%M:%S %z",
 		localtime(&test_pubDate));
 
-	v.set_config_container(&cfg);
 	c.set_view(&v);
 
 	std::shared_ptr<RssFeed> feed = std::make_shared<RssFeed>(rsscache.get(), "");
@@ -630,7 +623,8 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	item->set_pubDate(test_pubDate);
 	item->set_description(test_description, "text/plain");
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &cfg, rxman);
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
+		rxman);
 
 	feed->add_item(item);
 	itemlist.set_feed(feed);
@@ -658,13 +652,8 @@ TEST_CASE_METHOD(CliArgsParserTest,
 
 TEST_CASE_METHOD(CliArgsParserTest, "OP_HELP command is processed", "[ItemListFormAction]")
 {
-	ConfigContainer cfg;
-	auto rsscache = Cache::in_memory(cfg);
+	auto rsscache = Cache::in_memory(c.get_config());
 
-	KeyMap k(KM_NEWSBOAT);
-	v.set_keymap(&k);
-
-	v.set_config_container(&cfg);
 	c.set_view(&v);
 
 	std::shared_ptr<RssFeed> feed = std::make_shared<RssFeed>(rsscache.get(), "");
@@ -681,20 +670,16 @@ TEST_CASE_METHOD(CliArgsParserTest, "OP_HELP command is processed", "[ItemListFo
 TEST_CASE_METHOD(CliArgsParserTest, "OP_HARDQUIT command is processed",
 	"[ItemListFormAction]")
 {
-	ConfigContainer cfg;
-	auto rsscache = Cache::in_memory(cfg);
+	auto rsscache = Cache::in_memory(c.get_config());
 	FilterContainer filters;
 	RegexManager rxman;
 
-	KeyMap k(KM_NEWSBOAT);
-	v.set_keymap(&k);
-
-	v.set_config_container(&cfg);
 	c.set_view(&v);
 
 	std::shared_ptr<RssFeed> feed = std::make_shared<RssFeed>(rsscache.get(), "");
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &cfg, rxman);
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
+		rxman);
 	itemlist.set_feed(feed);
 
 	const std::vector<std::string> args;
@@ -708,20 +693,15 @@ TEST_CASE_METHOD(CliArgsParserTest, "Navigate back and forth using OP_NEXT and O
 	// article'attibutes to a file, and assert the position was indeed
 	// updated.
 	test_helpers::TempFile articleFile;
-	ConfigContainer cfg;
-	cfg.set_configvalue(
+	c.get_config().set_configvalue(
 		"external-url-viewer", "tee > " + articleFile.get_path().to_locale_string());
-	auto rsscache = Cache::in_memory(cfg);
+	auto rsscache = Cache::in_memory(c.get_config());
 	std::string line;
 
 	std::string first_article_title = "First_Article";
 	std::string second_article_title = "Second_Article";
 	std::string prefix_title = "Title: ";
 
-	KeyMap k(KM_NEWSBOAT);
-	v.set_keymap(&k);
-
-	v.set_config_container(&cfg);
 	c.set_view(&v);
 
 	std::shared_ptr<RssFeed> feed = std::make_shared<RssFeed>(rsscache.get(), "");
@@ -756,13 +736,8 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	"OP_TOGGLESHOWREAD switches the value of show-read-articles",
 	"[ItemListFormAction]")
 {
-	ConfigContainer cfg;
-	auto rsscache = Cache::in_memory(cfg);
+	auto rsscache = Cache::in_memory(c.get_config());
 
-	KeyMap k(KM_NEWSBOAT);
-	v.set_keymap(&k);
-
-	v.set_config_container(&cfg);
 	c.set_view(&v);
 
 	std::shared_ptr<RssFeed> feed = std::make_shared<RssFeed>(rsscache.get(), "");
@@ -773,17 +748,17 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	std::shared_ptr<ItemListFormAction> itemlist = v.push_itemlist(feed);
 
 	SECTION("True to False") {
-		v.get_cfg()->set_configvalue("show-read-articles", "yes");
+		c.get_config().set_configvalue("show-read-articles", "yes");
 		const std::vector<std::string> args;
 		REQUIRE_NOTHROW(itemlist->process_op(OP_TOGGLESHOWREAD, args));
-		REQUIRE_FALSE(v.get_cfg()->get_configvalue_as_bool(
+		REQUIRE_FALSE(c.get_config().get_configvalue_as_bool(
 				"show-read-articles"));
 	}
 	SECTION("False to True") {
-		v.get_cfg()->set_configvalue("show-read-articles", "no");
+		c.get_config().set_configvalue("show-read-articles", "no");
 		const std::vector<std::string> args;
 		REQUIRE_NOTHROW(itemlist->process_op(OP_TOGGLESHOWREAD, args));
-		REQUIRE(v.get_cfg()->get_configvalue_as_bool(
+		REQUIRE(c.get_config().get_configvalue_as_bool(
 				"show-read-articles"));
 	}
 }
@@ -793,8 +768,7 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	"[ItemListFormAction]")
 {
 	test_helpers::TempFile articleFile;
-	ConfigContainer cfg;
-	auto rsscache = Cache::in_memory(cfg);
+	auto rsscache = Cache::in_memory(c.get_config());
 	FilterContainer filters;
 	RegexManager rxman;
 
@@ -812,7 +786,6 @@ TEST_CASE_METHOD(CliArgsParserTest,
 		"%a, %d %b %Y %H:%M:%S %z",
 		localtime(&test_pubDate));
 
-	v.set_config_container(&cfg);
 	c.set_view(&v);
 
 	std::shared_ptr<RssFeed> feed = std::make_shared<RssFeed>(rsscache.get(), "");
@@ -824,7 +797,8 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	item->set_pubDate(test_pubDate);
 	item->set_description(test_description, "text/plain");
 
-	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, &cfg, rxman);
+	ItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters, c.get_config(),
+		rxman);
 
 	feed->add_item(item);
 	itemlist.set_feed(feed);
@@ -853,11 +827,7 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	"OP_OPENINBROWSER does not result in itemlist invalidation",
 	"[ItemListFormAction]")
 {
-	ConfigContainer cfg;
-	KeyMap k(KM_NEWSBOAT);
-	v.set_config_container(&cfg);
-	v.set_keymap(&k);
-	auto rsscache = Cache::in_memory(cfg);
+	auto rsscache = Cache::in_memory(c.get_config());
 	FilterContainer filters;
 	RegexManager rxman;
 
@@ -873,9 +843,9 @@ TEST_CASE_METHOD(CliArgsParserTest,
 	feed->add_item(item2);
 	feed->add_item(item3);
 
-	cfg.set_configvalue("mark-as-read-on-hover", "yes");
-	cfg.set_configvalue("show-read-articles", "no");
-	cfg.set_configvalue("browser", "echo");
+	c.get_config().set_configvalue("mark-as-read-on-hover", "yes");
+	c.get_config().set_configvalue("show-read-articles", "no");
+	c.get_config().set_configvalue("browser", "echo");
 
 	SECTION("by default, all items are marked as unread") {
 		REQUIRE(item1->unread());

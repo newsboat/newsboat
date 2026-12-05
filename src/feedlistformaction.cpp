@@ -27,7 +27,7 @@ namespace newsboat {
 FeedListFormAction::FeedListFormAction(View& vv,
 	std::string formstr,
 	FilterContainer& f,
-	ConfigContainer* cfg,
+	ConfigContainer& cfg,
 	RegexManager& r)
 	: ListFormAction(vv, Dialog::FeedList, formstr, "feeds", cfg, r)
 	, zero_feedpos(false)
@@ -65,7 +65,7 @@ void FeedListFormAction::prepare()
 {
 	set_keymap_hints();
 
-	const auto sort_strategy = cfg->get_feed_sort_strategy();
+	const auto sort_strategy = cfg.get_feed_sort_strategy();
 	if (!old_sort_strategy || sort_strategy != *old_sort_strategy) {
 		v.get_ctrl().get_feedcontainer().sort_feeds(sort_strategy);
 		old_sort_strategy = sort_strategy;
@@ -147,24 +147,24 @@ REDO:
 		}
 
 		if (c == input_options.at(0)) {
-			cfg->set_configvalue(
+			cfg.set_configvalue(
 				"feed-sort-order", "firsttag-desc");
 		} else if (c == input_options.at(1)) {
-			cfg->set_configvalue("feed-sort-order", "title-desc");
+			cfg.set_configvalue("feed-sort-order", "title-desc");
 		} else if (c == input_options.at(2)) {
-			cfg->set_configvalue(
+			cfg.set_configvalue(
 				"feed-sort-order", "articlecount-desc");
 		} else if (c == input_options.at(3)) {
-			cfg->set_configvalue(
+			cfg.set_configvalue(
 				"feed-sort-order", "unreadarticlecount-desc");
 		} else if (c == input_options.at(4)) {
-			cfg->set_configvalue(
+			cfg.set_configvalue(
 				"feed-sort-order", "lastupdated-desc");
 		} else if (c == input_options.at(5)) {
-			cfg->set_configvalue(
+			cfg.set_configvalue(
 				"feed-sort-order", "latestunread-desc");
 		} else if (c == input_options.at(6)) {
-			cfg->set_configvalue("feed-sort-order", "none-desc");
+			cfg.set_configvalue("feed-sort-order", "none-desc");
 		}
 	}
 	break;
@@ -190,23 +190,23 @@ REDO:
 		}
 
 		if (c == input_options.at(0)) {
-			cfg->set_configvalue("feed-sort-order", "firsttag-asc");
+			cfg.set_configvalue("feed-sort-order", "firsttag-asc");
 		} else if (c == input_options.at(1)) {
-			cfg->set_configvalue("feed-sort-order", "title-asc");
+			cfg.set_configvalue("feed-sort-order", "title-asc");
 		} else if (c == input_options.at(2)) {
-			cfg->set_configvalue(
+			cfg.set_configvalue(
 				"feed-sort-order", "articlecount-asc");
 		} else if (c == input_options.at(3)) {
-			cfg->set_configvalue(
+			cfg.set_configvalue(
 				"feed-sort-order", "unreadarticlecount-asc");
 		} else if (c == input_options.at(4)) {
-			cfg->set_configvalue(
+			cfg.set_configvalue(
 				"feed-sort-order", "lastupdated-asc");
 		} else if (c == input_options.at(5)) {
-			cfg->set_configvalue(
+			cfg.set_configvalue(
 				"feed-sort-order", "latestunread-asc");
 		} else if (c == input_options.at(6)) {
-			cfg->set_configvalue("feed-sort-order", "none-asc");
+			cfg.set_configvalue("feed-sort-order", "none-asc");
 		}
 	}
 	break;
@@ -276,7 +276,7 @@ REDO:
 		LOG(Level::INFO, "FeedListFormAction: reloading all feeds");
 		{
 			bool reload_only_visible_feeds =
-				cfg->get_configvalue_as_bool(
+				cfg.get_configvalue_as_bool(
 					"reload-only-visible-feeds");
 			std::vector<unsigned int> idxs;
 			if (reload_only_visible_feeds) {
@@ -293,7 +293,7 @@ REDO:
 		}
 		break;
 	case OP_MARKFEEDREAD: {
-		if (!cfg->get_configvalue_as_bool(
+		if (!cfg.get_configvalue_as_bool(
 				"confirm-mark-feed-read") ||
 			v.confirm(_("Do you really want to mark this feed as read (y:Yes n:No)? "),
 				_("yn")) == *_("y")) {
@@ -306,7 +306,7 @@ REDO:
 						v.get_ctrl().mark_all_read(pos);
 						do_redraw = true;
 					}
-					bool show_read = cfg->get_configvalue_as_bool("show-read-feeds");
+					bool show_read = cfg.get_configvalue_as_bool("show-read-feeds");
 					if (visible_feeds.size() > (list.get_position() + 1) && show_read) {
 						list.set_position(list.get_position() + 1);
 					}
@@ -325,10 +325,10 @@ REDO:
 	case OP_TOGGLESHOWREAD:
 		LOG(Level::INFO,
 			"FeedListFormAction: toggling show-read-feeds");
-		if (cfg->get_configvalue_as_bool("show-read-feeds")) {
-			cfg->set_configvalue("show-read-feeds", "no");
+		if (cfg.get_configvalue_as_bool("show-read-feeds")) {
+			cfg.set_configvalue("show-read-feeds", "no");
 		} else {
-			cfg->set_configvalue("show-read-feeds", "yes");
+			cfg.set_configvalue("show-read-feeds", "yes");
 		}
 		save_filterpos();
 		do_redraw = true;
@@ -378,7 +378,7 @@ REDO:
 	}
 	break;
 	case OP_MARKALLFEEDSREAD:
-		if (!cfg->get_configvalue_as_bool(
+		if (!cfg.get_configvalue_as_bool(
 				"confirm-mark-all-feeds-read") ||
 			v.confirm(_("Do you really want to mark all feeds as read (y:Yes n:No)? "),
 				_("yn")) == *_("y")) {
@@ -507,7 +507,7 @@ REDO:
 		}
 		LOG(Level::INFO, "FeedListFormAction: quitting");
 		if (bindingType == BindingType::Macro ||
-			!cfg->get_configvalue_as_bool("confirm-exit") ||
+			!cfg.get_configvalue_as_bool("confirm-exit") ||
 			v.confirm(
 				_("Do you really want to quit (y:Yes n:No)? "),
 				_("yn")) == *_("y")) {
@@ -603,11 +603,9 @@ bool FeedListFormAction::open_position_in_browser(unsigned int pos,
 void FeedListFormAction::update_visible_feeds(
 	std::vector<std::shared_ptr<RssFeed>>& feeds)
 {
-	assert(cfg != nullptr); // must not happen
-
 	visible_feeds.clear();
 
-	bool show_read = cfg->get_configvalue_as_bool("show-read-feeds");
+	bool show_read = cfg.get_configvalue_as_bool("show-read-feeds");
 
 	unsigned int i = 0;
 	for (const auto& feed : feeds) {
@@ -625,11 +623,9 @@ void FeedListFormAction::update_visible_feeds(
 void FeedListFormAction::set_feedlist(
 	std::vector<std::shared_ptr<RssFeed>>& feeds)
 {
-	assert(cfg != nullptr); // must not happen
-
 	const unsigned int width = list.get_width();
 
-	std::string feedlist_format = cfg->get_configvalue("feedlist-format");
+	std::string feedlist_format = cfg.get_configvalue("feedlist-format");
 
 	ListFormatter listfmt(&rxman, Dialog::FeedList);
 
@@ -959,7 +955,7 @@ void FeedListFormAction::register_format_styles()
 void FeedListFormAction::update_form_title(unsigned int width)
 {
 	std::string title_format =
-		cfg->get_configvalue("feedlist-title-format");
+		cfg.get_configvalue("feedlist-title-format");
 
 	FmtStrFormatter fmt;
 	fmt.register_fmt('T', tag);

@@ -77,7 +77,8 @@ void ignore_signal(int sig)
 }
 
 Controller::Controller(ConfigPaths& configpaths)
-	: v(0)
+	: keys(KM_NEWSBOAT)
+	, v(0)
 	, refresh_on_start(false)
 	, configpaths(configpaths)
 	, queueManager(cfg, configpaths.queue_file())
@@ -153,7 +154,6 @@ int Controller::run(const CliArgsParser& args)
 	cfg.register_commands(cfgparser);
 	colorman.register_commands(cfgparser);
 
-	KeyMap keys(KM_NEWSBOAT);
 	cfgparser.register_handler("bind", keys);
 	cfgparser.register_handler("bind-key", keys);
 	cfgparser.register_handler("unbind-key", keys);
@@ -537,8 +537,6 @@ int Controller::run(const CliArgsParser& args)
 	}
 
 	// hand over the important objects to the View
-	v->set_config_container(&cfg);
-	v->set_keymap(&keys);
 	v->set_tags(urlcfg->get_alltags());
 	v->set_cache(rsscache.get());
 
@@ -1037,7 +1035,7 @@ void Controller::dump_config(const Filepath& filename) const
 	std::vector<std::string> configlines;
 	cfg.dump_config(configlines);
 	if (v) {
-		v->get_keymap()->dump_config(configlines);
+		v->get_keymap().dump_config(configlines);
 	}
 	ign.dump_config(configlines);
 	filters.dump_config(configlines);

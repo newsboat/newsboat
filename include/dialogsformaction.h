@@ -8,7 +8,7 @@ namespace newsboat {
 
 class DialogsFormAction : public ListFormAction {
 public:
-	DialogsFormAction(View&, std::string formstr, ConfigContainer* cfg, RegexManager& r);
+	DialogsFormAction(View&, std::string formstr, ConfigContainer& cfg, RegexManager& r);
 	~DialogsFormAction() override = default;
 	void prepare() override;
 	void init() override;

@@ -23,14 +23,14 @@ namespace newsboat {
 
 FileBrowserFormAction::FileBrowserFormAction(View& vv,
 	std::string formstr,
-	ConfigContainer* cfg,
+	ConfigContainer& cfg,
 	Variant variant)
 	: FormAction(vv, formstr, cfg)
 	, variant(variant)
 	, current_directory(f, "current_directory")
 	, file_prompt_line(f, "fileprompt")
 	, filename_input(f, "filename")
-	, files_list("files", FormAction::f, cfg->get_configvalue_as_int("scrolloff"))
+	, files_list("files", FormAction::f, cfg.get_configvalue_as_int("scrolloff"))
 	, view(vv)
 {
 }
@@ -140,7 +140,7 @@ bool FileBrowserFormAction::process_operation(Operation op,
 	case OP_PREV:
 	case OP_SK_UP:
 		if (f.get_focus() == "files") {
-			files_list.move_up(cfg->get_configvalue_as_bool("wrap-scroll"));
+			files_list.move_up(cfg.get_configvalue_as_bool("wrap-scroll"));
 		} else {
 			f.set_focus("files");
 		}
@@ -149,7 +149,7 @@ bool FileBrowserFormAction::process_operation(Operation op,
 	case OP_SK_DOWN:
 		if (f.get_focus() == "files") {
 			if (!files_list.move_down(
-					cfg->get_configvalue_as_bool("wrap-scroll"))) {
+					cfg.get_configvalue_as_bool("wrap-scroll"))) {
 				f.set_focus("filename");
 			}
 		}
@@ -167,23 +167,23 @@ bool FileBrowserFormAction::process_operation(Operation op,
 	case OP_SK_PGUP:
 		if (f.get_focus() == "files") {
 			files_list.move_page_up(
-				cfg->get_configvalue_as_bool("wrap-scroll"));
+				cfg.get_configvalue_as_bool("wrap-scroll"));
 		}
 		break;
 	case OP_SK_PGDOWN:
 		if (f.get_focus() == "files") {
 			files_list.move_page_down(
-				cfg->get_configvalue_as_bool("wrap-scroll"));
+				cfg.get_configvalue_as_bool("wrap-scroll"));
 		}
 		break;
 	case OP_SK_HALF_PAGE_UP:
 		if (f.get_focus() == "files") {
-			files_list.scroll_halfpage_up(cfg->get_configvalue_as_bool("wrap-scroll"));
+			files_list.scroll_halfpage_up(cfg.get_configvalue_as_bool("wrap-scroll"));
 		}
 		break;
 	case OP_SK_HALF_PAGE_DOWN:
 		if (f.get_focus() == "files") {
-			files_list.scroll_halfpage_down(cfg->get_configvalue_as_bool("wrap-scroll"));
+			files_list.scroll_halfpage_down(cfg.get_configvalue_as_bool("wrap-scroll"));
 		}
 		break;
 	case OP_QUIT:
@@ -218,10 +218,10 @@ void FileBrowserFormAction::update_title(const Filepath& working_directory)
 	std::string title{};
 	switch (variant) {
 	case Variant::FileSelection:
-		title = cfg->get_configvalue("filebrowser-title-format");
+		title = cfg.get_configvalue("filebrowser-title-format");
 		break;
 	case Variant::DirectorySelection:
-		title = cfg->get_configvalue("dirbrowser-title-format");
+		title = cfg.get_configvalue("dirbrowser-title-format");
 		break;
 	}
 	set_title(fmt.do_format(title, width));
@@ -340,10 +340,9 @@ void FileBrowserFormAction::init()
 	// In filebrowser, keyboard focus is at the input field, so user will be
 	// unable to use alphanumeric keys to confirm or quit the dialog (e.g. they
 	// can't quit with the default `q` bind).
-	KeyMap* keys = view.get_keymap();
-	keys->set_key(OP_OPEN, KeyCombination("ENTER"), id());
-	keys->set_key(OP_QUIT, KeyCombination("ESC"), id());
-	view.set_keymap(keys);
+	KeyMap& keys = view.get_keymap();
+	keys.set_key(OP_OPEN, KeyCombination("ENTER"), id());
+	keys.set_key(OP_QUIT, KeyCombination("ESC"), id());
 
 	set_keymap_hints();
 
@@ -356,7 +355,7 @@ void FileBrowserFormAction::init()
 		break;
 	}
 
-	const auto save_path = cfg->get_configvalue_as_filepath("save-path");
+	const auto save_path = cfg.get_configvalue_as_filepath("save-path");
 
 	LOG(Level::DEBUG, "view::filebrowser: save-path is '%s'", save_path);
 

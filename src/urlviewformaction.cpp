@@ -21,10 +21,10 @@ namespace newsboat {
 UrlViewFormAction::UrlViewFormAction(View& vv,
 	std::shared_ptr<RssFeed>& feed,
 	std::string formstr,
-	ConfigContainer* cfg)
+	ConfigContainer& cfg)
 	: FormAction(vv, formstr, cfg)
 	, feed(feed)
-	, urls_list("urls", FormAction::f, cfg->get_configvalue_as_int("scrolloff"))
+	, urls_list("urls", FormAction::f, cfg.get_configvalue_as_int("scrolloff"))
 {
 }
 
@@ -36,10 +36,10 @@ bool UrlViewFormAction::process_operation(Operation op,
 	bool hardquit = false;
 	switch (op) {
 	case OP_PREV:
-		urls_list.move_up(cfg->get_configvalue_as_bool("wrap-scroll"));
+		urls_list.move_up(cfg.get_configvalue_as_bool("wrap-scroll"));
 		break;
 	case OP_NEXT:
-		urls_list.move_down(cfg->get_configvalue_as_bool("wrap-scroll"));
+		urls_list.move_down(cfg.get_configvalue_as_bool("wrap-scroll"));
 		break;
 	case OP_OPENINBROWSER:
 	case OP_OPENBROWSER_AND_MARK:
@@ -147,7 +147,7 @@ void UrlViewFormAction::update_heading()
 	fmt.register_fmt('N', PROGRAM_NAME);
 	fmt.register_fmt('V', utils::program_version());
 
-	set_title(fmt.do_format(cfg->get_configvalue("urlview-title-format"), width));
+	set_title(fmt.do_format(cfg.get_configvalue("urlview-title-format"), width));
 }
 
 std::vector<KeyMapHintEntry> UrlViewFormAction::get_keymap_hint() const

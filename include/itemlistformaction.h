@@ -26,7 +26,7 @@ public:
 		std::string formstr,
 		Cache* cc,
 		FilterContainer& f,
-		ConfigContainer* cfg,
+		ConfigContainer& cfg,
 		RegexManager& r);
 	~ItemListFormAction() override = default;
 	void prepare() override;

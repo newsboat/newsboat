@@ -3,7 +3,7 @@
 namespace newsboat {
 
 EmptyFormAction::EmptyFormAction(View& v, const std::string& formstr,
-	ConfigContainer* cfg)
+	ConfigContainer& cfg)
 	: FormAction(v, formstr, cfg)
 {
 }

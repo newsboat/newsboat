@@ -20,7 +20,7 @@ public:
 	FeedListFormAction(View&,
 		std::string formstr,
 		FilterContainer& f,
-		ConfigContainer* cfg,
+		ConfigContainer& cfg,
 		RegexManager& r);
 	~FeedListFormAction() override = default;
 	void prepare() override;

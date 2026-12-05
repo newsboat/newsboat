@@ -23,12 +23,12 @@ namespace newsboat {
 
 SelectFormAction::SelectFormAction(View& vv,
 	std::string formstr,
-	ConfigContainer* cfg)
+	ConfigContainer& cfg)
 	: FormAction(vv, formstr, cfg)
 	, is_first_draw(true)
 	, type(SelectionType::TAG)
 	, value("")
-	, tags_list("taglist", FormAction::f, cfg->get_configvalue_as_int("scrolloff"))
+	, tags_list("taglist", FormAction::f, cfg.get_configvalue_as_int("scrolloff"))
 {
 }
 
@@ -55,10 +55,10 @@ bool SelectFormAction::process_operation(Operation op,
 	bool hardquit = false;
 	switch (op) {
 	case OP_PREV:
-		tags_list.move_up(cfg->get_configvalue_as_bool("wrap-scroll"));
+		tags_list.move_up(cfg.get_configvalue_as_bool("wrap-scroll"));
 		break;
 	case OP_NEXT:
-		tags_list.move_down(cfg->get_configvalue_as_bool("wrap-scroll"));
+		tags_list.move_down(cfg.get_configvalue_as_bool("wrap-scroll"));
 		break;
 	case OP_CMD_START_1:
 		FormAction::start_cmdline("1");
@@ -136,7 +136,7 @@ void SelectFormAction::prepare()
 	if (do_redraw) {
 		update_heading();
 
-		const auto selecttag_format = cfg->get_configvalue("selecttag-format");
+		const auto selecttag_format = cfg.get_configvalue("selecttag-format");
 
 		std::uint32_t num_lines = 0;
 		std::function<StflRichText(std::uint32_t, std::uint32_t)> render_line;
@@ -232,11 +232,11 @@ void SelectFormAction::update_heading()
 	switch (type) {
 	case SelectionType::TAG:
 		title = fmt.do_format(
-				cfg->get_configvalue("selecttag-title-format"), width);
+				cfg.get_configvalue("selecttag-title-format"), width);
 		break;
 	case SelectionType::FILTER:
 		title = fmt.do_format(
-				cfg->get_configvalue("selectfilter-title-format"),
+				cfg.get_configvalue("selectfilter-title-format"),
 				width);
 		break;
 	default:

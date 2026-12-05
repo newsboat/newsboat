@@ -61,8 +61,8 @@ namespace newsboat {
 
 View::View(Controller& c)
 	: ctrl(c)
-	, cfg(0)
-	, keys(0)
+	, cfg(c.get_config())
+	, keys(c.get_keymap())
 	, current_formaction(0)
 	, status_line(*this)
 	, rxman(c.get_regexmanager())
@@ -80,16 +80,6 @@ View::View(Controller& c)
 View::~View()
 {
 	Stfl::reset();
-}
-
-void View::set_config_container(ConfigContainer* cfgcontainer)
-{
-	cfg = cfgcontainer;
-}
-
-void View::set_keymap(KeyMap* k)
-{
-	keys = k;
 }
 
 std::shared_ptr<FormAction> View::get_current_formaction()
@@ -157,7 +147,7 @@ int View::run()
 
 	curs_set(0);
 
-	if (!run_commands(keys->get_startup_operation_sequence(), BindingType::Macro)) {
+	if (!run_commands(keys.get_startup_operation_sequence(), BindingType::Macro)) {
 		Stfl::reset();
 		std::cerr << _("Error: failed to execute startup commands") << std::endl;
 		return EXIT_FAILURE;
@@ -179,7 +169,7 @@ int View::run()
 		if (ctrl_c_hit) {
 			ctrl_c_hit = false;
 			fa->cancel_qna();
-			if (!get_cfg()->get_configvalue_as_bool(
+			if (!cfg.get_configvalue_as_bool(
 					"confirm-exit") ||
 				confirm(_("Do you really want to quit "
 						"(y:Yes n:No)? "),
@@ -211,7 +201,7 @@ int View::run()
 			LOG(Level::DEBUG,
 				"View::run: running macro `%s'",
 				event.name);
-			run_commands(keys->get_macro(key_combination), BindingType::Macro);
+			run_commands(keys.get_macro(key_combination), BindingType::Macro);
 		} else {
 			if (key_combination == KeyCombination("ESC") && !key_sequence.empty()) {
 				key_sequence.clear();
@@ -220,7 +210,7 @@ int View::run()
 			}
 			auto binding_state = MultiKeyBindingState::NotFound;
 			BindingType type = BindingType::Bind;
-			auto cmds = keys->get_operation(key_sequence, fa->id(), binding_state, type);
+			auto cmds = keys.get_operation(key_sequence, fa->id(), binding_state, type);
 
 			if (binding_state != MultiKeyBindingState::MoreInputNeeded) {
 				key_sequence.clear();
@@ -288,7 +278,7 @@ void View::run_modal(std::shared_ptr<FormAction> f)
 
 		auto binding_state = MultiKeyBindingState::NotFound;
 		BindingType type = BindingType::Bind;
-		auto cmds = keys->get_operation(key_sequence, fa->id(), binding_state, type);
+		auto cmds = keys.get_operation(key_sequence, fa->id(), binding_state, type);
 
 		if (binding_state != MultiKeyBindingState::MoreInputNeeded) {
 			key_sequence.clear();
@@ -332,7 +322,7 @@ Filepath View::get_filename_suggestion(const std::string& s)
 	 * articles to files if the setting `restrict-filename` is enabled.
 	 */
 	std::string suggestion;
-	if (cfg->get_configvalue_as_bool("restrict-filename")) {
+	if (cfg.get_configvalue_as_bool("restrict-filename")) {
 		for (unsigned int i = 0; i < s.length(); ++i) {
 			if (isalnum(s[i])) {
 				suggestion.push_back(s[i]);
@@ -363,7 +353,7 @@ void View::drop_queued_input()
 void View::open_in_pager(const Filepath& filename)
 {
 	std::string cmdline;
-	const auto pager = cfg->get_configvalue_as_filepath("pager").to_locale_string();
+	const auto pager = cfg.get_configvalue_as_filepath("pager").to_locale_string();
 	if (pager.find("%f") != std::string::npos) {
 		FmtStrFormatter fmt;
 		fmt.register_fmt('f', filename.to_locale_string());
@@ -392,7 +382,7 @@ std::optional<std::uint8_t> View::open_in_browser(const std::string& url,
 	bool interactive)
 {
 	std::string cmdline;
-	const auto browser = cfg->get_configvalue_as_filepath("browser");
+	const auto browser = cfg.get_configvalue_as_filepath("browser");
 	const std::string escaped_url = "'" + utils::replace_all(url, "'", "%27") + "'";
 	const std::string escaped_feedurl = "'" + utils::replace_all(feedurl, "'",
 			"%27") + "'";
@@ -551,7 +541,7 @@ void View::push_itemview(std::shared_ptr<RssFeed> f,
 	const std::string& guid,
 	const std::string& searchphrase)
 {
-	if (cfg->get_configvalue_as_filepath("pager") == "internal"_path) {
+	if (cfg.get_configvalue_as_filepath("pager") == "internal"_path) {
 		auto fa = get_current_formaction();
 
 		std::shared_ptr<ItemListFormAction> itemlist =
@@ -717,7 +707,7 @@ char View::confirm(const std::string& prompt, const std::string& charset)
 				"cancel confirmation dialog");
 			break;
 		}
-		result = keys->get_key(event.name);
+		result = keys.get_key(event.name);
 		LOG(Level::DEBUG,
 			"View::confirm: key = %c (%u)",
 			result,
@@ -757,7 +747,7 @@ bool View::get_random_unread(ItemListFormAction& itemlist,
 	ItemViewFormAction* itemview)
 {
 	unsigned int feedpos;
-	if (!cfg->get_configvalue_as_bool("goto-next-feed")) {
+	if (!cfg.get_configvalue_as_bool("goto-next-feed")) {
 		return false;
 	}
 	if (feedlist_form->jump_to_random_unread_feed(feedpos)) {
@@ -799,7 +789,7 @@ bool View::get_previous_unread(ItemListFormAction& itemlist,
 			itemview->init();
 		}
 		return true;
-	} else if (cfg->get_configvalue_as_bool("goto-next-feed") == false) {
+	} else if (cfg.get_configvalue_as_bool("goto-next-feed") == false) {
 		LOG(Level::DEBUG,
 			"View::get_previous_unread: goto-next-feed = false");
 		status_line.show_error(_("No unread items."));
@@ -870,7 +860,7 @@ bool View::get_next_unread(ItemListFormAction& itemlist,
 			itemview->init();
 		}
 		return true;
-	} else if (cfg->get_configvalue_as_bool("goto-next-feed") == false) {
+	} else if (cfg.get_configvalue_as_bool("goto-next-feed") == false) {
 		LOG(Level::DEBUG,
 			"View::get_next_unread: goto-next-feed = false");
 		status_line.show_error(_("No unread items."));
@@ -908,7 +898,7 @@ bool View::get_previous(ItemListFormAction& itemlist,
 			itemview->init();
 		}
 		return true;
-	} else if (cfg->get_configvalue_as_bool("goto-next-feed") == false) {
+	} else if (cfg.get_configvalue_as_bool("goto-next-feed") == false) {
 		LOG(Level::DEBUG, "View::get_previous: goto-next-feed = false");
 		status_line.show_error(_("Already on first item."));
 	} else if (feedlist_form->jump_to_previous_feed(feedpos)) {
@@ -942,7 +932,7 @@ bool View::get_next(ItemListFormAction& itemlist, ItemViewFormAction* itemview)
 			itemview->init();
 		}
 		return true;
-	} else if (cfg->get_configvalue_as_bool("goto-next-feed") == false) {
+	} else if (cfg.get_configvalue_as_bool("goto-next-feed") == false) {
 		LOG(Level::DEBUG, "View::get_next: goto-next-feed = false");
 		status_line.show_error(_("Already on last item."));
 	} else if (feedlist_form->jump_to_next_feed(feedpos)) {
@@ -1005,7 +995,7 @@ void View::prepare_query_feed(std::shared_ptr<RssFeed> feed)
 		const std::shared_ptr<AutoDiscardMessage> message =
 			status_line.show_message_until_finished(_("Updating query feed..."));
 		feed->update_items(ctrl.get_feedcontainer().get_all_feeds());
-		feed->sort(cfg->get_article_sort_strategy());
+		feed->sort(cfg.get_article_sort_strategy());
 		notify_itemlist_change(feed);
 	}
 }

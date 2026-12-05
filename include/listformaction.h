@@ -15,7 +15,7 @@ class ListFormAction : public FormAction {
 public:
 	ListFormAction(View& v, Dialog context, std::string formstr,
 		std::string list_name,
-		ConfigContainer* cfg, RegexManager& r);
+		ConfigContainer& cfg, RegexManager& r);
 	~ListFormAction() override = default;
 
 protected:
