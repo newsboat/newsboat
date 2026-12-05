@@ -537,7 +537,6 @@ int Controller::run(const CliArgsParser& args)
 	}
 
 	// hand over the important objects to the View
-	v->set_config_container(&cfg);
 	v->set_tags(urlcfg->get_alltags());
 	v->set_cache(rsscache.get());
 
