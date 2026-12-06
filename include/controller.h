@@ -87,7 +87,7 @@ public:
 		return reloader.get();
 	}
 
-	void replace_feed(RssFeed& oldfeed, RssFeed& newfeed, unsigned int pos, bool unattended);
+	void replace_feed(RssFeed& oldfeed, RssFeed& newfeed, unsigned int pos);
 
 	ConfigContainer& get_config()
 	{
