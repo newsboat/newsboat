@@ -6,10 +6,12 @@
 # See <http://ethanschoonover.com/solarized/> for more information.
 
 color background         default   default
-color listnormal         default   default
-color listnormal_unread  default   default
+color listnormal         color14   default
+color listnormal_unread  color10   default   bold
 color listfocus          white     yellow
-color listfocus_unread   white     yellow
+color listfocus_unread   white     yellow    bold
+color listnormal_deleted red       default
+color listfocus_deleted  white     red       bold
 color info               default   white
 color article            default   default
 
