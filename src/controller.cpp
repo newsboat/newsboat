@@ -542,8 +542,7 @@ int Controller::run(const CliArgsParser& args)
 
 	const auto cmds_to_execute = args.cmds_to_execute();
 	if (cmds_to_execute.size() >= 1) {
-		execute_commands(cmds_to_execute);
-		return EXIT_SUCCESS;
+		return execute_commands(cmds_to_execute);
 	}
 
 	// if the user wants to refresh on startup via configuration file, then
@@ -691,8 +690,7 @@ void Controller::mark_all_read(const std::vector<std::string>& item_guids)
 	}
 }
 
-void Controller::replace_feed(RssFeed& oldfeed, RssFeed& newfeed, unsigned int pos,
-	bool unattended)
+void Controller::replace_feed(RssFeed& oldfeed, RssFeed& newfeed, unsigned int pos)
 {
 	LOG(Level::DEBUG, "Controller::replace_feed: saving");
 	rsscache->externalize_rssfeed(
@@ -742,9 +740,7 @@ void Controller::replace_feed(RssFeed& oldfeed, RssFeed& newfeed, unsigned int p
 	}
 
 	v->notify_itemlist_change(feed);
-	if (!unattended) {
-		v->set_feedlist(feedcontainer.get_all_feeds());
-	}
+	v->set_feedlist(feedcontainer.get_all_feeds());
 }
 
 int Controller::import_opml(const Filepath& opmlFile,
@@ -907,15 +903,12 @@ Filepath Controller::get_urls_file()
 
 int Controller::execute_commands(const std::vector<std::string>& cmds)
 {
-	if (v->formaction_stack_size() > 0) {
-		v->pop_current_formaction();
-	}
 	for (const auto& cmd : cmds) {
 		LOG(Level::DEBUG,
 			"Controller::execute_commands: executing `%s'",
 			cmd);
 		if (cmd == "reload") {
-			reloader->reload_all(true);
+			reloader->reload_all();
 		} else if (cmd == "print-unread") {
 			std::cout << strprintf::fmt(_("%u unread articles"),
 					feedcontainer.unread_item_count())
