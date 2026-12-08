@@ -51,6 +51,7 @@ jobs:
       - name: Build Docker image
         uses: docker/build-push-action@v7
         with:
+          context: .
           file: docker/ubuntu_26.04-build-tools.dockerfile
           build-args: |
             cxx_package=clang-tidy-22

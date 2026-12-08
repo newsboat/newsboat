@@ -28,6 +28,7 @@ jobs:
       - name: Build Docker image
         uses: docker/build-push-action@v7
         with:
+          context: .
           file: docker/code-formatting-tools.dockerfile
           build-args: |
             UID=${{ env.UID }}

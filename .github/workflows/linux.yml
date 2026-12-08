@@ -132,6 +132,7 @@ jobs:
       - name: Build Docker image
         uses: docker/build-push-action@v7
         with:
+          context: .
           file: ${{ matrix.dockerfile }}
           build-args: |
             UID=${{ env.UID }}
@@ -263,6 +264,7 @@ jobs:
       - name: Build Docker image
         uses: docker/build-push-action@v7
         with:
+          context: .
           file: ${{ matrix.dockerfile }}
           build-args: |
             UID=${{ env.UID }}

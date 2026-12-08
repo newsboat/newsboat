@@ -51,6 +51,7 @@ jobs:
       - name: Build Docker image
         uses: docker/build-push-action@v7
         with:
+          context: .
           file: docker/ubuntu_26.04-build-tools.dockerfile
           build-args: |
             # We need llvm-symbolizer from llvm-22-tools to demangle symbols in
@@ -124,6 +125,7 @@ jobs:
       - name: Build Docker image
         uses: docker/build-push-action@v7
         with:
+          context: .
           file: docker/ubuntu_26.04-build-tools.dockerfile
           build-args: |
             # We need llvm-symbolizer from llvm-22-tools to demangle symbols in
@@ -197,6 +199,7 @@ jobs:
       - name: Build Docker image
         uses: docker/build-push-action@v7
         with:
+          context: .
           file: docker/ubuntu_26.04-build-tools.dockerfile
           build-args: |
             # We need llvm-symbolizer from llvm-22-tools to demangle symbols in
