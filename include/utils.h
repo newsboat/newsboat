@@ -132,7 +132,6 @@ void set_common_curl_options(CurlHandle& handle, ConfigContainer& cfg);
 
 long int get_proxy_type(const std::string& type);
 
-std::string get_content(xmlNode* node);
 std::string get_basename(const std::string& url);
 
 std::string unescape_url(const std::string& url);
