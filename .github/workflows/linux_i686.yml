@@ -51,6 +51,7 @@ jobs:
       - name: Build Docker image
         uses: docker/build-push-action@v7
         with:
+          context: .
           file: docker/ubuntu_18.04-i686.dockerfile
           build-args: |
             UID=${{ env.UID }}
