@@ -53,7 +53,6 @@ std::string OcNewsApi::retrieve_auth()
 std::vector<TaggedFeedUrl> OcNewsApi::get_subscribed_urls()
 {
 	std::vector<TaggedFeedUrl> result;
-	FeedMap refreshed_feeds;
 	std::map<long, std::string> folders_map;
 
 	json feeds_query;
@@ -67,6 +66,7 @@ std::vector<TaggedFeedUrl> OcNewsApi::get_subscribed_urls()
 	}
 
 	try {
+		FeedMap refreshed_feeds;
 		json folders = folders_query.at("folders");
 
 		for (json& folder : folders) {
@@ -125,6 +125,7 @@ std::vector<TaggedFeedUrl> OcNewsApi::get_subscribed_urls()
 		[](const TaggedFeedUrl& a, const TaggedFeedUrl& b) {
 			return a.first < b.first;
 		});
+		known_feeds.swap(refreshed_feeds);
 	} catch (json::exception& e) {
 		LOG(Level::ERROR,
 			"OcNewsApi::get_subscribed_urls: failed to parse feed information: %s",
@@ -132,7 +133,6 @@ std::vector<TaggedFeedUrl> OcNewsApi::get_subscribed_urls()
 		return result;
 	}
 
-	known_feeds.swap(refreshed_feeds);
 	return result;
 }
 
