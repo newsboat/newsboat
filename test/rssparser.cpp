@@ -162,6 +162,25 @@ TEST_CASE("parse() generates a title when title element is missing",
 	}
 }
 
+TEST_CASE("parse() copies feed description (Atom subtitle) to RssFeed",
+	"[RssParser][issue3342]")
+{
+	ConfigContainer cfg;
+	auto rsscache = Cache::in_memory(cfg);
+	RssIgnores ignores;
+	RssParser parser("http://example.com", *rsscache, cfg, &ignores);
+
+	rsspp::Feed upstream_feed;
+	upstream_feed.rss_version = rsspp::Feed::ATOM_1_0;
+	upstream_feed.title = "Example Feed";
+	// rsspp stores Atom <subtitle> in the description field.
+	upstream_feed.description = "A subtitle.";
+
+	const auto feed = parser.parse(upstream_feed);
+	REQUIRE(feed != nullptr);
+	REQUIRE(feed->description() == "A subtitle.");
+}
+
 TEST_CASE("parse() extracts best enclosure", "[RssParser]")
 {
 	ConfigContainer cfg;

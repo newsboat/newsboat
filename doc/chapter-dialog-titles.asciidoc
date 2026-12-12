@@ -46,6 +46,7 @@ Identifier:Meaning
 |======================================================================
 Identifier:Meaning
 [[articlelist-title-format-T]]<<articlelist-title-format-T,+T+>>:Feed title
+[[articlelist-title-format-d]]<<articlelist-title-format-d,+d+>>:Feed description (RSS `<description>` or Atom `<subtitle>`)
 [[articlelist-title-format-U]]<<articlelist-title-format-U,+U+>>:Feed URL
 [[articlelist-title-format-u]]<<articlelist-title-format-u,+u+>>:Number of unread articles
 [[articlelist-title-format-t]]<<articlelist-title-format-t,+t+>>:Number of total articles

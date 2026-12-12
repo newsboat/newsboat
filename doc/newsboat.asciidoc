@@ -860,7 +860,7 @@ Attribute:Context:Meaning
 [[attr-age]]<<attr-age,+age+>>:article:Number of days since the article was published
 [[attr-articleindex]]<<attr-articleindex,+articleindex+>>:article:Index of an article in an article list
 [[attr-feedtitle]]<<attr-feedtitle,+feedtitle+>>:feed, article:title of the feed
-[[attr-description]]<<attr-description,+description+>>:feed, article:feed description
+[[attr-description]]<<attr-description,+description+>>:feed, article:feed description (RSS `<description>` or Atom `<subtitle>`)
 [[attr-feedlink]]<<attr-feedlink,+feedlink+>>:feed, article:link to the feed
 [[attr-feeddate]]<<attr-feeddate,+feeddate+>>:feed, article:publication date and time of the feed, see also the <<attr-date,date>> attribute above
 [[attr-rssurl]]<<attr-rssurl,+rssurl+>>:feed, article:RSS URL of the feed
