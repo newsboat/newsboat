@@ -66,6 +66,7 @@ std::vector<TaggedFeedUrl> OcNewsApi::get_subscribed_urls()
 	}
 
 	try {
+		FeedMap refreshed_feeds;
 		json folders = folders_query.at("folders");
 
 		for (json& folder : folders) {
@@ -82,7 +83,7 @@ std::vector<TaggedFeedUrl> OcNewsApi::get_subscribed_urls()
 		starred.link = server;
 		starred.rss_version = rsspp::Feed::OCNEWS_JSON;
 
-		known_feeds["Starred"] = std::make_pair(starred, 0);
+		refreshed_feeds["Starred"] = std::make_pair(starred, 0);
 		result.push_back(TaggedFeedUrl("Starred", std::vector<std::string>()));
 
 		json feeds = feeds_query.at("feeds");
@@ -105,10 +106,10 @@ std::vector<TaggedFeedUrl> OcNewsApi::get_subscribed_urls()
 				current_feed.link = feed.at("url");
 			}
 
-			while (known_feeds.find(current_feed.title) != known_feeds.end()) {
+			while (refreshed_feeds.find(current_feed.title) != refreshed_feeds.end()) {
 				current_feed.title += "*";
 			}
-			known_feeds[current_feed.title] = std::make_pair(current_feed, feed_id);
+			refreshed_feeds[current_feed.title] = std::make_pair(current_feed, feed_id);
 
 			std::vector<std::string> tags;
 			if (feed.contains("folderId") && !feed.at("folderId").is_null()) {
@@ -124,6 +125,7 @@ std::vector<TaggedFeedUrl> OcNewsApi::get_subscribed_urls()
 		[](const TaggedFeedUrl& a, const TaggedFeedUrl& b) {
 			return a.first < b.first;
 		});
+		known_feeds.swap(refreshed_feeds);
 	} catch (json::exception& e) {
 		LOG(Level::ERROR,
 			"OcNewsApi::get_subscribed_urls: failed to parse feed information: %s",
