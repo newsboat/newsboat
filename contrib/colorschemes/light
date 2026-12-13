@@ -1,9 +1,11 @@
 # a lightly-colored, well-readable newsbeuter color scheme
 
-color listnormal        black white
-color listnormal_unread black white
-color listfocus         white blue bold
-color listfocus_unread  white blue bold
-color info              white red bold
-color background        black white
-color article           black white
+color listnormal          color243 white
+color listnormal_unread   black    white bold
+color listfocus           color252 blue
+color listfocus_unread    white    blue  bold
+color listnormal_deleted  red      white
+color listfocus_deleted   white    red   bold
+color info                white    red   bold
+color background          black    white
+color article             black    white
