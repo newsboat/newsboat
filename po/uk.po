@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: newsboat 2.11\n"
 "Report-Msgid-Bugs-To: https://github.com/newsboat/newsboat/issues\n"
 "POT-Creation-Date: 2026-12-13 14:01+0300\n"
-"PO-Revision-Date: 2026-09-26 18:56+0300\n"
+"PO-Revision-Date: 2026-12-13 14:20+0300\n"
 "Last-Translator: Alexander Batischev <eual.jp@gmail.com>\n"
 "Language-Team: Ivan Kovnatsky <sevenfourk@gmail.com>, Alexander Batischev "
 "<eual.jp@gmail.com>\n"
@@ -2034,9 +2034,8 @@ msgid "Error: feed contains no items!"
 msgstr "Помилка: теми не містять елементів!"
 
 #: src/view.cpp:531
-#, fuzzy
 msgid "Error: feed contains no items! You can try reloading the feed"
-msgstr "Помилка: теми не містять елементів!"
+msgstr "Помилка: тема не містить елементів! Спробуйте її перезавантажити"
 
 #: src/view.cpp:669
 msgid "No tags defined."
