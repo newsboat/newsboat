@@ -136,7 +136,25 @@ std::vector<TaggedFeedUrl> OcNewsApi::get_subscribed_urls()
 
 bool OcNewsApi::mark_all_read(const std::string& feedurl)
 {
-	long id = known_feeds[feedurl].second;
+	const auto it = known_feeds.find(feedurl);
+	if (it == known_feeds.end()) {
+		return false;
+	}
+
+	const long id = it->second.second;
+	if (id == 0) {
+		// Starred has no feed ID on the server, so mark its items read in bulk.
+		rsspp::Feed feed;
+		if (!fetch_items(id, feed)) {
+			return false;
+		}
+
+		std::vector<std::string> guids;
+		for (const auto& item : feed.items) {
+			guids.push_back(item.guid);
+		}
+		return guids.empty() || mark_articles_read(guids);
+	}
 
 	std::string max = std::to_string(std::numeric_limits<long>::max());
 	std::string query =
@@ -197,16 +215,21 @@ bool OcNewsApi::update_article_flags(const std::string& oldflags,
 
 rsspp::Feed OcNewsApi::fetch_feed(const std::string& feed_id)
 {
-	rsspp::Feed feed = known_feeds[feed_id].first;
+	const auto& entry = known_feeds[feed_id];
+	auto feed = entry.first;
+	fetch_items(entry.second, feed);
+	return feed;
+}
 
+bool OcNewsApi::fetch_items(long feed_id, rsspp::Feed& feed)
+{
 	std::string query = "items?";
-	query += "type=" +
-		std::to_string(known_feeds[feed_id].second != 0 ? 0 : 2);
-	query += "&id=" + std::to_string(known_feeds[feed_id].second);
+	query += "type=" + std::to_string(feed_id != 0 ? 0 : 2);
+	query += "&id=" + std::to_string(feed_id);
 
 	json response;
 	if (!this->query(query, &response)) {
-		return feed;
+		return false;
 	}
 
 	try {
@@ -278,13 +301,12 @@ rsspp::Feed OcNewsApi::fetch_feed(const std::string& feed_id)
 		}
 	} catch (json::exception& e) {
 		LOG(Level::ERROR,
-			"OcNewsApi::fetch_feed: failed to parse items: %s",
+			"OcNewsApi::fetch_items: failed to parse items: %s",
 			e.what());
-		return feed;
+		return false;
 	}
 
-
-	return feed;
+	return true;
 }
 
 void OcNewsApi::add_custom_headers(curl_slist** /* custom_headers */)

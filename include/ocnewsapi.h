@@ -27,6 +27,7 @@ public:
 private:
 	typedef std::map<std::string, std::pair<rsspp::Feed, long>> FeedMap;
 	std::string retrieve_auth();
+	bool fetch_items(long feed_id, rsspp::Feed& feed);
 	bool query(const std::string& query,
 		nlohmann::json* result = nullptr,
 		const std::string& post = "");
