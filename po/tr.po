@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: newsboat\n"
 "Report-Msgid-Bugs-To: https://github.com/newsboat/newsboat/issues\n"
 "POT-Creation-Date: 2026-12-13 14:01+0300\n"
-"PO-Revision-Date: 2026-09-20 18:00+0300\n"
+"PO-Revision-Date: 2026-12-13 18:00+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: https://github.com/bitigchi/newsboat\n"
 "Language: tr\n"
@@ -2030,9 +2030,9 @@ msgid "Error: feed contains no items!"
 msgstr "Hata: Beslemede bir şey yok!"
 
 #: src/view.cpp:531
-#, fuzzy
 msgid "Error: feed contains no items! You can try reloading the feed"
-msgstr "Hata: Beslemede bir şey yok!"
+msgstr ""
+"Hata: Beslemede bir şey yok! Beslemeyi yeniden yüklemeyi deneyebilirsiniz"
 
 #: src/view.cpp:669
 msgid "No tags defined."
