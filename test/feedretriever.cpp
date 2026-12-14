@@ -123,6 +123,42 @@ TEST_CASE("Feed retriever retries download if no data is received",
 	REQUIRE(testServer.num_hits(mockRegistration) == 3);
 }
 
+TEST_CASE("Filtered feeds retry only empty successful downloads", "[FeedRetriever]")
+{
+	ConfigContainer cfg;
+	cfg.set_configvalue("download-retries", "3");
+	auto rsscache = Cache::in_memory(cfg);
+	CurlHandle easyHandle;
+	FeedRetriever feedRetriever(cfg, *rsscache, easyHandle);
+
+	auto& testServer = test_helpers::HttpTestServer::get_instance();
+	const auto address = testServer.get_address();
+	const auto url = strprintf::fmt("http://%s/feed", address);
+
+	SECTION("Empty responses use the same attempt limit as ordinary feeds") {
+		auto endpoint = testServer.add_endpoint("/feed", {}, 200, {}, {});
+		// The filter can produce a feed even when its input is empty.
+		const auto feed = feedRetriever.retrieve("filter:cat data/atom10_1.xml:" + url);
+		REQUIRE(testServer.num_hits(endpoint) == 3);
+		REQUIRE(feed.items.size() == 3);
+	}
+
+	SECTION("A complete response is passed to the filter immediately") {
+		auto xml = test_helpers::read_binary_file("data/atom10_1.xml"_path);
+		auto endpoint = testServer.add_endpoint("/feed", {}, 200, {}, xml);
+		const auto feed = feedRetriever.retrieve("filter:cat:" + url);
+		REQUIRE(testServer.num_hits(endpoint) == 1);
+		REQUIRE(feed.items.size() == 3);
+	}
+
+	SECTION("Not modified and rate limited responses are not retried") {
+		const auto status = GENERATE(as<std::uint16_t> {}, 304, 429);
+		auto endpoint = testServer.add_endpoint("/feed", {}, status, {}, {});
+		feedRetriever.retrieve("filter:cat data/atom10_1.xml:" + url);
+		REQUIRE(testServer.num_hits(endpoint) == 1);
+	}
+}
+
 TEST_CASE("Feed retriever does not retry download on HTTP 304 (Not Modified), 429 (Too Many Requests)",
 	"[FeedRetriever]")
 {

@@ -77,7 +77,8 @@ std::string retrieve_url(const std::string& url,
 	ConfigContainer& cfgcont,
 	const std::string& authinfo = "",
 	const std::string* body = nullptr,
-	const HTTPMethod method = HTTPMethod::GET);
+	const HTTPMethod method = HTTPMethod::GET,
+	int max_attempts = 1);
 std::string run_program(const char* argv[], const std::string& input);
 
 Filepath resolve_tilde(const Filepath&);
