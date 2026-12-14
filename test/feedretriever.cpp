@@ -151,6 +151,44 @@ TEST_CASE("Filtered feeds retry only empty successful downloads", "[FeedRetrieve
 		REQUIRE(feed.items.size() == 3);
 	}
 
+	SECTION("The filter sees fresh cookies and its updates survive retrieval") {
+		test_helpers::TempFile jar;
+		const auto path = jar.get_path().to_locale_string();
+		cfg.set_configvalue("cookie-cache", path);
+		auto endpoint = testServer.add_endpoint("/feed", {}, 200, {
+			{"Set-Cookie", "session=justset; Path=/"},
+		}, test_helpers::read_binary_file("data/atom10_1.xml"_path));
+
+		const auto quoted = utils::preserve_quotes(path);
+		const auto filter = "grep -q justset " + quoted +
+			" && echo filterwrite >> " + quoted + "; cat";
+		const auto feed = feedRetriever.retrieve("filter:" + filter + ":" + url);
+		REQUIRE(feed.items.size() == 3);
+		REQUIRE(testServer.num_hits(endpoint) == 1);
+		const auto bytes = test_helpers::read_binary_file(jar.get_path());
+		const std::string cookies(bytes.begin(), bytes.end());
+		REQUIRE(cookies.find("justset") != std::string::npos);
+		REQUIRE(cookies.find("filterwrite") != std::string::npos);
+	}
+
+	SECTION("Zero attempts skip both HTTP downloads but still run the filter") {
+		cfg.handle_action("download-retries", {"0"});
+		auto endpoint = testServer.add_endpoint("/feed", {}, 200, {}, {});
+		feedRetriever.retrieve(url);
+		REQUIRE(testServer.num_hits(endpoint) == 0);
+		const auto feed = feedRetriever.retrieve("filter:cat data/atom10_1.xml:" + url);
+		REQUIRE(testServer.num_hits(endpoint) == 0);
+		REQUIRE(feed.items.size() == 3);
+	}
+
+	SECTION("Zero HTTP attempts still pass a local file to the filter") {
+		cfg.handle_action("download-retries", {"0"});
+		const auto file = "file://" + utils::getcwd().to_locale_string() +
+			"/data/atom10_1.xml";
+		const auto feed = feedRetriever.retrieve("filter:cat:" + file);
+		REQUIRE(feed.items.size() == 3);
+	}
+
 	SECTION("Not modified and rate limited responses are not retried") {
 		const auto status = GENERATE(as<std::uint16_t> {}, 304, 429);
 		auto endpoint = testServer.add_endpoint("/feed", {}, status, {}, {});

@@ -278,12 +278,16 @@ rsspp::Feed FeedRetriever::get_execplugin(const std::string& plugin)
 rsspp::Feed FeedRetriever::download_filterplugin(const std::string& filter,
 	const std::string& uri)
 {
-	CurlHandle handle;
 	const int attempts = utils::is_http_url(uri)
 		? cfg.get_configvalue_as_int("download-retries")
 		: 1;
-	const auto buf = utils::retrieve_url(uri, handle, cfg, "", nullptr,
-			utils::HTTPMethod::GET, attempts);
+	std::string buf;
+	if (attempts > 0) {
+		// Closing the handle flushes the cookie jar before the filter runs.
+		CurlHandle handle;
+		buf = utils::retrieve_url(uri, handle, cfg, "", nullptr,
+				utils::HTTPMethod::GET, attempts);
+	}
 
 	const char* argv[4] = {"/bin/sh",
 			"-c",
