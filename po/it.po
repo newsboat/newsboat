@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: newsboat 2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/newsboat/newsboat/issues\n"
 "POT-Creation-Date: 2026-12-13 14:01+0300\n"
-"PO-Revision-Date: 2026-09-20 19:52+0200\n"
+"PO-Revision-Date: 2026-12-14 21:23+0100\n"
 "Last-Translator: Mauro Scomparin <scompo@gmail.com>\n"
 "Language-Team: Claudio M. Alessi <somppy@gmail.com>, Leandro Noferini "
 "<leandro@noferini.org>, Mauro Scomparin <scompo@gmail.com>\n"
@@ -2032,9 +2032,8 @@ msgid "Error: feed contains no items!"
 msgstr "Errore: il feed non contiene voci!"
 
 #: src/view.cpp:531
-#, fuzzy
 msgid "Error: feed contains no items! You can try reloading the feed"
-msgstr "Errore: il feed non contiene voci!"
+msgstr "Errore: il feed non contiene voci! Puoi provare a ricarcarlo"
 
 #: src/view.cpp:669
 msgid "No tags defined."
