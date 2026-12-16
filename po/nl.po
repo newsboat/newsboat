@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: newsboat 2.7\n"
 "Report-Msgid-Bugs-To: https://github.com/newsboat/newsboat/issues\n"
 "POT-Creation-Date: 2026-12-13 14:01+0300\n"
-"PO-Revision-Date: 2026-09-21 14:12+0200\n"
+"PO-Revision-Date: 2026-12-16 21:36+0100\n"
 "Last-Translator: Dennis van der Schagt <dennisschagt@gmail.com>\n"
 "Language-Team: Dutch <vertalen@vrijschrift.org>, Erwin Poeze "
 "<donnut@outlook.com>, Dennis van der Schagt <dennisschagt@gmail.com>\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 #: newsboat.cpp:33
 #, c-format
@@ -2037,9 +2037,8 @@ msgid "Error: feed contains no items!"
 msgstr "Fout: feed bevat geen items!"
 
 #: src/view.cpp:531
-#, fuzzy
 msgid "Error: feed contains no items! You can try reloading the feed"
-msgstr "Fout: feed bevat geen items!"
+msgstr "Fout: feed bevat geen items! Je kunt proberen de feed te vernieuwen"
 
 #: src/view.cpp:669
 msgid "No tags defined."
