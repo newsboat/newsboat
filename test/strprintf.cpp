@@ -278,3 +278,24 @@ TEST_CASE("strprintf::fmt() formats Filepath", "[strprintf]")
 	REQUIRE(strprintf::fmt("%s", input) == "/run/shm/");
 	REQUIRE(strprintf::fmt("%s %s", input, input) == "/run/shm/ /run/shm/");
 }
+
+TEST_CASE("strprintf::fmt() formats bounded string_views", "[strprintf]")
+{
+        const std::string input = "newsboat";
+        const std::string_view prefix(input.data(), 4);
+
+        REQUIRE(strprintf::fmt("%s", prefix) == "news");
+        REQUIRE(strprintf::fmt("%15s", prefix) == "           news");
+        REQUIRE(strprintf::fmt("%-15s", prefix) == "news           ");
+        REQUIRE(strprintf::fmt("%.2s", prefix) == "ne");
+        REQUIRE(strprintf::fmt("%.8s", prefix) == "news");
+
+        const std::string_view middle(input.data() + 2, 3);
+        REQUIRE(strprintf::fmt("%s", middle) == "wsb");
+
+        const std::string_view empty(input.data(), 0);
+        REQUIRE(strprintf::fmt("%s", empty) == "");
+
+        REQUIRE(strprintf::fmt("%s / %s", prefix, input) ==
+                "news / newsboat");
+}
