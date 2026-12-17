@@ -220,7 +220,7 @@ msgstr "Newsboat：重新加载完毕，%f 个种子含未读文章（共有 %n 
 
 #: src/configcontainer.cpp:205
 msgid "%4i [%6dMB/%6tMB] [%5p %%] [%12K] %-20S %u -> %F"
-msgstr ""
+msgstr "%4i [%6dMB/%6tMB] [%5p %%] [%12K] %-20S %u -> %F"
 
 #: src/configcontainer.cpp:317
 msgid ""
@@ -532,7 +532,7 @@ msgstr "导出阅读文章列表......"
 msgid ""
 "%<PRIu64> unreachable feeds found. See `cleanup-on-quit` in newsboat(1) for "
 "details."
-msgstr ""
+msgstr "发现 %<PRIu64> 个无法访问的种子。详情请参阅 newsboat(1) 中的 `cleanup-on-quit`。"
 
 #: src/controller.cpp:591
 msgid "Press any key to continue"
@@ -550,7 +550,7 @@ msgstr "错误：无法将所有种子都标记为已读：%s"
 #: src/controller.cpp:728 src/itemutils.cpp:34
 #, c-format
 msgid "Generated filename (%s) is used already."
-msgstr ""
+msgstr "生成的文件名（%s）已被使用。"
 
 #: src/controller.cpp:733 src/itemutils.cpp:39
 #, c-format
@@ -559,7 +559,7 @@ msgstr "当打开队列文件时出错：%s。"
 
 #: src/controller.cpp:737 src/itemutils.cpp:43
 msgid "Item has a non-HTTP enclosure URL."
-msgstr ""
+msgstr "该项目的附件链接不是 HTTP 链接。"
 
 #: src/controller.cpp:759
 #, c-format
@@ -797,9 +797,8 @@ msgid "Cannot open query feeds in the browser!"
 msgstr "不能在浏览器中打开查询的种子！"
 
 #: src/feedlistformaction.cpp:569
-#, fuzzy
 msgid "Cannot open exec feeds in the browser!"
-msgstr "不能在浏览器中打开可执行的种子！"
+msgstr "不能在浏览器中打开 exec 种子！"
 
 #: src/feedlistformaction.cpp:656 src/itemlistformaction.cpp:1387
 msgid "Clear filter"
@@ -880,7 +879,7 @@ msgstr "错误：无法解析过滤器（filter）表达式`%s'：%s"
 #: src/feedlistformaction.cpp:1149
 #, c-format
 msgid "Error: Some filter attributes are not available in feedlist: %s"
-msgstr ""
+msgstr "错误：种子列表中缺少部分过滤器属性：%s"
 
 #: src/feedretriever.cpp:81
 #, c-format
@@ -893,9 +892,8 @@ msgid "Do you really want to overwrite `%s' (y:Yes n:No)? "
 msgstr "你真的想覆盖`%s'么（y:是的 n:不是）？"
 
 #: src/filebrowserformaction.cpp:352
-#, fuzzy
 msgid "Filename: "
-msgstr "文件："
+msgstr "文件名："
 
 #: src/filebrowserformaction.cpp:355
 msgid "Directory: "
@@ -913,7 +911,7 @@ msgstr "保存"
 
 #: src/filebrowserformaction.cpp:385
 msgid "Switch focus"
-msgstr ""
+msgstr "切换焦点"
 
 #: src/filebrowserformaction.cpp:437
 #, c-format
@@ -928,7 +926,7 @@ msgstr "保存文件 - %s"
 #: src/fileurlreader.cpp:60 src/remoteapiurlreader.cpp:41
 #, c-format
 msgid "Warning: Duplicate URL found: %s. Merging tags."
-msgstr ""
+msgstr "警告：发现重复的链接：%s。正在合并标签。"
 
 #: src/fileurlwriter.cpp:18
 #, c-format
@@ -942,19 +940,19 @@ msgid "couldn't parse filter expression `%s': %s"
 msgstr "错误：无法解析过滤器（filter）表达式`%s'：%s"
 
 #: src/formaction.cpp:61
-#, fuzzy, c-format
+#, c-format
 msgid "Operation \"%s\" not handled in dialog \"%s\""
-msgstr "操作 %s 未在 %s 中处理"
+msgstr "操作“%s”未在对话框“%s”中处理"
 
 #: src/formaction.cpp:101
-#, fuzzy, c-format
+#, c-format
 msgid "Too many arguments for %s"
-msgstr "参数太多。"
+msgstr "%s 的参数太多"
 
 #: src/formaction.cpp:169
 #, c-format
 msgid "Too many arguments to \"cmdline\" command: %s"
-msgstr ""
+msgstr "“cmdline”命令的参数太多：%s"
 
 #: src/formaction.cpp:188
 msgid "usage: set <config-option> <value>"
@@ -1031,7 +1029,7 @@ msgstr "书签支持尚未配置。请在配置文件里设置相应变量`bookm
 
 #: src/helpformaction.cpp:124
 msgid "Unbound functions:"
-msgstr ""
+msgstr "未绑定的功能："
 
 #: src/helpformaction.cpp:138
 msgid "Macros:"
@@ -1051,7 +1049,7 @@ msgstr "链接"
 
 #: src/inoreaderurlreader.cpp:36
 msgid "Broadcast items"
-msgstr ""
+msgstr "广播项目"
 
 #: src/inoreaderurlreader.cpp:37
 msgid "Liked items"
@@ -1124,7 +1122,7 @@ msgstr "将以上所有种子都标记为已读......"
 #: src/itemlistformaction.cpp:614 src/itemlistformaction.cpp:630
 #: src/itemviewformaction.cpp:305 src/itemviewformaction.cpp:321
 msgid "Pipe article to command: "
-msgstr ""
+msgstr "将文章通过管道传给命令："
 
 #. i18n: This string is related to the letters in parentheses in the
 #. "Sort by (d)ate/..." and "Reverse Sort by (d)ate/..."
@@ -1158,7 +1156,7 @@ msgstr "错误：应用过滤器失败：%s"
 #, c-format
 msgid "1 day ago"
 msgid_plural "%u days ago"
-msgstr[0] ""
+msgstr[0] "%u 天前"
 
 #: src/itemlistformaction.cpp:1465 src/itemviewformaction.cpp:211
 #: src/itemviewformaction.cpp:631
@@ -1182,7 +1180,7 @@ msgstr "错误：没有提供文件名"
 #: src/itemlistformaction.cpp:1568
 #, c-format
 msgid "Query Feed - %s"
-msgstr ""
+msgstr "查询种子 - %s"
 
 #: src/itemlistformaction.cpp:1575
 #, c-format
@@ -1191,24 +1189,24 @@ msgstr "文章列表 - %s"
 
 #: src/itemlistformaction.cpp:1616
 msgid "yanq"
-msgstr ""
+msgstr "yanq"
 
 #: src/itemlistformaction.cpp:1638
 #, c-format
 msgid ""
 "Overwrite `%s' in `%s'? There are %d more conflicts like this (y:Yes a:Yes "
 "to all n:No q:No to all)"
-msgstr ""
+msgstr "要覆盖 `%s'（位于 `%s'）吗？还有 %d 个类似的冲突（y:是 a:全部是 n:否 q:全部否）"
 
 #: src/itemlistformaction.cpp:1645
 #, c-format
 msgid "Overwrite `%s' in `%s'? (y:Yes n:No)"
-msgstr ""
+msgstr "要覆盖 `%s'（位于 `%s'）吗？（y:是 n:否）"
 
 #: src/itemlistformaction.cpp:1701
 #, c-format
 msgid "Error: Some filter attributes are not available in itemlist: %s"
-msgstr ""
+msgstr "错误：文章列表中缺少部分过滤器属性：%s"
 
 #: src/itemrenderer.cpp:75
 msgid "Feed: "
@@ -1248,12 +1246,12 @@ msgstr "所有链接："
 
 #: src/itemutils.cpp:12
 msgid "Item has no enclosures."
-msgstr ""
+msgstr "该项目没有附件。"
 
 #: src/itemutils.cpp:16
 #, c-format
 msgid "Item's enclosure has non-http link: '%s'"
-msgstr ""
+msgstr "该项目的附件链接不是 http 链接：'%s'"
 
 #: src/itemutils.cpp:24
 #, c-format
@@ -1296,7 +1294,7 @@ msgstr "当标记文章为未读的时候出错：%s"
 #: src/itemviewformaction.cpp:497 src/itemviewformaction.cpp:512
 #: src/keymap.cpp:282
 msgid "Goto URL #"
-msgstr ""
+msgstr "转到链接 #"
 
 #: src/itemviewformaction.cpp:580 src/urlviewformaction.cpp:156
 msgid "Open in Browser"
@@ -1311,7 +1309,7 @@ msgstr "加入队列"
 #: src/itemviewformaction.cpp:728
 #, c-format
 msgid "%3u %% "
-msgstr ""
+msgstr "%3u %% "
 
 #: src/itemviewformaction.cpp:737
 #, c-format
@@ -1333,7 +1331,7 @@ msgstr "打开种子/文章"
 
 #: src/keymap.cpp:78
 msgid "Switch focus between widgets"
-msgstr ""
+msgstr "在控件之间切换焦点"
 
 #: src/keymap.cpp:85
 msgid "Return to previous dialog/Quit"
@@ -1468,9 +1466,8 @@ msgid "Mark download as deleted"
 msgstr "将下载的项目标记为已删除"
 
 #: src/keymap.cpp:331
-#, fuzzy
 msgid "Reload the queue"
-msgstr "将该下载项目加入队列"
+msgstr "重新加载队列"
 
 #: src/keymap.cpp:338
 msgid "Purge finished and deleted downloads from queue"
@@ -1566,7 +1563,7 @@ msgstr "关闭当前选择的对话框"
 
 #: src/keymap.cpp:499
 msgid "View list of open dialogs"
-msgstr ""
+msgstr "查看已打开的对话框列表"
 
 #: src/keymap.cpp:506
 msgid "Go to next dialog"
@@ -1638,39 +1635,39 @@ msgstr "打开链接 10"
 
 #: src/keymap.cpp:628
 msgid "Start cmdline with 1"
-msgstr ""
+msgstr "以 1 开始命令行"
 
 #: src/keymap.cpp:635
 msgid "Start cmdline with 2"
-msgstr ""
+msgstr "以 2 开始命令行"
 
 #: src/keymap.cpp:642
 msgid "Start cmdline with 3"
-msgstr ""
+msgstr "以 3 开始命令行"
 
 #: src/keymap.cpp:649
 msgid "Start cmdline with 4"
-msgstr ""
+msgstr "以 4 开始命令行"
 
 #: src/keymap.cpp:656
 msgid "Start cmdline with 5"
-msgstr ""
+msgstr "以 5 开始命令行"
 
 #: src/keymap.cpp:663
 msgid "Start cmdline with 6"
-msgstr ""
+msgstr "以 6 开始命令行"
 
 #: src/keymap.cpp:670
 msgid "Start cmdline with 7"
-msgstr ""
+msgstr "以 7 开始命令行"
 
 #: src/keymap.cpp:677
 msgid "Start cmdline with 8"
-msgstr ""
+msgstr "以 8 开始命令行"
 
 #: src/keymap.cpp:684
 msgid "Start cmdline with 9"
-msgstr ""
+msgstr "以 9 开始命令行"
 
 #: src/keymap.cpp:692
 msgid "Move to the previous entry"
@@ -1749,19 +1746,19 @@ msgstr "使用 %s 进行认证检查失败（HTTP 响应状态码：%s）"
 msgid ""
 "Skipping pipe URL '%s' for security reasons; if you trust it, add 'exec:%s' "
 "to your urls file manually."
-msgstr ""
+msgstr "出于安全原因，已跳过管道链接 '%s'；如果你信任它，请手动将 'exec:%s' 添加到 urls 文件中。"
 
 #: src/opml.cpp:149
 #, c-format
 msgid ""
 "Ignoring 'filtercmd' attribute '%s' on URL '%s' for security reasons; if you "
 "trust it, replace '%s' with 'filter:%s:%s' in your urls file manually."
-msgstr ""
+msgstr "出于安全原因，已忽略 'filtercmd' 属性 '%s'（链接 '%s'）；如果你信任它，请在 urls 文件中手动将 '%s' 替换为 'filter:%s:%s'。"
 
 #: src/opml.cpp:164 src/opmlurlreader.cpp:90
 #, c-format
 msgid "Skipping URL with unsupported schema: '%s'"
-msgstr ""
+msgstr "已跳过协议不受支持的链接：'%s'"
 
 #: src/opml.cpp:261
 #, c-format
@@ -1918,7 +1915,7 @@ msgstr "参数太少"
 #. See 44f8ceed2371de42bac533733bdd18dab4f41c67.
 #: src/rssitem.cpp:128
 msgid "%a, %d %b %Y %T %z"
-msgstr ""
+msgstr "%a, %d %b %Y %T %z"
 
 #: src/searchresultslistformaction.cpp:20
 msgid "Prev search results"
@@ -1976,16 +1973,16 @@ msgstr "当读取第 %u 行时出错：%s"
 
 #: src/view.cpp:162
 msgid "Error: failed to execute startup commands"
-msgstr ""
+msgstr "错误：执行启动命令失败"
 
 #: src/view.cpp:307
 msgid "Operation ignored in modal dialog"
-msgstr ""
+msgstr "在模态对话框中忽略该操作"
 
 #: src/view.cpp:431
 #, c-format
 msgid "Running browser: %s"
-msgstr ""
+msgstr "正在运行浏览器：%s"
 
 #: src/view.cpp:482
 msgid "No results."
@@ -1996,9 +1993,8 @@ msgid "Error: feed contains no items!"
 msgstr "错误：种子里没有包含任何项目!"
 
 #: src/view.cpp:531
-#, fuzzy
 msgid "Error: feed contains no items! You can try reloading the feed"
-msgstr "错误：种子里没有包含任何项目!"
+msgstr "错误：种子里没有任何项目！你可以尝试重新加载该种子"
 
 #: src/view.cpp:669
 msgid "No tags defined."
@@ -2020,7 +2016,7 @@ msgstr "XML 根节点是 NULL"
 
 #: rss/parser.cpp:281
 msgid "could not parse buffer"
-msgstr ""
+msgstr "无法解析缓冲区"
 
 #: rss/parser.cpp:304
 msgid "could not parse file"
