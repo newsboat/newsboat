@@ -35,9 +35,8 @@ msgid "export OPML feed to stdout"
 msgstr "exporter le fil au format OPML vers la sortie stdout"
 
 #: newsboat.cpp:49
-#, fuzzy
 msgid "export OPML 2.0 feed including tags to stdout"
-msgstr "exporter le fil au format OPML vers la sortie stdout"
+msgstr "exporter les fils au format OPML 2.0, étiquettes comprises, vers la sortie standard"
 
 #: newsboat.cpp:50
 msgid "refresh feeds on start"
@@ -55,34 +54,28 @@ msgid "import OPML file"
 msgstr "importer un fichier OPML"
 
 #: newsboat.cpp:56
-#, fuzzy
 msgid "read RSS feed URLs from <file>"
-msgstr "lire les liens des fils RSS depuis le fichier <fichier_url>"
+msgstr "lire les liens des fils RSS depuis <fichier>"
 
 #: newsboat.cpp:62
-#, fuzzy
 msgid "use <file> as cache file"
-msgstr "utiliser <fichier_cache> comme fichier de cache"
+msgstr "utiliser <fichier> comme fichier de cache"
 
 #: newsboat.cpp:68 src/pbcontroller.cpp:339
-#, fuzzy
 msgid "read configuration from <file>"
-msgstr "lire la configuration depuis <fichier_configuration>"
+msgstr "lire la configuration depuis <fichier>"
 
 #: newsboat.cpp:74 src/pbcontroller.cpp:345
-#, fuzzy
 msgid "use <file> as podcast queue file"
-msgstr "utiliser le fichier <fichier_liste> comme file d'attente"
+msgstr "utiliser <fichier> comme file d'attente des podcasts"
 
 #: newsboat.cpp:80
-#, fuzzy
 msgid "save the input history of the search to <file>"
-msgstr "exporter la liste des articles lus vers <fichier>"
+msgstr "enregistrer l'historique des recherches dans <fichier>"
 
 #: newsboat.cpp:86
-#, fuzzy
 msgid "save the input history of the command line to <file>"
-msgstr "exporter la liste des articles lus vers <fichier>"
+msgstr "enregistrer l'historique de la ligne de commande dans <fichier>"
 
 #: newsboat.cpp:88
 msgid "compact the cache"
@@ -109,18 +102,14 @@ msgid "<loglevel>"
 msgstr "<verbosité_journal>"
 
 #: newsboat.cpp:101 src/pbcontroller.cpp:358
-#, fuzzy
 msgid ""
 "write a log with a certain log level (valid values: 1 to 6, for user error, "
 "critical, error, warning, info, and debug respectively)"
-msgstr ""
-"écrire un fichier de journal, à un certain degré de verbosité (valeurs "
-"acceptées : de 1 à 6)"
+msgstr "écrire un journal avec un certain niveau de détail (valeurs acceptées : de 1 à 6, respectivement pour erreur utilisateur, critique, erreur, avertissement, info et débogage)"
 
 #: newsboat.cpp:108 src/pbcontroller.cpp:365
-#, fuzzy
 msgid "use <file> as output log file"
-msgstr "utiliser <fichier_journal> pour écrire le journal"
+msgstr "utiliser <fichier> comme fichier de journal"
 
 #: newsboat.cpp:114
 msgid "export list of read articles to <file>"
@@ -160,18 +149,17 @@ msgstr "cache"
 #. i18n: This is printed out by --help before the path to the queue file
 #: newsboat.cpp:159
 msgid "podcast queue"
-msgstr ""
+msgstr "file d'attente des podcasts"
 
 #. i18n: This is printed out by --help before the path to the search history file
 #: newsboat.cpp:161
-#, fuzzy
 msgid "search history"
-msgstr "Rechercher : "
+msgstr "historique des recherches"
 
 #. i18n: This is printed out by --help before the path to the cmdline history file
 #: newsboat.cpp:163
 msgid "command line history"
-msgstr ""
+msgstr "historique de la ligne de commande"
 
 #: newsboat.cpp:181 src/pbcontroller.cpp:395
 msgid ""
@@ -238,7 +226,7 @@ msgstr ""
 
 #: src/configcontainer.cpp:205
 msgid "%4i [%6dMB/%6tMB] [%5p %%] [%12K] %-20S %u -> %F"
-msgstr ""
+msgstr "%4i [%6dMB/%6tMB] [%5p %%] [%12K] %-20S %u -> %F"
 
 #: src/configcontainer.cpp:317
 msgid ""
@@ -297,9 +285,9 @@ msgid "%N %V - URLs"
 msgstr "%N %V - Liens"
 
 #: src/configcontainer.cpp:492
-#, fuzzy, c-format
+#, c-format
 msgid "unknown config option: %s"
-msgstr "commande inconnue `%s'"
+msgstr "option de configuration inconnue : %s"
 
 #: src/configdata.cpp:54
 #, c-format
@@ -397,14 +385,10 @@ msgid "%s is inaccessible and can't be created\n"
 msgstr "%s est inaccessible et ne peut être créé\n"
 
 #: src/controller.cpp:285
-#, fuzzy
 msgid ""
 "ERROR: You must set `feedbin-login` and one of `feedbin-password`, `feedbin-"
 "passwordfile` or `feedbin-passwordeval` to use Feedbin\n"
-msgstr ""
-"ERREUR: Une valeur de `freshrss-login`, ainsi que l'une des valeurs de "
-"`freshrss-password`, `freshrss-passwordfile` ou `freshrss-passwordeval` sont "
-"requise pour utiliser FreshRSS\n"
+msgstr "ERREUR : une valeur de `feedbin-login`, ainsi que l'une des valeurs de `feedbin-password`, `feedbin-passwordfile` ou `feedbin-passwordeval`, sont requises pour utiliser Feedbin\n"
 
 #: src/controller.cpp:297
 msgid "ERROR: You must set `freshrss-url` to use FreshRSS\n"
@@ -429,7 +413,7 @@ msgstr ""
 msgid ""
 "ERROR: You must provide an API token or a login/password pair to use "
 "Miniflux. Please set the appropriate miniflux-* settings\n"
-msgstr ""
+msgstr "ERREUR : un jeton d'API ou une paire identifiant/mot de passe est requis pour utiliser Miniflux. Définissez les réglages miniflux-* correspondants\n"
 
 #: src/controller.cpp:353
 msgid ""
@@ -451,7 +435,7 @@ msgstr "Chargement des liens depuis %s..."
 
 #: src/controller.cpp:372
 msgid "Authentication failed."
-msgstr ""
+msgstr "Échec de l'authentification."
 
 #: src/controller.cpp:388
 #, c-format
@@ -511,13 +495,10 @@ msgstr ""
 "en puis réessayez."
 
 #: src/controller.cpp:424
-#, fuzzy
 msgid ""
 "It looks like you haven't configured any feeds in your Feedbin account. "
 "Please do so, and try again."
-msgstr ""
-"Il semble qu'aucun fil ne soit configuré dans votre compte Miniflux. Ajoutez-"
-"en puis réessayez."
+msgstr "Il semble qu'aucun fil ne soit configuré dans votre compte Feedbin. Ajoutez-en puis réessayez."
 
 #: src/controller.cpp:429
 msgid ""
@@ -561,17 +542,15 @@ msgid "Exporting list of read articles..."
 msgstr "Exportation de la liste d'articles lus..."
 
 #: src/controller.cpp:587
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "%<PRIu64> unreachable feeds found. See `cleanup-on-quit` in newsboat(1) for "
 "details."
-msgstr ""
-"Des fils inaccessibles ont été trouvés, voir le réglage `cleanup-on-quit  "
-"yes` ou lancer `newsboat --cleanup`"
+msgstr "%<PRIu64> fils inaccessibles trouvés. Voir `cleanup-on-quit` dans newsboat(1) pour plus de détails."
 
 #: src/controller.cpp:591
 msgid "Press any key to continue"
-msgstr ""
+msgstr "Appuyez sur une touche pour continuer"
 
 #: src/controller.cpp:599
 msgid "failed: "
@@ -593,9 +572,8 @@ msgid "Failed to open queue file: %s."
 msgstr "Echec d'ouverture du fichier de la file d'attente : %s"
 
 #: src/controller.cpp:737 src/itemutils.cpp:43
-#, fuzzy
 msgid "Item has a non-HTTP enclosure URL."
-msgstr "L'élément n'a pas de clôture."
+msgstr "L'élément a une pièce jointe dont l'URL n'est pas en HTTP."
 
 #: src/controller.cpp:759
 #, c-format
@@ -675,7 +653,7 @@ msgstr "erreur"
 
 #: src/download.cpp:70
 msgid "missing"
-msgstr ""
+msgstr "manquant"
 
 #: src/download.cpp:72
 msgid "ready"
@@ -717,27 +695,20 @@ msgstr "Aucun fil sélectionné !"
 #. "Sort by (f)irsttag/..." and "Reverse Sort by
 #. (f)irsttag/..." messages
 #: src/feedlistformaction.cpp:129 src/feedlistformaction.cpp:172
-#, fuzzy
 msgid "ftaulsn"
-msgstr "ptnida"
+msgstr "ptaudrs"
 
 #: src/feedlistformaction.cpp:131
-#, fuzzy
 msgid ""
 "Sort by (f)irsttag/(t)itle/(a)rticlecount/(u)nreadarticlecount/(l)astupdated/"
 "late(s)tunread/(n)one?"
-msgstr ""
-"Trier par (p)remière étiquette/(t)itre/(n)ombre d'articles/nombre d'articles "
-"à l(i)re/(d)ernière mise à jour/(a)ucun ?"
+msgstr "Trier par (p)remière étiquette/(t)itre/nombre d'(a)rticles/nombre d'articles non l(u)s/(d)ernière mise à jour/non lu le plus (r)écent/(s)ans tri ?"
 
 #: src/feedlistformaction.cpp:174
-#, fuzzy
 msgid ""
 "Reverse Sort by (f)irsttag/(t)itle/(a)rticlecount/(u)nreadarticlecount/"
 "(l)astupdated/late(s)tunread/(n)one?"
-msgstr ""
-"Trier en sens inverse par (p)remier tag/(t)itre/(n)nombre d'articles/nombre "
-"d'articles à l(i)re/(d)ernière mise à jour/(a)ucun ?"
+msgstr "Trier en sens inverse par (p)remière étiquette/(t)itre/nombre d'(a)rticles/nombre d'articles non l(u)s/(d)ernière mise à jour/non lu le plus (r)écent/(s)ans tri ?"
 
 #: src/feedlistformaction.cpp:236 src/feedlistformaction.cpp:263
 #: src/feedlistformaction.cpp:592 src/itemlistformaction.cpp:182
@@ -805,9 +776,9 @@ msgid "Marking all feeds read..."
 msgstr "Tous les fils sont marqués comme lus..."
 
 #: src/feedlistformaction.cpp:430 src/itemlistformaction.cpp:709
-#, fuzzy, c-format
+#, c-format
 msgid "No filter found with name `%s'."
-msgstr "Aucun filtre défini."
+msgstr "Aucun filtre nommé `%s' n'a été trouvé."
 
 #: src/feedlistformaction.cpp:438 src/itemlistformaction.cpp:717
 msgid "No filters defined."
@@ -840,20 +811,16 @@ msgstr ""
 "Les fils de requête ne sont pas faits pour être ouverts dans un navigateur !"
 
 #: src/feedlistformaction.cpp:569
-#, fuzzy
 msgid "Cannot open exec feeds in the browser!"
-msgstr ""
-"Les fils de requête ne sont pas faits pour être ouverts dans un navigateur !"
+msgstr "Impossible d'ouvrir les fils exec dans le navigateur !"
 
 #: src/feedlistformaction.cpp:656 src/itemlistformaction.cpp:1387
-#, fuzzy
 msgid "Clear filter"
-msgstr "Appliquer un filtre"
+msgstr "Supprimer le filtre"
 
 #: src/feedlistformaction.cpp:659
-#, fuzzy
 msgid "Clear tag"
-msgstr "Effacer"
+msgstr "Supprimer l'étiquette"
 
 #: src/feedlistformaction.cpp:661 src/helpformaction.cpp:162
 #: src/itemlistformaction.cpp:1389 src/itemviewformaction.cpp:577
@@ -926,7 +893,7 @@ msgstr "Erreur : analyse de l'expression de filtrage impossible `%s' : %s"
 #: src/feedlistformaction.cpp:1149
 #, c-format
 msgid "Error: Some filter attributes are not available in feedlist: %s"
-msgstr ""
+msgstr "Erreur : certains attributs du filtre ne sont pas disponibles dans la liste des fils : %s"
 
 #: src/feedretriever.cpp:81
 #, c-format
@@ -939,9 +906,8 @@ msgid "Do you really want to overwrite `%s' (y:Yes n:No)? "
 msgstr "Souhaitez-vous réellement écraser `%s' (y : Oui n : No)? "
 
 #: src/filebrowserformaction.cpp:352
-#, fuzzy
 msgid "Filename: "
-msgstr "Fichier : "
+msgstr "Nom du fichier : "
 
 #: src/filebrowserformaction.cpp:355
 msgid "Directory: "
@@ -958,9 +924,8 @@ msgid "Save"
 msgstr "Enregistrer"
 
 #: src/filebrowserformaction.cpp:385
-#, fuzzy
 msgid "Switch focus"
-msgstr "Changer de widget actif"
+msgstr "Changer de zone active"
 
 #: src/filebrowserformaction.cpp:437
 #, c-format
@@ -975,7 +940,7 @@ msgstr "Enregistrer les fichiers - %s"
 #: src/fileurlreader.cpp:60 src/remoteapiurlreader.cpp:41
 #, c-format
 msgid "Warning: Duplicate URL found: %s. Merging tags."
-msgstr ""
+msgstr "Avertissement : URL en double trouvée : %s. Fusion des étiquettes."
 
 #: src/fileurlwriter.cpp:18
 #, c-format
@@ -989,28 +954,28 @@ msgid "couldn't parse filter expression `%s': %s"
 msgstr "analyse de l'expression de filtrage impossible `%s' : %s"
 
 #: src/formaction.cpp:61
-#, fuzzy, c-format
+#, c-format
 msgid "Operation \"%s\" not handled in dialog \"%s\""
-msgstr "Opération non trouvée"
+msgstr "L'opération « %s » n'est pas gérée dans la boîte de dialogue « %s »"
 
 #: src/formaction.cpp:101
-#, fuzzy, c-format
+#, c-format
 msgid "Too many arguments for %s"
-msgstr "trop de paramètres."
+msgstr "Trop de paramètres pour %s"
 
 #: src/formaction.cpp:169
 #, c-format
 msgid "Too many arguments to \"cmdline\" command: %s"
-msgstr ""
+msgstr "Trop de paramètres pour la commande « cmdline » : %s"
 
 #: src/formaction.cpp:188
 msgid "usage: set <config-option> <value>"
 msgstr "utilisation : set <config-option> <valeur>"
 
 #: src/formaction.cpp:314
-#, fuzzy, c-format
+#, c-format
 msgid "error setting '%s' to '%s': %s"
-msgstr "Erreur lors de la recherche de `%s' : %s"
+msgstr "erreur lors du réglage de '%s' sur '%s' : %s"
 
 #: src/formaction.cpp:323
 msgid "usage: set <variable>[=<value>]"
@@ -1260,7 +1225,7 @@ msgstr "Ecrire `%s' sur `%s'? (o : Oui n : Non)"
 #: src/itemlistformaction.cpp:1701
 #, c-format
 msgid "Error: Some filter attributes are not available in itemlist: %s"
-msgstr ""
+msgstr "Erreur : certains attributs du filtre ne sont pas disponibles dans la liste des articles : %s"
 
 #: src/itemrenderer.cpp:75
 msgid "Feed: "
@@ -1287,14 +1252,12 @@ msgid "type: "
 msgstr "type : "
 
 #: src/itemrenderer.cpp:129
-#, fuzzy
 msgid "Image"
-msgstr "image"
+msgstr "Image"
 
 #: src/itemrenderer.cpp:129
-#, fuzzy
 msgid "Link"
-msgstr "Lien : "
+msgstr "Lien"
 
 #: src/itemrenderer.cpp:223
 msgid "Links: "
@@ -1365,7 +1328,7 @@ msgstr "Ajouter à la file d'attente"
 #: src/itemviewformaction.cpp:728
 #, c-format
 msgid "%3u %% "
-msgstr ""
+msgstr "%3u %% "
 
 #: src/itemviewformaction.cpp:737
 #, c-format
@@ -1526,9 +1489,8 @@ msgid "Mark download as deleted"
 msgstr "Marquer le téléchargement comme supprimé"
 
 #: src/keymap.cpp:331
-#, fuzzy
 msgid "Reload the queue"
-msgstr "Ajouter un téléchargement à la file d'attente"
+msgstr "Recharger la file d'attente"
 
 #: src/keymap.cpp:338
 msgid "Purge finished and deleted downloads from queue"
@@ -1651,9 +1613,8 @@ msgid "Return to previous search results (if any)"
 msgstr "Retourner aux résultats de la recheche précédente (si existants)"
 
 #: src/keymap.cpp:549
-#, fuzzy
 msgid "Go to the feed of the article"
-msgstr "Passer au prochain article à lire"
+msgstr "Aller au fil de l'article"
 
 #: src/keymap.cpp:557
 msgid "Open URL 1"
@@ -1749,11 +1710,11 @@ msgstr "Passer à la page suivante"
 
 #: src/keymap.cpp:720
 msgid "Move half page up"
-msgstr ""
+msgstr "Remonter d'une demi-page"
 
 #: src/keymap.cpp:727
 msgid "Move half page down"
-msgstr ""
+msgstr "Descendre d'une demi-page"
 
 #: src/keymap.cpp:735
 msgid "Move to the start of page/list"
@@ -1775,14 +1736,13 @@ msgid "`%s' is not a valid key command"
 msgstr "`%s' n'est pas un raccourci correct"
 
 #: src/keymap.cpp:1190
-#, fuzzy
 msgid "failed to parse binding"
-msgstr "Impossible d'ouvrir l'article dans le navigateur"
+msgstr "impossible d'analyser le raccourci"
 
 #: src/keymap.cpp:1218
-#, fuzzy, c-format
+#, c-format
 msgid "unknown context: %s"
-msgstr "commande inconnue `%s'"
+msgstr "contexte inconnu : %s"
 
 #: src/keymap.cpp:1291
 #, c-format
@@ -1802,26 +1762,26 @@ msgstr "l'expression régulière '%s' est invalide : %s"
 #: src/minifluxapi.cpp:58
 #, c-format
 msgid "Authentication check using %s failed (HTTP response code: %s)"
-msgstr ""
+msgstr "La vérification de l'authentification avec %s a échoué (code de réponse HTTP : %s)"
 
 #: src/opml.cpp:125 src/opmlurlreader.cpp:80
 #, c-format
 msgid ""
 "Skipping pipe URL '%s' for security reasons; if you trust it, add 'exec:%s' "
 "to your urls file manually."
-msgstr ""
+msgstr "L'URL de tube '%s' est ignorée pour des raisons de sécurité ; si vous lui faites confiance, ajoutez manuellement 'exec:%s' à votre fichier urls."
 
 #: src/opml.cpp:149
 #, c-format
 msgid ""
 "Ignoring 'filtercmd' attribute '%s' on URL '%s' for security reasons; if you "
 "trust it, replace '%s' with 'filter:%s:%s' in your urls file manually."
-msgstr ""
+msgstr "L'attribut 'filtercmd' '%s' de l'URL '%s' est ignoré pour des raisons de sécurité ; si vous lui faites confiance, remplacez manuellement '%s' par 'filter:%s:%s' dans votre fichier urls."
 
 #: src/opml.cpp:164 src/opmlurlreader.cpp:90
 #, c-format
 msgid "Skipping URL with unsupported schema: '%s'"
-msgstr ""
+msgstr "URL ignorée car son schéma n'est pas pris en charge : '%s'"
 
 #: src/opml.cpp:261
 #, c-format
@@ -1830,11 +1790,11 @@ msgstr "Erreur : échec d'analyse du fichier OPML \"%s\""
 
 #: src/opml.cpp:270
 msgid "the <opml> root element is missing"
-msgstr ""
+msgstr "l'élément racine <opml> est manquant"
 
 #: src/opml.cpp:291
 msgid "the <body> element in the <opml> root element is missing"
-msgstr ""
+msgstr "l'élément <body> est manquant dans l'élément racine <opml>"
 
 #: src/pbcontroller.cpp:75
 #, c-format
@@ -1882,9 +1842,8 @@ msgstr ""
 "x <commande> ...] [-h]\n"
 
 #: src/pbcontroller.cpp:351
-#, fuzzy
 msgid "use <file> as lock file"
-msgstr "utiliser <fichier_journal> pour écrire le journal"
+msgstr "utiliser <fichier> comme fichier de verrouillage"
 
 #: src/pbcontroller.cpp:353
 msgid "start download on startup"
@@ -2067,9 +2026,8 @@ msgid "Error: feed contains no items!"
 msgstr "Erreur : le fil est vide !"
 
 #: src/view.cpp:531
-#, fuzzy
 msgid "Error: feed contains no items! You can try reloading the feed"
-msgstr "Erreur : le fil est vide !"
+msgstr "Erreur : le fil ne contient aucun article ! Vous pouvez essayer de le recharger"
 
 #: src/view.cpp:669
 msgid "No tags defined."
