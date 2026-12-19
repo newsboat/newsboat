@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: newsboat-2.12\n"
 "Report-Msgid-Bugs-To: https://github.com/newsboat/newsboat/issues\n"
 "POT-Creation-Date: 2026-12-13 14:01+0300\n"
-"PO-Revision-Date: 2026-12-19 07:31+0100\n"
+"PO-Revision-Date: 2026-12-19 17:20+0100\n"
 "Last-Translator: Dennis Öberg <contact@dennisoberg.se>\n"
 "Language-Team: Dennis Öberg <contact@dennisoberg.se>, Niklas Grahn "
 "<terra.unknown@yahoo.com>\n"
@@ -578,7 +578,7 @@ msgstr "Kunde inte öppna köfil: %s."
 
 #: src/controller.cpp:737 src/itemutils.cpp:43
 msgid "Item has a non-HTTP enclosure URL."
-msgstr "Postens bilaga har en icke-HTTP-URL: '%s'."
+msgstr "Postens bilaga har en icke-HTTP-URL."
 
 #: src/controller.cpp:759
 #, c-format
