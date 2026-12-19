@@ -123,6 +123,80 @@ TEST_CASE("Feed retriever retries download if no data is received",
 	REQUIRE(testServer.num_hits(mockRegistration) == 3);
 }
 
+TEST_CASE("Filtered feeds retry only empty successful downloads", "[FeedRetriever]")
+{
+	ConfigContainer cfg;
+	cfg.set_configvalue("download-retries", "3");
+	auto rsscache = Cache::in_memory(cfg);
+	CurlHandle easyHandle;
+	FeedRetriever feedRetriever(cfg, *rsscache, easyHandle);
+
+	auto& testServer = test_helpers::HttpTestServer::get_instance();
+	const auto address = testServer.get_address();
+	const auto url = strprintf::fmt("http://%s/feed", address);
+
+	SECTION("Empty responses use the same attempt limit as ordinary feeds") {
+		auto endpoint = testServer.add_endpoint("/feed", {}, 200, {}, {});
+		// The filter can produce a feed even when its input is empty.
+		const auto feed = feedRetriever.retrieve("filter:cat data/atom10_1.xml:" + url);
+		REQUIRE(testServer.num_hits(endpoint) == 3);
+		REQUIRE(feed.items.size() == 3);
+	}
+
+	SECTION("A complete response is passed to the filter immediately") {
+		auto xml = test_helpers::read_binary_file("data/atom10_1.xml"_path);
+		auto endpoint = testServer.add_endpoint("/feed", {}, 200, {}, xml);
+		const auto feed = feedRetriever.retrieve("filter:cat:" + url);
+		REQUIRE(testServer.num_hits(endpoint) == 1);
+		REQUIRE(feed.items.size() == 3);
+	}
+
+	SECTION("The filter sees fresh cookies and its updates survive retrieval") {
+		test_helpers::TempFile jar;
+		const auto path = jar.get_path().to_locale_string();
+		cfg.set_configvalue("cookie-cache", path);
+		auto endpoint = testServer.add_endpoint("/feed", {}, 200, {
+			{"Set-Cookie", "session=justset; Path=/"},
+		}, test_helpers::read_binary_file("data/atom10_1.xml"_path));
+
+		const auto quoted = utils::preserve_quotes(path);
+		const auto filter = "grep -q justset " + quoted +
+			" && echo filterwrite >> " + quoted + "; cat";
+		const auto feed = feedRetriever.retrieve("filter:" + filter + ":" + url);
+		REQUIRE(feed.items.size() == 3);
+		REQUIRE(testServer.num_hits(endpoint) == 1);
+		const auto bytes = test_helpers::read_binary_file(jar.get_path());
+		const std::string cookies(bytes.begin(), bytes.end());
+		REQUIRE(cookies.find("justset") != std::string::npos);
+		REQUIRE(cookies.find("filterwrite") != std::string::npos);
+	}
+
+	SECTION("Zero attempts skip both HTTP downloads but still run the filter") {
+		cfg.handle_action("download-retries", {"0"});
+		auto endpoint = testServer.add_endpoint("/feed", {}, 200, {}, {});
+		feedRetriever.retrieve(url);
+		REQUIRE(testServer.num_hits(endpoint) == 0);
+		const auto feed = feedRetriever.retrieve("filter:cat data/atom10_1.xml:" + url);
+		REQUIRE(testServer.num_hits(endpoint) == 0);
+		REQUIRE(feed.items.size() == 3);
+	}
+
+	SECTION("Zero HTTP attempts still pass a local file to the filter") {
+		cfg.handle_action("download-retries", {"0"});
+		const auto file = "file://" + utils::getcwd().to_locale_string() +
+			"/data/atom10_1.xml";
+		const auto feed = feedRetriever.retrieve("filter:cat:" + file);
+		REQUIRE(feed.items.size() == 3);
+	}
+
+	SECTION("Not modified and rate limited responses are not retried") {
+		const auto status = GENERATE(as<std::uint16_t> {}, 304, 429);
+		auto endpoint = testServer.add_endpoint("/feed", {}, status, {}, {});
+		feedRetriever.retrieve("filter:cat data/atom10_1.xml:" + url);
+		REQUIRE(testServer.num_hits(endpoint) == 1);
+	}
+}
+
 TEST_CASE("Feed retriever does not retry download on HTTP 304 (Not Modified), 429 (Too Many Requests)",
 	"[FeedRetriever]")
 {

@@ -288,7 +288,8 @@ std::string utils::retrieve_url(const std::string& url,
 	ConfigContainer& cfgcont,
 	const std::string& authinfo,
 	const std::string* body,
-	const HTTPMethod method /* = GET */)
+	const HTTPMethod method /* = GET */,
+	int max_attempts)
 {
 	set_common_curl_options(easyhandle, cfgcont);
 	curl_easy_setopt(easyhandle.ptr(), CURLOPT_URL, url.c_str());
@@ -328,6 +329,18 @@ std::string utils::retrieve_url(const std::string& url,
 	errbuf[0] = '\0';
 
 	CURLcode res = curl_easy_perform(easyhandle.ptr());
+	// Match ordinary feed downloads: retry an empty successful response,
+	// never a transfer error, a 304, or a request with side effects.
+	for (int attempt = 1; attempt < max_attempts && res == CURLE_OK
+		&& curlDataReceiver->get_data().empty(); ++attempt) {
+		long status = 0;
+		if (method != HTTPMethod::GET || body != nullptr ||
+			curl_easy_getinfo(easyhandle.ptr(), CURLINFO_RESPONSE_CODE, &status) != CURLE_OK ||
+			status < 200 || status >= 300) {
+			break;
+		}
+		res = curl_easy_perform(easyhandle.ptr());
+	}
 
 	std::stringstream logprefix;
 	logprefix << "utils::retrieve_url(" << http_method_str(method) << " " << url << ")"
