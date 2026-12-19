@@ -1249,6 +1249,9 @@ FmtStrFormatter ItemListFormAction::setup_head_formatter(const std::string& s,
 
 	fmt.register_fmt('U', utils::censor_url(url));
 
+	fmt.register_fmt('d',
+		feed ? utils::utf8_to_locale(feed->description()) : std::string());
+
 	fmt.register_fmt('F', filter_active ? matcher.get_expression() : "");
 
 	return fmt;

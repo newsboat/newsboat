@@ -28,7 +28,7 @@ format:
 [frame="all", grid="all", format="dsv", options="header", cols="30,70"]
 |======================================================================
 Identifier:Meaning
-[[feedlist-format-d]]<<feedlist-format-d,+d+>>:Feed description
+[[feedlist-format-d]]<<feedlist-format-d,+d+>>:Feed description (RSS `<description>` or Atom `<subtitle>`)
 [[feedlist-format-i]]<<feedlist-format-i,+i+>>:Feed index
 [[feedlist-format-l]]<<feedlist-format-l,+l+>>:Feed link
 [[feedlist-format-L]]<<feedlist-format-L,+L+>>:Feed RSS URL
