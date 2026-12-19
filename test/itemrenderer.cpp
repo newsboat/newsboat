@@ -159,6 +159,73 @@ TEST_CASE("item_renderer::to_plain_text() produces a rendered representation "
 		REQUIRE(result == expected);
 	}
 
+	SECTION("Control characters in a podcast enclosure URL are percent-encoded") {
+		item->set_description(ITEM_DESCRIPTON, "text/html");
+		item->set_enclosure_url("https://example.com/see-more.mp3\n/tmp/evil\tfile");
+		item->set_enclosure_type(ITEM_PODCAST_ENCLOSURE_TYPE);
+
+		const auto result = item_renderer::to_plain_text(cfg, *item);
+
+		const auto expected = std::string() +
+			"Feed: " + FEED_TITLE + '\n' +
+			"Title: " + ITEM_TITLE + '\n' +
+			"Author: " + ITEM_AUTHOR + '\n' +
+			"Date: Sun, 30 Sep 2018 19:34:25 +0000\n" +
+			"Link: " + ITEM_LINK + '\n' +
+			"Flags: " + ITEM_FLAGS_RENDERED + '\n' +
+			"Podcast Download URL: https://example.com/see-more.mp3%0A/tmp/evil%09file"
+			+ " (type: " + ITEM_PODCAST_ENCLOSURE_TYPE + ")\n" +
+			" \n" +
+			ITEM_DESCRIPTON_RENDERED + '\n';
+
+		REQUIRE(result == expected);
+	}
+
+	SECTION("Control characters in a relative podcast enclosure URL are percent-encoded") {
+		item->set_description(ITEM_DESCRIPTON, "text/html");
+		item->set_enclosure_url("see-more.mp3\nsecond line");
+
+		const auto result = item_renderer::to_plain_text(cfg, *item);
+
+		const auto expected = std::string() +
+			"Feed: " + FEED_TITLE + '\n' +
+			"Title: " + ITEM_TITLE + '\n' +
+			"Author: " + ITEM_AUTHOR + '\n' +
+			"Date: Sun, 30 Sep 2018 19:34:25 +0000\n" +
+			"Link: " + ITEM_LINK + '\n' +
+			"Flags: " + ITEM_FLAGS_RENDERED + '\n' +
+			"Podcast Download URL: see-more.mp3%0Asecond line\n" +
+			" \n" +
+			ITEM_DESCRIPTON_RENDERED + '\n';
+
+		REQUIRE(result == expected);
+	}
+
+	SECTION("Control characters in an image enclosure URL are percent-encoded") {
+		item->set_description(ITEM_DESCRIPTON, "text/html");
+		item->set_enclosure_url("https://example.com/see-more.png\n/tmp/evil");
+		item->set_enclosure_type(ITEM_IMAGE_ENCLOSURE_TYPE);
+
+		const auto result = item_renderer::to_plain_text(cfg, *item);
+
+		const auto expected = std::string() +
+			"Feed: " + FEED_TITLE + '\n' +
+			"Title: " + ITEM_TITLE + '\n' +
+			"Author: " + ITEM_AUTHOR + '\n' +
+			"Date: Sun, 30 Sep 2018 19:34:25 +0000\n" +
+			"Link: " + ITEM_LINK + '\n' +
+			"Flags: " + ITEM_FLAGS_RENDERED + '\n' +
+			" \n" +
+			"Image[1]\n" +
+			" \n" +
+			ITEM_DESCRIPTON_RENDERED + '\n' +
+			" \n" +
+			"Links: \n" +
+			"[1]: https://example.com/see-more.png%0A/tmp/evil (image)\n";
+
+		REQUIRE(result == expected);
+	}
+
 	SECTION("Item with some links in the description") {
 		item->set_description(
 			ITEM_DESCRIPTON +
