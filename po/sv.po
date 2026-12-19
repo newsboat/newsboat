@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: newsboat-2.12\n"
 "Report-Msgid-Bugs-To: https://github.com/newsboat/newsboat/issues\n"
 "POT-Creation-Date: 2026-12-13 14:01+0300\n"
-"PO-Revision-Date: 2026-06-14 18:48+0200\n"
+"PO-Revision-Date: 2026-12-19 17:20+0100\n"
 "Last-Translator: Dennis Öberg <contact@dennisoberg.se>\n"
 "Language-Team: Dennis Öberg <contact@dennisoberg.se>, Niklas Grahn "
 "<terra.unknown@yahoo.com>\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 #: newsboat.cpp:33
 #, c-format
@@ -577,9 +577,8 @@ msgid "Failed to open queue file: %s."
 msgstr "Kunde inte öppna köfil: %s."
 
 #: src/controller.cpp:737 src/itemutils.cpp:43
-#, fuzzy
 msgid "Item has a non-HTTP enclosure URL."
-msgstr "Posten har inga bilagor."
+msgstr "Postens bilaga har en icke-HTTP-URL."
 
 #: src/controller.cpp:759
 #, c-format
@@ -913,9 +912,8 @@ msgid "Do you really want to overwrite `%s' (y:Yes n:No)? "
 msgstr "Vill du verkligen skriva över %s' (j:Ja n:Nej)? "
 
 #: src/filebrowserformaction.cpp:352
-#, fuzzy
 msgid "Filename: "
-msgstr "Fil: "
+msgstr "Filnamn: "
 
 #: src/filebrowserformaction.cpp:355
 msgid "Directory: "
@@ -932,9 +930,8 @@ msgid "Save"
 msgstr "Spara"
 
 #: src/filebrowserformaction.cpp:385
-#, fuzzy
 msgid "Switch focus"
-msgstr "Växla fokus mellan widgets"
+msgstr "Växla fokus"
 
 #: src/filebrowserformaction.cpp:437
 #, c-format
@@ -1498,9 +1495,8 @@ msgid "Mark download as deleted"
 msgstr "Markera hämtning som borttagen"
 
 #: src/keymap.cpp:331
-#, fuzzy
 msgid "Reload the queue"
-msgstr "Lägg till hämtning i kö"
+msgstr "Ladda om kön"
 
 #: src/keymap.cpp:338
 msgid "Purge finished and deleted downloads from queue"
@@ -1782,6 +1778,8 @@ msgid ""
 "Skipping pipe URL '%s' for security reasons; if you trust it, add 'exec:%s' "
 "to your urls file manually."
 msgstr ""
+"Hoppar av säkerhetsskäl över rör-URL '%s'; om du litar på den, lägg manuellt "
+"till 'exec:%s' i din url-fil."
 
 #: src/opml.cpp:149
 #, c-format
@@ -1789,11 +1787,13 @@ msgid ""
 "Ignoring 'filtercmd' attribute '%s' on URL '%s' for security reasons; if you "
 "trust it, replace '%s' with 'filter:%s:%s' in your urls file manually."
 msgstr ""
+"Ignorerar av säkerhetsskäl attribut '%s' i URL '%s'; om du litar på det, "
+"ersätt manuellt '%s' med 'filter:%s:%s' i din url-fil."
 
 #: src/opml.cpp:164 src/opmlurlreader.cpp:90
 #, c-format
 msgid "Skipping URL with unsupported schema: '%s'"
-msgstr ""
+msgstr "Hoppar över URL med schema som inte stöds: '%s'"
 
 #: src/opml.cpp:261
 #, c-format
@@ -2031,9 +2031,9 @@ msgid "Error: feed contains no items!"
 msgstr "Fel: webbflöde innehåller inga poster!"
 
 #: src/view.cpp:531
-#, fuzzy
 msgid "Error: feed contains no items! You can try reloading the feed"
-msgstr "Fel: webbflöde innehåller inga poster!"
+msgstr ""
+"Fel: webbflöde innehåller inga poster! Du kan prova att ladda om flödet"
 
 #: src/view.cpp:669
 msgid "No tags defined."
