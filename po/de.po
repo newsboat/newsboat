@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: newsboat 0.3\n"
 "Report-Msgid-Bugs-To: https://github.com/newsboat/newsboat/issues\n"
 "POT-Creation-Date: 2026-12-13 14:01+0300\n"
-"PO-Revision-Date: 2026-09-21 18:00+0200\n"
+"PO-Revision-Date: 2026-12-15 18:00+0100\n"
 "Last-Translator: Lysander Trischler <github@lyse.isobeef.org>\n"
 "Language-Team: Andreas Krennmair <ak@newsbeuter.org>, Simon Nagl "
 "<simonnagl@aim.com>, Lysander Trischler <github@lyse.isobeef.org>\n"
@@ -2043,9 +2043,10 @@ msgid "Error: feed contains no items!"
 msgstr "Fehler: Feed enthält keine Elemente!"
 
 #: src/view.cpp:531
-#, fuzzy
 msgid "Error: feed contains no items! You can try reloading the feed"
-msgstr "Fehler: Feed enthält keine Elemente!"
+msgstr ""
+"Fehler: Feed enthält keine Elemente! Sie können versuchen, den Feed "
+"neuzuladen"
 
 #: src/view.cpp:669
 msgid "No tags defined."
