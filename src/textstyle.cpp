@@ -34,22 +34,6 @@ TextStyle::TextStyle(const std::string& fgcolor, const std::string& bgcolor,
 	}
 }
 
-const std::string& TextStyle::get_fgcolor() const
-{
-	return fgcolor;
-}
-
-const std::string& TextStyle::get_bgcolor() const
-{
-	return bgcolor;
-}
-
-const std::vector<std::string>& TextStyle::get_attributes() const
-{
-	return attributes;
-}
-
-
 std::string TextStyle::get_stfl_style_string() const
 {
 	std::string result;
