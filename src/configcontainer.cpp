@@ -245,6 +245,7 @@ ConfigContainer::ConfigContainer()
 	{
 		"selecttag-format",
 		ConfigData("%4i  %T (%u)", ConfigDataType::STR)},
+	{"show-failed-feeds", ConfigData("no", ConfigDataType::BOOL)},
 	{"show-keymap-hint", ConfigData("yes", ConfigDataType::BOOL)},
 	{"show-title-bar", ConfigData("yes", ConfigDataType::BOOL)},
 	{"show-read-articles", ConfigData("yes", ConfigDataType::BOOL)},

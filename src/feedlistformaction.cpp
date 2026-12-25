@@ -605,13 +605,15 @@ void FeedListFormAction::update_visible_feeds(
 {
 	visible_feeds.clear();
 
-	bool show_read = cfg.get_configvalue_as_bool("show-read-feeds");
+	const bool show_read = cfg.get_configvalue_as_bool("show-read-feeds");
+	const bool show_failed = cfg.get_configvalue_as_bool("show-failed-feeds");
 
 	unsigned int i = 0;
 	for (const auto& feed : feeds) {
 		feed->set_index(i + 1);
 		if ((tag == "" || feed->matches_tag(tag)) &&
-			(show_read || feed->unread_item_count() > 0) &&
+			(show_read || feed->unread_item_count() > 0 ||
+				(show_failed && feed->download_failed())) &&
 			(!filter_active || matcher.matches(feed.get())) &&
 			!feed->hidden()) {
 			visible_feeds.push_back(FeedPtrPosPair(feed, i));
