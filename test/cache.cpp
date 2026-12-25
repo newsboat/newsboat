@@ -863,6 +863,26 @@ TEST_CASE(
 	}
 }
 
+TEST_CASE("externalize_rssfeed stores Atom subtitle as feed description",
+	"[Cache][issue3342]")
+{
+	test_helpers::TempFile dbfile;
+	ConfigContainer cfg;
+	auto rsscache = std::make_unique<Cache>(dbfile.get_path(), cfg);
+	const auto feedurl = "file://data/atom10_1.xml";
+	CurlHandle easyHandle;
+	FeedRetriever feed_retriever(cfg, *rsscache, easyHandle);
+	RssParser parser(feedurl, *rsscache, cfg, nullptr);
+	auto initial_feed = parser.parse(feed_retriever.retrieve(feedurl));
+	REQUIRE(initial_feed->description() == "atom description!");
+
+	rsscache->externalize_rssfeed(*initial_feed, false);
+
+	rsscache = std::make_unique<Cache>(dbfile.get_path(), cfg);
+	auto new_feed = rsscache->internalize_rssfeed(feedurl, nullptr);
+	REQUIRE(new_feed->description() == "atom description!");
+}
+
 TEST_CASE("externalize_rssfeed doesn't store more than `max-items` items",
 	"[Cache]")
 {
