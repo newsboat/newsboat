@@ -354,7 +354,6 @@ void RssFeed::purge_deleted_items()
 
 	// Purge in items_guid_map
 	{
-		std::lock_guard<std::mutex> lock2(items_guid_map_mutex);
 		for (const auto& item : items_) {
 			if (item->deleted()) {
 				items_guid_map.erase(item->guid());
