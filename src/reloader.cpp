@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <iostream>
+#include <mutex>
 #include <ncurses.h>
 #include <thread>
 
@@ -64,7 +65,8 @@ bool Reloader::trylock_reload_mutex()
 	return false;
 }
 
-void Reloader::reload(unsigned int pos, CurlHandle& easyhandle, bool show_progress)
+void Reloader::reload(unsigned int pos, CurlHandle& easyhandle,
+	bool single_feed_reload_from_main_thread)
 {
 	ScopeMeasure sm("Reloader::reload");
 	LOG(Level::DEBUG, "Reloader::reload: pos = %u", pos);
@@ -80,9 +82,9 @@ void Reloader::reload(unsigned int pos, CurlHandle& easyhandle, bool show_progre
 		}
 
 		std::string errmsg;
-		const std::string progress = show_progress ?
-			strprintf::fmt("(%u/%u) ", ++reload_progress, reload_progress_max) :
-			"";
+		const std::string progress = single_feed_reload_from_main_thread
+			? ""
+			: strprintf::fmt("(%u/%u) ", ++reload_progress, reload_progress_max);
 		auto message_lifetime = ctrl.get_view()->get_statusline().show_message_until_finished(
 				strprintf::fmt(_("%sLoading %s..."),
 					progress,
@@ -91,6 +93,7 @@ void Reloader::reload(unsigned int pos, CurlHandle& easyhandle, bool show_progre
 		const bool ignore_dl =
 			(cfg.get_configvalue("ignore-mode") == "download");
 
+		std::unique_lock<std::mutex> lock;
 		try {
 			const auto inner_message_lifetime = message_lifetime;
 			message_lifetime.reset();
@@ -108,6 +111,10 @@ void Reloader::reload(unsigned int pos, CurlHandle& easyhandle, bool show_progre
 			RssParser parser(oldfeed->rssurl(), rsscache, cfg, ign);
 
 			std::shared_ptr<RssFeed> newfeed = parser.parse(feed);
+			if (!single_feed_reload_from_main_thread) {
+				sm.stopover("lock mutex");
+				lock = ctrl.get_view()->lock_low_prio();
+			}
 			sm.stopover("start replacing feed");
 			if (newfeed != nullptr) {
 				ctrl.replace_feed(*oldfeed, *newfeed, pos);
@@ -203,6 +210,8 @@ void Reloader::reload_all()
 	}
 	reload_indexes_impl(v);
 
+	auto lock = ctrl.get_view()->lock_low_prio();
+
 	// refresh query feeds (update and sort)
 	LOG(Level::DEBUG, "Reloader::reload_all: refresh query feeds");
 	for (const auto& feed : ctrl.get_feedcontainer().get_all_feeds()) {
@@ -258,7 +267,8 @@ void Reloader::reload_indexes_impl(std::vector<unsigned int> indexes)
 			LOG(Level::DEBUG,
 				"Reloader::reload_indexes_impl: reloading feed #%u",
 				feed_index);
-			reload(feed_index, easyhandle, true);
+			constexpr bool single_feed_reload_from_main_thread = false;
+			reload(feed_index, easyhandle, single_feed_reload_from_main_thread);
 		}
 	}, indexes.size());
 }
@@ -273,6 +283,7 @@ void Reloader::reload_indexes(const std::vector<unsigned int>& indexes)
 
 	reload_indexes_impl(indexes);
 
+	auto lock = ctrl.get_view()->lock_low_prio();
 	notify_reload_finished(unread_feeds, unread_articles);
 }
 

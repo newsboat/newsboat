@@ -33,10 +33,11 @@ public:
 	///
 	/// Reloads the feed at position \a pos in the feeds list (as kept by
 	/// feedscontainer).
-	void reload(unsigned int pos)
+	void reload_single_feed_from_main_thread(unsigned int pos)
 	{
 		CurlHandle easyHandle;
-		reload(pos, easyHandle, false);
+		constexpr bool single_feed_reload_from_main_thread = true;
+		reload(pos, easyHandle, single_feed_reload_from_main_thread);
 	}
 
 	/// \brief Reloads all feeds, spawning threads as necessary.
@@ -54,12 +55,15 @@ private:
 	/// \brief Reloads given feed.
 	///
 	/// Reloads the feed at position \a pos in the feeds list (as kept by
-	/// feedscontainer). \a show_progress specifies if a progress indicator
+	/// feedscontainer). \a single_feed_reload_from_main_thread specifies whether
+	/// this reload is a single feed reload called from the main thread.
+	/// If this is not a single feed reload, a progress indicator
 	/// (`[<progress>/<total_feeds>]`) should be included when updating the status
 	/// message (at the bottom of the screen). All network requests are made
 	/// through \a easyhandle. If the handle is not provided, this method creates
 	/// a temporary handle which is destroyed before returning from it.
-	void reload(unsigned int pos, CurlHandle& easyhandle, bool show_progress);
+	void reload(unsigned int pos, CurlHandle& easyhandle,
+		bool single_feed_reload_from_main_thread);
 
 	/// \brief Notify in various ways that there are new unread feeds or
 	/// articles.
