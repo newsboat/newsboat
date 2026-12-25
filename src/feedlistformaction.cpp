@@ -90,7 +90,7 @@ bool FeedListFormAction::process_operation(Operation op,
 		pos = visible_feeds[selected_pos].second;
 	}
 	bool quit = false;
-REDO:
+
 	switch (op) {
 	case OP_OPEN: {
 		if (f.get_focus() == "feeds") {
@@ -502,16 +502,16 @@ REDO:
 		break;
 	case OP_QUIT:
 		if (tag != "") {
-			op = OP_CLEARTAG;
-			goto REDO;
-		}
-		LOG(Level::INFO, "FeedListFormAction: quitting");
-		if (bindingType == BindingType::Macro ||
-			!cfg.get_configvalue_as_bool("confirm-exit") ||
-			v.confirm(
-				_("Do you really want to quit (y:Yes n:No)? "),
-				_("yn")) == *_("y")) {
-			quit = true;
+			return process_operation(OP_CLEARTAG, {});
+		} else {
+			LOG(Level::INFO, "FeedListFormAction: quitting");
+			if (bindingType == BindingType::Macro ||
+				!cfg.get_configvalue_as_bool("confirm-exit") ||
+				v.confirm(
+					_("Do you really want to quit (y:Yes n:No)? "),
+					_("yn")) == *_("y")) {
+				quit = true;
+			}
 		}
 		break;
 	case OP_HARDQUIT:
