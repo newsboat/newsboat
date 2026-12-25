@@ -15,6 +15,7 @@ fn main() {
         "src/matchererror.rs",
         "src/scopemeasure.rs",
         "src/stflrichtext.rs",
+        "src/textstyle.rs",
         "src/utils.rs",
     ])
     // Keep in sync with c++ version specified in Makefile

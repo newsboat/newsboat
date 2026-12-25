@@ -1,0 +1,15 @@
+use libnewsboat::textstyle::TextStyle;
+
+#[cxx::bridge(namespace = "newsboat::textstyle::bridged")]
+mod bridged {
+    extern "Rust" {
+        fn get_stfl_style_string(fgcolor: &str, bgcolor: &str, attributes: &[&str]) -> String;
+    }
+}
+
+fn get_stfl_style_string(fgcolor: &str, bgcolor: &str, attributes: &[&str], ) -> String
+{
+    match TextStyle::from(fgcolor, bgcolor, attributes) {
+        Ok(text_style) => text_style.get_stfl_style_string(),
+    }
+}
