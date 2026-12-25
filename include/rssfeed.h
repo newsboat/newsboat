@@ -182,6 +182,11 @@ public:
 
 	std::string get_status();
 
+	bool download_failed()
+	{
+		std::lock_guard<std::mutex> guard(status_mutex_);
+		return status_ == DlStatus::DL_ERROR;
+	}
 	void reset_status()
 	{
 		std::lock_guard<std::mutex> guard(status_mutex_);
