@@ -88,7 +88,7 @@ void prepare_header(
 		auto dlurl = strprintf::fmt(
 				"%s%s",
 				_("Podcast Download URL: "),
-				utils::censor_url(item.enclosure_url()));
+				utils::censor_url(utils::sanitize_url(item.enclosure_url())));
 		if (!item.enclosure_type().empty()) {
 			dlurl.append(
 				strprintf::fmt(" (%s%s)",
@@ -130,7 +130,7 @@ void prepare_enclosure(RssItem& item,
 		const std::string description = (enclosure_description.empty() ? fallback_description :
 				enclosure_description);
 		const auto link = utils::censor_url(
-				utils::absolute_url(get_item_base_link(item), enclosure_url));
+				utils::absolute_url(get_item_base_link(item), utils::sanitize_url(enclosure_url)));
 		const auto link_number = links.add_link(link, link_type);
 
 		std::string text = "";
