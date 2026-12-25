@@ -14,9 +14,7 @@ public:
 	std::string get_stfl_style_string() const;
 
 private:
-	std::string fgcolor;
-	std::string bgcolor;
-	std::vector<std::string> attributes;
+	std::string stfl_style_string;
 };
 
 } // namespace newsboat
