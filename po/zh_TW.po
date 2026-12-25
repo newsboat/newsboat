@@ -3,8 +3,8 @@ msgstr ""
 "Project-Id-Version: newsboat 1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/newsboat/newsboat/issues\n"
 "POT-Creation-Date: 2026-12-13 14:01+0300\n"
-"PO-Revision-Date: 2010-03-03 16:55+0800\n"
-"Last-Translator: Aeglos <aeglos.lin@gmail.com>\n"
+"PO-Revision-Date: 2026-12-25 18:55+0800\n"
+"Last-Translator: Alan Chan\n"
 "Language-Team: \n"
 "Language: zh_TW\n"
 "MIME-Version: 1.0\n"
@@ -30,9 +30,8 @@ msgid "export OPML feed to stdout"
 msgstr "匯出OPML來源到標準輸出"
 
 #: newsboat.cpp:49
-#, fuzzy
 msgid "export OPML 2.0 feed including tags to stdout"
-msgstr "匯出OPML來源到標準輸出"
+msgstr "匯出包含標籤的 OPML 2.0 來源到標準輸出"
 
 #: newsboat.cpp:50
 msgid "refresh feeds on start"
@@ -50,38 +49,32 @@ msgid "import OPML file"
 msgstr "匯入OPML檔案"
 
 #: newsboat.cpp:56
-#, fuzzy
 msgid "read RSS feed URLs from <file>"
-msgstr "從<網址檔案>讀取RSS來源的網址"
+msgstr "從 <file> 讀取 RSS 來源網址"
 
 #: newsboat.cpp:62
-#, fuzzy
 msgid "use <file> as cache file"
-msgstr "使用<快取檔案>作為快取檔案"
+msgstr "使用 <file> 作為快取檔案"
 
 #: newsboat.cpp:68 src/pbcontroller.cpp:339
-#, fuzzy
 msgid "read configuration from <file>"
-msgstr "從<組態檔案>讀取組態"
+msgstr "從 <file> 讀取設定"
 
 #: newsboat.cpp:74 src/pbcontroller.cpp:345
-#, fuzzy
 msgid "use <file> as podcast queue file"
-msgstr "使用<快取檔案>作為快取檔案"
+msgstr "使用 <file> 作為 Podcast 隊列檔案"
 
 #: newsboat.cpp:80
-#, fuzzy
 msgid "save the input history of the search to <file>"
-msgstr "匯出已閱讀文章列表至<檔案>"
+msgstr "將搜尋輸入歷史儲存到 <file>"
 
 #: newsboat.cpp:86
-#, fuzzy
 msgid "save the input history of the command line to <file>"
-msgstr "匯出已閱讀文章列表至<檔案>"
+msgstr "將命令列輸入歷史儲存到 <file>"
 
 #: newsboat.cpp:88
 msgid "compact the cache"
-msgstr ""
+msgstr "壓縮快取"
 
 #: newsboat.cpp:92
 msgid "<command>..."
@@ -93,7 +86,7 @@ msgstr "執行列出的命令"
 
 #: newsboat.cpp:95
 msgid "quiet startup"
-msgstr ""
+msgstr "安靜啟動"
 
 #: newsboat.cpp:96
 msgid "get version information"
@@ -104,16 +97,16 @@ msgid "<loglevel>"
 msgstr "<記錄層級>"
 
 #: newsboat.cpp:101 src/pbcontroller.cpp:358
-#, fuzzy
 msgid ""
 "write a log with a certain log level (valid values: 1 to 6, for user error, "
 "critical, error, warning, info, and debug respectively)"
-msgstr "依記錄層級(有效值：1到6)進行記錄"
+msgstr ""
+"以指定的記錄層級寫入記錄（有效值：1 到 6，分別代表使用者錯誤、嚴重、錯誤"
+"、警告、資訊和除錯）"
 
 #: newsboat.cpp:108 src/pbcontroller.cpp:365
-#, fuzzy
 msgid "use <file> as output log file"
-msgstr "使用<記錄檔案>作為輸出的記錄檔"
+msgstr "使用 <file> 作為輸出記錄檔"
 
 #: newsboat.cpp:114
 msgid "export list of read articles to <file>"
@@ -129,146 +122,146 @@ msgstr "這份說明"
 
 #: newsboat.cpp:123
 msgid "remove unreferenced items from cache"
-msgstr ""
+msgstr "從快取中移除未被引用的項目"
 
 #: newsboat.cpp:151
-#, fuzzy
 msgid "Files:"
-msgstr "檔案: "
+msgstr "檔案："
 
 #. i18n: This is printed out by --help before the path to the config file
 #: newsboat.cpp:153
-#, fuzzy
 msgid "configuration"
-msgstr "載入設定檔..."
+msgstr "設定"
 
 #. i18n This is printed out by --help before the path to the urls file
 #: newsboat.cpp:155
-#, fuzzy
 msgid "feed URLs"
-msgstr "網址"
+msgstr "來源網址"
 
 #. i18n This is printed out by --help before the path to the cache file
 #: newsboat.cpp:157
-#, fuzzy
 msgid "cache"
-msgstr "<快取檔案>"
+msgstr "快取"
 
 #. i18n: This is printed out by --help before the path to the queue file
 #: newsboat.cpp:159
 msgid "podcast queue"
-msgstr ""
+msgstr "Podcast 隊列"
 
 #. i18n: This is printed out by --help before the path to the search history file
 #: newsboat.cpp:161
-#, fuzzy
 msgid "search history"
-msgstr "搜尋: "
+msgstr "搜尋歷史"
 
 #. i18n: This is printed out by --help before the path to the cmdline history file
 #: newsboat.cpp:163
 msgid "command line history"
-msgstr ""
+msgstr "命令列歷史"
 
 #: newsboat.cpp:181 src/pbcontroller.cpp:395
 msgid ""
 "Support at #newsboat at https://libera.chat or on our mailing list https://"
 "groups.google.com/g/newsboat"
 msgstr ""
+"支援管道：https://libera.chat 上的 #newsboat，或我們的郵寄清單 https://g"
+"roups.google.com/g/newsboat"
 
 #: newsboat.cpp:184 src/pbcontroller.cpp:398
 msgid "For more information, check out https://newsboat.org/"
-msgstr ""
+msgstr "更多資訊請參閱 https://newsboat.org/"
 
 #: newsboat.cpp:205
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "Newsboat is free software licensed under the MIT License. (Type `%s -vv' to "
 "see the full text.)"
-msgstr "newsboat是基於MIT/X Consortium License發佈的自由軟體"
+msgstr "Newsboat 是以 MIT 授權條款發佈的自由軟體。（輸入 `%s -vv' 查看全文。）"
 
 #: newsboat.cpp:210
 msgid "It bundles:"
-msgstr ""
+msgstr "它內含："
 
 #: newsboat.cpp:211
 msgid ""
 "- JSON for Modern C++ library, licensed under the MIT License: https://"
 "github.com/nlohmann/json"
 msgstr ""
+"- JSON for Modern C++ 程式庫，以 MIT 授權條款發佈：https://github.com/nl"
+"ohmann/json"
 
 #: newsboat.cpp:214
 msgid ""
 "- expected-lite library, licensed under the Boost Software License: https://"
 "github.com/martinmoene/expected-lite"
 msgstr ""
+"- expected-lite 程式庫，以 Boost Software License 發佈：https://github.c"
+"om/martinmoene/expected-lite"
 
 #: newsboat.cpp:288
 #, c-format
 msgid "Caught newsboat::DbException with message: %s"
-msgstr ""
+msgstr "捕獲到 newsboat::DbException，訊息為：%s"
 
 #: newsboat.cpp:295
 #, c-format
 msgid "Caught newsboat::MatcherException with message: %s"
-msgstr ""
+msgstr "捕獲到 newsboat::MatcherException，訊息為：%s"
 
 #: newsboat.cpp:301 podboat.cpp:40
 #, c-format
 msgid "Caught newsboat::Exception with message: %s"
-msgstr ""
+msgstr "捕獲到 newsboat::Exception，訊息為：%s"
 
 #: src/configcontainer.cpp:176
-#, fuzzy, c-format
+#, c-format
 msgid "Newsboat: finished reload, %f unread feeds (%n unread articles total)"
-msgstr "newsboat:重新載入完成, %f個來源含未讀文章(共有 %n 篇未讀文章)"
+msgstr "Newsboat：重新載入完成，%f 個來源含未讀文章（共有 %n 篇未讀文章）"
 
 #: src/configcontainer.cpp:205
 msgid "%4i [%6dMB/%6tMB] [%5p %%] [%12K] %-20S %u -> %F"
-msgstr ""
+msgstr "%4i [%6dMB/%6tMB] [%5p %%] [%12K] %-20S %u -> %F"
 
 #: src/configcontainer.cpp:317
-#, fuzzy
 msgid ""
 "%N %V - Articles in feed '%T' (%u unread, %t total)%?F? matching filter "
 "'%F'&? - %U"
-msgstr "%N %V - 來源 '%T' 裡的文章（%u 未讀, 共有 %t 篇） - %U"
+msgstr ""
+"%N %V - 來源 '%T' 中的文章（%u 篇未讀，共有 %t 篇）%?F? 符合篩選器 '%F'&"
+"? - %U"
 
 #: src/configcontainer.cpp:321
 msgid "%N %V - Dialogs"
 msgstr "%N %V - 對話窗"
 
 #: src/configcontainer.cpp:324
-#, fuzzy
 msgid ""
 "%N %V - %?F?Feeds&Your feeds? (%u unread, %t total)%?F? matching filter "
 "'%F'&?%?T? - tag '%T'&?"
-msgstr "%N %V - 你的來源 (%u 篇未讀, 共有 %t 篇)%?T? - 標籤 `%T'&?"
+msgstr ""
+"%N %V - %?F?來源&你的來源?（%u 篇未讀，共有 %t 篇）%?F? 符合篩選器 '%F'&"
+"?%?T? - 標籤 '%T'&?"
 
 #: src/configcontainer.cpp:328
 msgid "%N %V - %?O?Open File&Save File? - %f"
 msgstr "%N %V - %?O?打開檔案&儲存檔案? - %f"
 
 #: src/configcontainer.cpp:332
-#, fuzzy
 msgid "%N %V - %?O?Open Directory&Save File? - %f"
-msgstr "%N %V - %?O?打開檔案&儲存檔案? - %f"
+msgstr "%N %V - %?O?開啟目錄&儲存檔案? - %f"
 
 #: src/configcontainer.cpp:336
 msgid "%N %V - Help"
 msgstr "%N %V - 說明"
 
 #: src/configcontainer.cpp:339
-#, fuzzy
 msgid "%N %V - Article '%T' (%u unread, %t total)"
-msgstr "%N %V - 來源 '%T' 裡的文章（%u 未讀, 共有 %t 篇） - %U"
+msgstr "%N %V - 文章 '%T'（%u 篇未讀，共有 %t 篇）"
 
 #: src/configcontainer.cpp:343
-#, fuzzy
 msgid ""
 "%N %V - Search results for '%s' (%u unread, %t total)%?F? matching filter "
 "'%F'&?"
-msgstr "%N %V - 搜尋結果 (%u 未讀, 共有 %t)"
+msgstr "%N %V - '%s' 的搜尋結果（%u 篇未讀，共有 %t 篇）%?F? 符合篩選器 '%F'&?"
 
 #: src/configcontainer.cpp:347
 msgid "%N %V - Select Filter"
@@ -283,9 +276,9 @@ msgid "%N %V - URLs"
 msgstr "%N %V - 網址"
 
 #: src/configcontainer.cpp:492
-#, fuzzy, c-format
+#, c-format
 msgid "unknown config option: %s"
-msgstr "未知的命令 `%s' "
+msgstr "未知的設定選項：%s"
 
 #: src/configdata.cpp:54
 #, c-format
@@ -311,9 +304,8 @@ msgid "too few parameters."
 msgstr "參數過少"
 
 #: src/confighandlerexception.cpp:23
-#, fuzzy
 msgid "too many parameters."
-msgstr "參數過少"
+msgstr "參數過多。"
 
 #: src/confighandlerexception.cpp:25
 msgid "unknown command (bug)."
@@ -326,7 +318,7 @@ msgstr "無法打開檔案"
 #: src/configparser.cpp:101
 #, c-format
 msgid "%s line %u"
-msgstr ""
+msgstr "%s 第 %u 行"
 
 #: src/configparser.cpp:128
 #, c-format
@@ -334,9 +326,9 @@ msgid "unknown command `%s'"
 msgstr "未知的命令 `%s' "
 
 #: src/configparser.cpp:135
-#, fuzzy, c-format
+#, c-format
 msgid "Error while processing command `%s' (%s): %s"
-msgstr "在處理命令`%s'(%s 第 %u 行)時發生錯誤: %s"
+msgstr "處理命令 `%s'（%s）時發生錯誤：%s"
 
 #: src/controller.cpp:142 src/pbcontroller.cpp:235
 #, c-format
@@ -356,13 +348,13 @@ msgid "done."
 msgstr "完成。"
 
 #: src/controller.cpp:201 src/pbcontroller.cpp:244
-#, fuzzy, c-format
+#, c-format
 msgid "Error: an instance of %s is already running (PID: %s)"
-msgstr "錯誤：已有一個%s程序在執行中（PID: %u)"
+msgstr "錯誤：已有一個 %s 執行個體在執行中（PID：%s）"
 
 #: src/controller.cpp:207 src/pbcontroller.cpp:250
 msgid "Error: "
-msgstr ""
+msgstr "錯誤： "
 
 #: src/controller.cpp:213 src/controller.cpp:440
 msgid "Opening cache..."
@@ -375,49 +367,57 @@ msgstr "錯誤:打開快取檔案`%s' 失敗:%s"
 
 #: src/controller.cpp:258
 msgid "ERROR: You must set `cookie-cache` to use NewsBlur.\n"
-msgstr ""
+msgstr "錯誤：使用 NewsBlur 前必須設定 `cookie-cache`。\n"
 
 #: src/controller.cpp:266
 #, c-format
 msgid "%s is inaccessible and can't be created\n"
-msgstr ""
+msgstr "%s 無法存取且無法建立\n"
 
 #: src/controller.cpp:285
 msgid ""
 "ERROR: You must set `feedbin-login` and one of `feedbin-password`, `feedbin-"
 "passwordfile` or `feedbin-passwordeval` to use Feedbin\n"
 msgstr ""
+"錯誤：使用 Feedbin 前必須設定 `feedbin-login`，以及 `feedbin-password`、"
+"`feedbin-passwordfile` 或 `feedbin-passwordeval` 其中之一\n"
 
 #: src/controller.cpp:297
 msgid "ERROR: You must set `freshrss-url` to use FreshRSS\n"
-msgstr ""
+msgstr "錯誤：使用 FreshRSS 前必須設定 `freshrss-url`\n"
 
 #: src/controller.cpp:309
 msgid ""
 "ERROR: You must set `freshrss-login` and one of `freshrss-password`, "
 "`freshrss-passwordfile` or `freshrss-passwordeval` to use FreshRSS\n"
 msgstr ""
+"錯誤：使用 FreshRSS 前必須設定 `freshrss-login`，以及 `freshrss-password"
+"`、`freshrss-passwordfile` 或 `freshrss-passwordeval` 其中之一\n"
 
 #: src/controller.cpp:325
 msgid "ERROR: You must set `miniflux-url` to use Miniflux\n"
-msgstr ""
+msgstr "錯誤：使用 Miniflux 前必須設定 `miniflux-url`\n"
 
 #: src/controller.cpp:342
 msgid ""
 "ERROR: You must provide an API token or a login/password pair to use "
 "Miniflux. Please set the appropriate miniflux-* settings\n"
 msgstr ""
+"錯誤：使用 Miniflux 前必須提供 API 權杖或登入名稱／密碼組合。請設定適當"
+"的 miniflux-* 設定\n"
 
 #: src/controller.cpp:353
 msgid ""
 "ERROR: You must set *both* `inoreader-app-id` and `inoreader-app-key` to use "
 "Inoreader.\n"
 msgstr ""
+"錯誤：使用 Inoreader 前必須*同時*設定 `inoreader-app-id` 和 `inoreader-a"
+"pp-key`。\n"
 
 #: src/controller.cpp:360
 #, c-format
 msgid "ERROR: Unknown urls-source `%s'"
-msgstr ""
+msgstr "錯誤：未知的 urls-source `%s'"
 
 #: src/controller.cpp:367
 #, c-format
@@ -426,7 +426,7 @@ msgstr "從 %s 中載入鏈結..."
 
 #: src/controller.cpp:372
 msgid "Authentication failed."
-msgstr ""
+msgstr "驗證失敗。"
 
 #: src/controller.cpp:388
 #, c-format
@@ -442,60 +442,49 @@ msgid ""
 msgstr "看起來你訂閱的OPML沒有任何來源。請先加入來源，然後再試一次。"
 
 #: src/controller.cpp:399
-#, fuzzy
 msgid ""
 "It looks like you haven't configured any feeds in your The Old Reader "
 "account. Please do so, and try again."
 msgstr ""
-"看來你還沒有在Google Reader帳號裡配置任何來源。請先配置來源，然後再試一次。"
+"看來你尚未在 The Old Reader 帳號中設定任何來源。請先設定，然後再試一次。"
 
 #: src/controller.cpp:404
-#, fuzzy
 msgid ""
 "It looks like you haven't configured any feeds in your Tiny Tiny RSS "
 "account. Please do so, and try again."
-msgstr ""
-"看來你還沒有在Google Reader帳號裡配置任何來源。請先配置來源，然後再試一次。"
+msgstr "看來你尚未在 Tiny Tiny RSS 帳號中設定任何來源。請先設定，然後再試一次。"
 
 #: src/controller.cpp:409
-#, fuzzy
 msgid ""
 "It looks like you haven't configured any feeds in your NewsBlur account. "
 "Please do so, and try again."
-msgstr ""
-"看來你還沒有在Google Reader帳號裡配置任何來源。請先配置來源，然後再試一次。"
+msgstr "看來你尚未在 NewsBlur 帳號中設定任何來源。請先設定，然後再試一次。"
 
 #: src/controller.cpp:414
-#, fuzzy
 msgid ""
 "It looks like you haven't configured any feeds in your Inoreader account. "
 "Please do so, and try again."
-msgstr ""
-"看來你還沒有在Google Reader帳號裡配置任何來源。請先配置來源，然後再試一次。"
+msgstr "看來你尚未在 Inoreader 帳號中設定任何來源。請先設定，然後再試一次。"
 
 #: src/controller.cpp:419
-#, fuzzy
 msgid ""
 "It looks like you haven't configured any feeds in your Miniflux account. "
 "Please do so, and try again."
-msgstr ""
-"看來你還沒有在Google Reader帳號裡配置任何來源。請先配置來源，然後再試一次。"
+msgstr "看來你尚未在 Miniflux 帳號中設定任何來源。請先設定，然後再試一次。"
 
 #: src/controller.cpp:424
-#, fuzzy
 msgid ""
 "It looks like you haven't configured any feeds in your Feedbin account. "
 "Please do so, and try again."
-msgstr ""
-"看來你還沒有在Google Reader帳號裡配置任何來源。請先配置來源，然後再試一次。"
+msgstr "看來你尚未在 Feedbin 帳號中設定任何來源。請先設定，然後再試一次。"
 
 #: src/controller.cpp:429
-#, fuzzy
 msgid ""
 "It looks like you haven't configured any feeds in your Owncloud/Nextcloud "
 "account. Please do so, and try again."
 msgstr ""
-"看來你還沒有在Google Reader帳號裡配置任何來源。請先配置來源，然後再試一次。"
+"看來你尚未在 Owncloud/Nextcloud 帳號中設定任何來源。請先設定，然後再試一"
+"次。"
 
 #: src/controller.cpp:442
 msgid "Cleaning up cache thoroughly..."
@@ -536,10 +525,12 @@ msgid ""
 "%<PRIu64> unreachable feeds found. See `cleanup-on-quit` in newsboat(1) for "
 "details."
 msgstr ""
+"發現 %<PRIu64> 個無法連線的來源。詳情請參閱 newsboat(1) 中的 `cleanup-on"
+"-quit`。"
 
 #: src/controller.cpp:591
 msgid "Press any key to continue"
-msgstr ""
+msgstr "按任意鍵繼續"
 
 #: src/controller.cpp:599
 msgid "failed: "
@@ -553,26 +544,26 @@ msgstr "錯誤:無法將所有來源標為已讀: %s"
 #: src/controller.cpp:728 src/itemutils.cpp:34
 #, c-format
 msgid "Generated filename (%s) is used already."
-msgstr ""
+msgstr "產生的檔案名稱（%s）已被使用。"
 
 #: src/controller.cpp:733 src/itemutils.cpp:39
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to open queue file: %s."
-msgstr "載入 `%s'的時候發生錯誤: %s"
+msgstr "開啟隊列檔案失敗：%s。"
 
 #: src/controller.cpp:737 src/itemutils.cpp:43
 msgid "Item has a non-HTTP enclosure URL."
-msgstr ""
+msgstr "項目含有非 HTTP 的附件網址。"
 
 #: src/controller.cpp:759
-#, fuzzy, c-format
+#, c-format
 msgid "Error importing OPML to urls file %s: %s"
-msgstr "載入 `%s'的時候發生錯誤: %s"
+msgstr "將 OPML 匯入網址檔案 %s 時發生錯誤：%s"
 
 #: src/controller.cpp:768
-#, fuzzy, c-format
+#, c-format
 msgid "An error occurred while parsing %s: %s"
-msgstr "在分析%s時發生錯誤"
+msgstr "解析 %s 時發生錯誤：%s"
 
 #: src/controller.cpp:775
 #, c-format
@@ -585,9 +576,9 @@ msgid "%u unread articles"
 msgstr "%u篇未讀文章"
 
 #: src/controller.cpp:927
-#, fuzzy, c-format
+#, c-format
 msgid "%s: %s: unknown command"
-msgstr "未知的命令 `%s' "
+msgstr "%s：%s：未知命令"
 
 #: src/controller.cpp:1030
 #, c-format
@@ -641,20 +632,19 @@ msgstr "已失敗"
 
 #: src/download.cpp:70
 msgid "missing"
-msgstr ""
+msgstr "遺失"
 
 #: src/download.cpp:72
 msgid "ready"
-msgstr ""
+msgstr "就緒"
 
 #: src/download.cpp:74
 msgid "played"
 msgstr "已播放"
 
 #: src/download.cpp:76
-#, fuzzy
 msgid "rename failed"
-msgstr "已失敗"
+msgstr "重新命名失敗"
 
 #: src/download.cpp:78
 msgid "unknown (bug)."
@@ -684,31 +674,31 @@ msgstr "沒有選擇的來源！"
 #. "Sort by (f)irsttag/..." and "Reverse Sort by
 #. (f)irsttag/..." messages
 #: src/feedlistformaction.cpp:129 src/feedlistformaction.cpp:172
-#, fuzzy
 msgid "ftaulsn"
-msgstr "ftaun"
+msgstr "ftaulsn"
 
 #: src/feedlistformaction.cpp:131
-#, fuzzy
 msgid ""
 "Sort by (f)irsttag/(t)itle/(a)rticlecount/(u)nreadarticlecount/(l)astupdated/"
 "late(s)tunread/(n)one?"
-msgstr "排序依照：(f)第一項Tag/(t)標題/(a)文章數量/(u)未讀文章數量/(n)無？"
+msgstr ""
+"排序方式：(f)第一個標籤/(t)標題/(a)文章數量/(u)未讀文章數量/(l)最後更新/"
+"(s)最新未讀/(n)無？"
 
 #: src/feedlistformaction.cpp:174
-#, fuzzy
 msgid ""
 "Reverse Sort by (f)irsttag/(t)itle/(a)rticlecount/(u)nreadarticlecount/"
 "(l)astupdated/late(s)tunread/(n)one?"
-msgstr "排序依照：(f)第一項Tag/(t)標題/(a)文章數量/(u)未讀文章數量/(n)無？"
+msgstr ""
+"反向排序方式：(f)第一個標籤/(t)標題/(a)文章數量/(u)未讀文章數量/(l)最後"
+"更新/(s)最新未讀/(n)無？"
 
 #: src/feedlistformaction.cpp:236 src/feedlistformaction.cpp:263
 #: src/feedlistformaction.cpp:592 src/itemlistformaction.cpp:182
 #: src/itemlistformaction.cpp:205 src/itemlistformaction.cpp:885
 #: src/itemviewformaction.cpp:565
-#, fuzzy
 msgid "Failed to spawn browser"
-msgstr "在瀏覽器裡打開文章"
+msgstr "啟動瀏覽器失敗"
 
 #: src/feedlistformaction.cpp:239 src/feedlistformaction.cpp:266
 #: src/feedlistformaction.cpp:595 src/itemlistformaction.cpp:185
@@ -716,12 +706,11 @@ msgstr "在瀏覽器裡打開文章"
 #: src/itemviewformaction.cpp:568
 #, c-format
 msgid "Browser returned error code %i"
-msgstr ""
+msgstr "瀏覽器回傳錯誤碼 %i"
 
 #: src/feedlistformaction.cpp:298 src/itemlistformaction.cpp:518
-#, fuzzy
 msgid "Do you really want to mark this feed as read (y:Yes n:No)? "
-msgstr "你確定要覆蓋 `%s'嗎(y:是的  n:不是)?"
+msgstr "你確定要將此來源標記為已讀嗎（y：是 n：否）？ "
 
 #: src/feedlistformaction.cpp:299 src/feedlistformaction.cpp:384
 #: src/feedlistformaction.cpp:513 src/filebrowserformaction.cpp:113
@@ -753,25 +742,24 @@ msgstr "沒有含未讀文章的來源"
 
 #: src/feedlistformaction.cpp:358 src/itemlistformaction.cpp:507
 msgid "Already on last feed."
-msgstr ""
+msgstr "已經是最後一個來源。"
 
 #: src/feedlistformaction.cpp:367 src/itemlistformaction.cpp:512
 msgid "Already on first feed."
-msgstr ""
+msgstr "已經是第一個來源。"
 
 #: src/feedlistformaction.cpp:383
-#, fuzzy
 msgid "Do you really want to mark all feeds as read (y:Yes n:No)? "
-msgstr "你確定要覆蓋 `%s'嗎(y:是的  n:不是)?"
+msgstr "你確定要將所有來源標記為已讀嗎（y：是 n：否）？ "
 
 #: src/feedlistformaction.cpp:387
 msgid "Marking all feeds read..."
 msgstr "將所有來源標為已讀..."
 
 #: src/feedlistformaction.cpp:430 src/itemlistformaction.cpp:709
-#, fuzzy, c-format
+#, c-format
 msgid "No filter found with name `%s'."
-msgstr "沒有定義任何過濾器(filter)"
+msgstr "找不到名為 `%s' 的篩選器。"
 
 #: src/feedlistformaction.cpp:438 src/itemlistformaction.cpp:717
 msgid "No filters defined."
@@ -800,21 +788,19 @@ msgstr "你確定要離開嗎(y:是的 n:不是)？"
 
 #: src/feedlistformaction.cpp:551
 msgid "Cannot open query feeds in the browser!"
-msgstr ""
+msgstr "無法在瀏覽器中開啟查詢來源！"
 
 #: src/feedlistformaction.cpp:569
 msgid "Cannot open exec feeds in the browser!"
-msgstr ""
+msgstr "無法在瀏覽器中開啟 exec 來源！"
 
 #: src/feedlistformaction.cpp:656 src/itemlistformaction.cpp:1387
-#, fuzzy
 msgid "Clear filter"
-msgstr "設置一個過濾器"
+msgstr "清除篩選器"
 
 #: src/feedlistformaction.cpp:659
-#, fuzzy
 msgid "Clear tag"
-msgstr "清除"
+msgstr "清除標籤"
 
 #: src/feedlistformaction.cpp:661 src/helpformaction.cpp:162
 #: src/itemlistformaction.cpp:1389 src/itemviewformaction.cpp:577
@@ -880,14 +866,14 @@ msgid "Feed List - %u unread, %u total"
 msgstr "來源列表 - %u 未讀, 總共 %u"
 
 #: src/feedlistformaction.cpp:1130 src/itemlistformaction.cpp:1682
-#, fuzzy, c-format
+#, c-format
 msgid "Error: couldn't parse filter expression `%s': %s"
-msgstr "無法分析過濾的表示式 `%s': %s"
+msgstr "錯誤：無法解析篩選器運算式 `%s'：%s"
 
 #: src/feedlistformaction.cpp:1149
 #, c-format
 msgid "Error: Some filter attributes are not available in feedlist: %s"
-msgstr ""
+msgstr "錯誤：某些篩選器屬性在來源列表中無法使用：%s"
 
 #: src/feedretriever.cpp:81
 #, c-format
@@ -900,13 +886,12 @@ msgid "Do you really want to overwrite `%s' (y:Yes n:No)? "
 msgstr "你確定要覆蓋 `%s'嗎(y:是的  n:不是)?"
 
 #: src/filebrowserformaction.cpp:352
-#, fuzzy
 msgid "Filename: "
-msgstr "檔案: "
+msgstr "檔案名稱： "
 
 #: src/filebrowserformaction.cpp:355
 msgid "Directory: "
-msgstr ""
+msgstr "目錄： "
 
 #: src/filebrowserformaction.cpp:383 src/pbview.cpp:441
 #: src/selectformaction.cpp:250 src/selectformaction.cpp:253
@@ -920,7 +905,7 @@ msgstr "儲存"
 
 #: src/filebrowserformaction.cpp:385
 msgid "Switch focus"
-msgstr ""
+msgstr "切換焦點"
 
 #: src/filebrowserformaction.cpp:437
 #, c-format
@@ -928,19 +913,19 @@ msgid "Save File - %s"
 msgstr "儲存檔案 - %s"
 
 #: src/filebrowserformaction.cpp:440
-#, fuzzy, c-format
+#, c-format
 msgid "Save Files - %s"
 msgstr "儲存檔案 - %s"
 
 #: src/fileurlreader.cpp:60 src/remoteapiurlreader.cpp:41
 #, c-format
 msgid "Warning: Duplicate URL found: %s. Merging tags."
-msgstr ""
+msgstr "警告：發現重複網址：%s。正在合併標籤。"
 
 #: src/fileurlwriter.cpp:18
-#, fuzzy, c-format
+#, c-format
 msgid "Error: failed to open file \"%s\": %s"
-msgstr "載入 `%s'的時候發生錯誤: %s"
+msgstr "錯誤：開啟檔案 \"%s\" 失敗：%s"
 
 #: src/filtercontainer.cpp:37 src/regexmanager.cpp:185 src/rssfeed.cpp:57
 #: src/rssignores.cpp:33
@@ -949,29 +934,28 @@ msgid "couldn't parse filter expression `%s': %s"
 msgstr "無法分析過濾的表示式 `%s': %s"
 
 #: src/formaction.cpp:61
-#, fuzzy, c-format
+#, c-format
 msgid "Operation \"%s\" not handled in dialog \"%s\""
-msgstr "未發現屬性"
+msgstr "操作 \"%s\" 在對話框 \"%s\" 中未被處理"
 
 #: src/formaction.cpp:101
-#, fuzzy, c-format
+#, c-format
 msgid "Too many arguments for %s"
-msgstr "參數過少"
+msgstr "%s 的引數過多"
 
 #: src/formaction.cpp:169
 #, c-format
 msgid "Too many arguments to \"cmdline\" command: %s"
-msgstr ""
+msgstr "\"cmdline\" 命令的引數過多：%s"
 
 #: src/formaction.cpp:188
-#, fuzzy
 msgid "usage: set <config-option> <value>"
-msgstr "用法: set <變數>[=<值>]"
+msgstr "用法：set <設定選項> <值>"
 
 #: src/formaction.cpp:314
-#, fuzzy, c-format
+#, c-format
 msgid "error setting '%s' to '%s': %s"
-msgstr "在搜尋 `%s'的時候出錯: %s"
+msgstr "將 '%s' 設定為 '%s' 時發生錯誤：%s"
 
 #: src/formaction.cpp:323
 msgid "usage: set <variable>[=<value>]"
@@ -992,12 +976,11 @@ msgstr "把組態儲存到 %s"
 
 #: src/formaction.cpp:367
 msgid "usage: exec <operation>"
-msgstr ""
+msgstr "用法：exec <操作>"
 
 #: src/formaction.cpp:374
-#, fuzzy
 msgid "Operation not found"
-msgstr "未發現屬性"
+msgstr "找不到操作"
 
 #: src/formaction.cpp:398
 #, c-format
@@ -1025,14 +1008,12 @@ msgid "Description: "
 msgstr "描述: "
 
 #: src/formaction.cpp:729
-#, fuzzy
 msgid "Feed title: "
-msgstr "檔案: "
+msgstr "來源標題： "
 
 #: src/formaction.cpp:744
-#, fuzzy
 msgid "Saving bookmark on autopilot..."
-msgstr "儲存書籤..."
+msgstr "正在自動儲存書籤..."
 
 #: src/formaction.cpp:885
 msgid ""
@@ -1046,7 +1027,7 @@ msgstr "未綁定的功能："
 
 #: src/helpformaction.cpp:138
 msgid "Macros:"
-msgstr ""
+msgstr "巨集："
 
 #: src/helpformaction.cpp:165
 msgid "Clear"
@@ -1062,16 +1043,15 @@ msgstr "鏈結"
 
 #: src/inoreaderurlreader.cpp:36
 msgid "Broadcast items"
-msgstr ""
+msgstr "廣播項目"
 
 #: src/inoreaderurlreader.cpp:37
-#, fuzzy
 msgid "Liked items"
-msgstr "分享的文章"
+msgstr "已按讚的項目"
 
 #: src/inoreaderurlreader.cpp:38
 msgid "Saved web pages"
-msgstr ""
+msgstr "已儲存的網頁"
 
 #: src/itemlistformaction.cpp:77 src/itemlistformaction.cpp:100
 #: src/itemlistformaction.cpp:308 src/itemlistformaction.cpp:355
@@ -1082,9 +1062,8 @@ msgid "No item selected!"
 msgstr "沒有選擇任何項目"
 
 #: src/itemlistformaction.cpp:106
-#, fuzzy
 msgid "Do you really want to delete all articles (y:Yes n:No)? "
-msgstr "你確定要覆蓋 `%s'嗎(y:是的  n:不是)?"
+msgstr "你確定要刪除所有文章嗎（y：是 n：否）？ "
 
 #: src/itemlistformaction.cpp:221 src/itemviewformaction.cpp:436
 msgid "Toggling read flag for article..."
@@ -1119,21 +1098,20 @@ msgstr "沒有未讀的文章"
 #: src/itemlistformaction.cpp:475 src/itemviewformaction.cpp:407
 #: src/view.cpp:947
 msgid "Already on last item."
-msgstr ""
+msgstr "已經是最後一個項目。"
 
 #: src/itemlistformaction.cpp:484 src/itemviewformaction.cpp:418
 #: src/view.cpp:913
 msgid "Already on first item."
-msgstr ""
+msgstr "已經是第一個項目。"
 
 #: src/itemlistformaction.cpp:497 src/itemlistformaction.cpp:502
 msgid "No unread feeds."
 msgstr "沒有未讀的來源"
 
 #: src/itemlistformaction.cpp:578
-#, fuzzy
 msgid "Marking all above as read..."
-msgstr "將所有來源標為已讀..."
+msgstr "正在將以上所有項目標記為已讀..."
 
 #: src/itemlistformaction.cpp:614 src/itemlistformaction.cpp:630
 #: src/itemviewformaction.cpp:305 src/itemviewformaction.cpp:321
@@ -1144,19 +1122,16 @@ msgstr "Pipe article to command: "
 #. "Sort by (d)ate/..." and "Reverse Sort by (d)ate/..."
 #. messages
 #: src/itemlistformaction.cpp:758 src/itemlistformaction.cpp:796
-#, fuzzy
 msgid "dtfalgr"
-msgstr "dtfalg"
+msgstr "dtfalgr"
 
 #: src/itemlistformaction.cpp:760
-#, fuzzy
 msgid "Sort by (d)ate/(t)itle/(f)lags/(a)uthor/(l)ink/(g)uid/(r)andom?"
-msgstr "排序依照：(d)日期/(t)標題/(f)"
+msgstr "排序方式：(d)日期/(t)標題/(f)標誌/(a)作者/(l)連結/(g)guid/(r)隨機？"
 
 #: src/itemlistformaction.cpp:798
-#, fuzzy
 msgid "Reverse Sort by (d)ate/(t)itle/(f)lags/(a)uthor/(l)ink/(g)uid/(r)andom?"
-msgstr "反向排序依(d)日期/(t)標題/(f)標誌/(a)作者/(l)連結/(g)用戶號碼"
+msgstr "反向排序方式：(d)日期/(t)標題/(f)標誌/(a)作者/(l)連結/(g)guid/(r)隨機？"
 
 #: src/itemlistformaction.cpp:963 src/itemviewformaction.cpp:651
 msgid "Flags updated."
@@ -1171,7 +1146,7 @@ msgstr "錯誤: 套用過濾器失敗: %s"
 #, c-format
 msgid "1 day ago"
 msgid_plural "%u days ago"
-msgstr[0] ""
+msgstr[0] "%u 天前"
 
 #: src/itemlistformaction.cpp:1465 src/itemviewformaction.cpp:211
 #: src/itemviewformaction.cpp:631
@@ -1189,9 +1164,8 @@ msgid "Error: couldn't save article to %s"
 msgstr "錯誤：無法儲存文章到 %s"
 
 #: src/itemlistformaction.cpp:1482
-#, fuzzy
 msgid "Error: no filename provided"
-msgstr "錯誤：沒有選擇任何項目！"
+msgstr "錯誤：未提供檔案名稱"
 
 #: src/itemlistformaction.cpp:1568
 #, c-format
@@ -1205,7 +1179,7 @@ msgstr "文章列表 %s"
 
 #: src/itemlistformaction.cpp:1616
 msgid "yanq"
-msgstr ""
+msgstr "yanq"
 
 #: src/itemlistformaction.cpp:1638
 #, c-format
@@ -1213,16 +1187,18 @@ msgid ""
 "Overwrite `%s' in `%s'? There are %d more conflicts like this (y:Yes a:Yes "
 "to all n:No q:No to all)"
 msgstr ""
+"要在 `%s' 中覆寫 `%s' 嗎？還有 %d 個類似衝突（y：是 a：全部是 n：否 q："
+"全部否）"
 
 #: src/itemlistformaction.cpp:1645
 #, c-format
 msgid "Overwrite `%s' in `%s'? (y:Yes n:No)"
-msgstr ""
+msgstr "要在 `%s' 中覆寫 `%s' 嗎？（y：是 n：否）"
 
 #: src/itemlistformaction.cpp:1701
 #, c-format
 msgid "Error: Some filter attributes are not available in itemlist: %s"
-msgstr ""
+msgstr "錯誤：某些篩選器屬性在文章列表中無法使用：%s"
 
 #: src/itemrenderer.cpp:75
 msgid "Feed: "
@@ -1249,14 +1225,12 @@ msgid "type: "
 msgstr "類型: "
 
 #: src/itemrenderer.cpp:129
-#, fuzzy
 msgid "Image"
 msgstr "圖片"
 
 #: src/itemrenderer.cpp:129
-#, fuzzy
 msgid "Link"
-msgstr "鏈結: "
+msgstr "連結"
 
 #: src/itemrenderer.cpp:223
 msgid "Links: "
@@ -1264,12 +1238,12 @@ msgstr "所有鏈結"
 
 #: src/itemutils.cpp:12
 msgid "Item has no enclosures."
-msgstr ""
+msgstr "項目沒有附件。"
 
 #: src/itemutils.cpp:16
 #, c-format
 msgid "Item's enclosure has non-http link: '%s'"
-msgstr ""
+msgstr "項目的附件含有非 http 連結：'%s'"
 
 #: src/itemutils.cpp:24
 #, c-format
@@ -1279,7 +1253,7 @@ msgstr "將 %s 加入下載隊列"
 #: src/itemutils.cpp:29
 #, c-format
 msgid "%s is already queued."
-msgstr ""
+msgstr "%s 已在隊列中。"
 
 #: src/itemviewformaction.cpp:60 src/itemviewformaction.cpp:722
 msgid "Top"
@@ -1327,7 +1301,7 @@ msgstr "加入隊列"
 #: src/itemviewformaction.cpp:728
 #, c-format
 msgid "%3u %% "
-msgstr ""
+msgstr "%3u %% "
 
 #: src/itemviewformaction.cpp:737
 #, c-format
@@ -1339,9 +1313,9 @@ msgid "Error: invalid regular expression!"
 msgstr "錯誤:無效的正規表示式！"
 
 #: src/keymap.cpp:39
-#, fuzzy, c-format
+#, c-format
 msgid "`%s' is not a valid operation"
-msgstr "`%s' 不是有效的內容"
+msgstr "`%s' 不是有效的操作"
 
 #: src/keymap.cpp:70
 msgid "Open feed/article"
@@ -1349,7 +1323,7 @@ msgstr "打開來源/文章"
 
 #: src/keymap.cpp:78
 msgid "Switch focus between widgets"
-msgstr ""
+msgstr "在小工具之間切換焦點"
 
 #: src/keymap.cpp:85
 msgid "Return to previous dialog/Quit"
@@ -1376,28 +1350,24 @@ msgid "Mark all feeds read"
 msgstr "將所有來源標為已讀"
 
 #: src/keymap.cpp:127
-#, fuzzy
 msgid "Mark all above as read"
-msgstr "將所有來源標為已讀"
+msgstr "將以上所有項目標記為已讀"
 
 #: src/keymap.cpp:134
 msgid "Save article"
 msgstr "保存文章"
 
 #: src/keymap.cpp:141
-#, fuzzy
 msgid "Save articles"
-msgstr "保存文章"
+msgstr "儲存文章"
 
 #: src/keymap.cpp:148
-#, fuzzy
 msgid "Go to next entry"
-msgstr "跳到下一項"
+msgstr "前往下一個項目"
 
 #: src/keymap.cpp:155
-#, fuzzy
 msgid "Go to previous entry"
-msgstr "跳到前一項"
+msgstr "前往上一個項目"
 
 #: src/keymap.cpp:162
 msgid "Go to next unread article"
@@ -1412,29 +1382,24 @@ msgid "Go to a random unread article"
 msgstr "隨機跳到未讀的文章"
 
 #: src/keymap.cpp:183
-#, fuzzy
 msgid "Open URL of article, or entry in URL view. Mark read"
-msgstr "在瀏覽器裡打開文章"
+msgstr "開啟文章網址，或網址檢視中的項目。標記為已讀"
 
 #: src/keymap.cpp:190
-#, fuzzy
 msgid "Open all unread items of selected feed in browser"
-msgstr "在瀏覽器裡打開文章"
+msgstr "在瀏覽器中開啟所選來源的所有未讀項目"
 
 #: src/keymap.cpp:197
-#, fuzzy
 msgid "Open all unread items of selected feed in browser and mark read"
-msgstr "在瀏覽器裡打開文章"
+msgstr "在瀏覽器中開啟所選來源的所有未讀項目並標記為已讀"
 
 #: src/keymap.cpp:205
-#, fuzzy
 msgid "Open URL of article, feed, or entry in URL view"
-msgstr "在瀏覽器裡打開文章"
+msgstr "開啟文章、來源或網址檢視中項目的網址"
 
 #: src/keymap.cpp:212
-#, fuzzy
 msgid "Open URL of article, feed, or entry in a browser, non-interactively"
-msgstr "在瀏覽器裡打開文章"
+msgstr "以非互動方式在瀏覽器中開啟文章、來源或項目的網址"
 
 #: src/keymap.cpp:219
 msgid "Open help dialog"
@@ -1470,7 +1435,7 @@ msgstr "打開搜尋對話框"
 
 #: src/keymap.cpp:289
 msgid "Goto item with title"
-msgstr ""
+msgstr "前往具有指定標題的項目"
 
 #: src/keymap.cpp:296
 msgid "Add download to queue"
@@ -1493,9 +1458,8 @@ msgid "Mark download as deleted"
 msgstr "將下載的項目標記為已刪除"
 
 #: src/keymap.cpp:331
-#, fuzzy
 msgid "Reload the queue"
-msgstr "將該下載項目加入隊列"
+msgstr "重新載入隊列"
 
 #: src/keymap.cpp:338
 msgid "Purge finished and deleted downloads from queue"
@@ -1510,9 +1474,8 @@ msgid "Start player with currently selected download"
 msgstr "播放當前所選的下載項目"
 
 #: src/keymap.cpp:359
-#, fuzzy
 msgid "Mark file as finished (not played)"
-msgstr "清除完畢的項目"
+msgstr "將檔案標記為已完成（未播放）"
 
 #: src/keymap.cpp:366
 msgid "Increase the number of concurrent downloads"
@@ -1551,14 +1514,12 @@ msgid "Edit flags"
 msgstr "編輯標記"
 
 #: src/keymap.cpp:429
-#, fuzzy
 msgid "Go to next feed"
-msgstr "跳到下一篇未讀文章"
+msgstr "前往下一個來源"
 
 #: src/keymap.cpp:436
-#, fuzzy
 msgid "Go to previous feed"
-msgstr "跳到前一篇未讀文章"
+msgstr "前往上一個來源"
 
 #: src/keymap.cpp:443
 msgid "Go to next unread feed"
@@ -1577,9 +1538,8 @@ msgid "Delete article"
 msgstr "刪除文章"
 
 #: src/keymap.cpp:471
-#, fuzzy
 msgid "Delete all articles"
-msgstr "刪除文章"
+msgstr "刪除所有文章"
 
 #: src/keymap.cpp:478
 msgid "Purge deleted articles"
@@ -1618,14 +1578,12 @@ msgid "Sort current list (reverse)"
 msgstr "排序列表(反向)"
 
 #: src/keymap.cpp:542
-#, fuzzy
 msgid "Return to previous search results (if any)"
-msgstr "返回到前一個對話框/退出"
+msgstr "返回先前的搜尋結果（如有）"
 
 #: src/keymap.cpp:549
-#, fuzzy
 msgid "Go to the feed of the article"
-msgstr "轉到下一篇未讀文章"
+msgstr "前往文章所屬的來源"
 
 #: src/keymap.cpp:557
 msgid "Open URL 1"
@@ -1669,39 +1627,39 @@ msgstr "打開網址10"
 
 #: src/keymap.cpp:628
 msgid "Start cmdline with 1"
-msgstr ""
+msgstr "以 1 開啟命令列"
 
 #: src/keymap.cpp:635
 msgid "Start cmdline with 2"
-msgstr ""
+msgstr "以 2 開啟命令列"
 
 #: src/keymap.cpp:642
 msgid "Start cmdline with 3"
-msgstr ""
+msgstr "以 3 開啟命令列"
 
 #: src/keymap.cpp:649
 msgid "Start cmdline with 4"
-msgstr ""
+msgstr "以 4 開啟命令列"
 
 #: src/keymap.cpp:656
 msgid "Start cmdline with 5"
-msgstr ""
+msgstr "以 5 開啟命令列"
 
 #: src/keymap.cpp:663
 msgid "Start cmdline with 6"
-msgstr ""
+msgstr "以 6 開啟命令列"
 
 #: src/keymap.cpp:670
 msgid "Start cmdline with 7"
-msgstr ""
+msgstr "以 7 開啟命令列"
 
 #: src/keymap.cpp:677
 msgid "Start cmdline with 8"
-msgstr ""
+msgstr "以 8 開啟命令列"
 
 #: src/keymap.cpp:684
 msgid "Start cmdline with 9"
-msgstr ""
+msgstr "以 9 開啟命令列"
 
 #: src/keymap.cpp:692
 msgid "Move to the previous entry"
@@ -1721,11 +1679,11 @@ msgstr "跳到下一頁"
 
 #: src/keymap.cpp:720
 msgid "Move half page up"
-msgstr ""
+msgstr "向上移動半頁"
 
 #: src/keymap.cpp:727
 msgid "Move half page down"
-msgstr ""
+msgstr "向下移動半頁"
 
 #: src/keymap.cpp:735
 msgid "Move to the start of page/list"
@@ -1747,19 +1705,18 @@ msgid "`%s' is not a valid key command"
 msgstr "`%s' 不是有效的按鍵命令"
 
 #: src/keymap.cpp:1190
-#, fuzzy
 msgid "failed to parse binding"
-msgstr "在瀏覽器裡打開文章"
+msgstr "解析綁定失敗"
 
 #: src/keymap.cpp:1218
-#, fuzzy, c-format
+#, c-format
 msgid "unknown context: %s"
-msgstr "未知的命令 `%s' "
+msgstr "未知內容：%s"
 
 #: src/keymap.cpp:1291
-#, fuzzy, c-format
+#, c-format
 msgid "failed to parse operation sequence for %s"
-msgstr "載入 `%s'的時候發生錯誤: %s"
+msgstr "解析 %s 的操作序列失敗"
 
 #: src/matcherexception.cpp:14
 #, c-format
@@ -1774,7 +1731,7 @@ msgstr "正規表示式 '%s' 是無效的: %s"
 #: src/minifluxapi.cpp:58
 #, c-format
 msgid "Authentication check using %s failed (HTTP response code: %s)"
-msgstr ""
+msgstr "使用 %s 的驗證檢查失敗（HTTP 回應碼：%s）"
 
 #: src/opml.cpp:125 src/opmlurlreader.cpp:80
 #, c-format
@@ -1782,6 +1739,8 @@ msgid ""
 "Skipping pipe URL '%s' for security reasons; if you trust it, add 'exec:%s' "
 "to your urls file manually."
 msgstr ""
+"基於安全理由略過 pipe 網址 '%s'；若你信任它，請手動將 'exec:%s' 加入你的"
+"網址檔案。"
 
 #: src/opml.cpp:149
 #, c-format
@@ -1789,29 +1748,31 @@ msgid ""
 "Ignoring 'filtercmd' attribute '%s' on URL '%s' for security reasons; if you "
 "trust it, replace '%s' with 'filter:%s:%s' in your urls file manually."
 msgstr ""
+"基於安全理由忽略 'filtercmd' 屬性 '%s'（網址 '%s'）；若你信任它，請手動"
+"將網址檔案中的 '%s' 替換為 'filter:%s:%s'。"
 
 #: src/opml.cpp:164 src/opmlurlreader.cpp:90
 #, c-format
 msgid "Skipping URL with unsupported schema: '%s'"
-msgstr ""
+msgstr "略過不支援結構描述的網址：'%s'"
 
 #: src/opml.cpp:261
-#, fuzzy, c-format
+#, c-format
 msgid "Error: failed to parse OPML file \"%s\""
-msgstr "錯誤：無法將文章寫至 %s"
+msgstr "錯誤：解析 OPML 檔案 \"%s\" 失敗"
 
 #: src/opml.cpp:270
 msgid "the <opml> root element is missing"
-msgstr ""
+msgstr "缺少 <opml> 根元素"
 
 #: src/opml.cpp:291
 msgid "the <body> element in the <opml> root element is missing"
-msgstr ""
+msgstr "<opml> 根元素中缺少 <body> 元素"
 
 #: src/pbcontroller.cpp:75
 #, c-format
 msgid "XDG: configuration directory '%s' not accessible, using '%s' instead."
-msgstr ""
+msgstr "XDG：設定目錄 '%s' 無法存取，改用 '%s'。"
 
 #: src/pbcontroller.cpp:123
 msgid "Fatal error: couldn't determine home directory!"
@@ -1824,42 +1785,38 @@ msgid ""
 msgstr "請設定主目錄的環境變數，或者增加一個UID為 %u的有效使用者!"
 
 #: src/pbcontroller.cpp:144
-#, fuzzy, c-format
+#, c-format
 msgid "Fatal error: couldn't create configuration directory `%s': (%i) %s"
-msgstr "錯誤：無法開啟組態檔案`%s'！"
+msgstr "嚴重錯誤：無法建立設定目錄 `%s'：（%i）%s"
 
 #: src/pbcontroller.cpp:204
 #, c-format
 msgid "%s: %d: invalid loglevel value"
-msgstr ""
+msgstr "%s：%d：無效的記錄層級值"
 
 #: src/pbcontroller.cpp:303
 msgid "Cleaning up queue..."
 msgstr "清空隊列..."
 
 #: src/pbcontroller.cpp:321
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "%s %s\n"
 "usage %s [-C <file>] [-q <file>] [-h]\n"
-msgstr ""
-"%s %s\n"
-"使用方法: %s [-i <file>|-e] [-u <網址檔案>] [-c <快取檔案>] [-x <命令> ...] "
-"[-h]\n"
+msgstr "%s %s\n用法 %s [-C <file>] [-q <file>] [-h]\n"
 
 #: src/pbcontroller.cpp:351
-#, fuzzy
 msgid "use <file> as lock file"
-msgstr "使用<記錄檔案>作為輸出的記錄檔"
+msgstr "使用 <file> 作為鎖定檔案"
 
 #: src/pbcontroller.cpp:353
 msgid "start download on startup"
-msgstr ""
+msgstr "啟動時開始下載"
 
 #: src/pbview.cpp:66
-#, fuzzy, c-format
+#, c-format
 msgid "Queue (%u downloads in progress, %u total) - %.2f %s total"
-msgstr "隊列 (%u 個下載在進行中，共有 %u 個下載項目) - 總共 %.2f kb/s %s"
+msgstr "隊列（%u 個下載進行中，共有 %u 個）- 總計 %.2f %s"
 
 #: src/pbview.cpp:73
 #, c-format
@@ -1880,15 +1837,15 @@ msgstr "錯誤：無法執行操作：還有下載在進行中"
 
 #: src/pbview.cpp:324
 msgid "KB/s"
-msgstr ""
+msgstr "KB/s"
 
 #: src/pbview.cpp:326
 msgid "MB/s"
-msgstr ""
+msgstr "MB/s"
 
 #: src/pbview.cpp:328
 msgid "GB/s"
-msgstr ""
+msgstr "GB/s"
 
 #: src/pbview.cpp:440
 msgid "Download"
@@ -1911,9 +1868,8 @@ msgid "Play"
 msgstr "播放"
 
 #: src/pbview.cpp:446
-#, fuzzy
 msgid "Mark as Finished"
-msgstr "清除完畢的項目"
+msgstr "標記為已完成"
 
 #: src/queueloader.cpp:130
 #, c-format
@@ -1922,6 +1878,8 @@ msgid ""
 "exits and comments will be deleted. Press Enter to continue or Ctrl+C to "
 "abort"
 msgstr ""
+"警告：在 %s 中發現註解。Podboat 結束時會重新產生隊列檔案，註解將被刪除。"
+"按 Enter 繼續，或按 Ctrl+C 中止"
 
 #: src/regexmanager.cpp:145 src/rssignores.cpp:46
 #, c-format
@@ -1951,17 +1909,15 @@ msgstr "參數過少"
 #. See 44f8ceed2371de42bac533733bdd18dab4f41c67.
 #: src/rssitem.cpp:128
 msgid "%a, %d %b %Y %T %z"
-msgstr ""
+msgstr "%a, %d %b %Y %T %z"
 
 #: src/searchresultslistformaction.cpp:20
-#, fuzzy
 msgid "Prev search results"
-msgstr "搜尋結果 - '%s'"
+msgstr "先前的搜尋結果"
 
 #: src/searchresultslistformaction.cpp:65
-#, fuzzy
 msgid "Already in first search result."
-msgstr "錯誤：你不能重新載入所選項目"
+msgstr "已經是第一個搜尋結果。"
 
 #: src/searchresultslistformaction.cpp:89
 #, c-format
@@ -1988,9 +1944,8 @@ msgid "`%s' is not a valid attribute"
 msgstr "`%s' 不是有效的屬性"
 
 #: src/urlviewformaction.cpp:61 src/urlviewformaction.cpp:115
-#, fuzzy
 msgid "No links available!"
-msgstr "沒有選擇任何鏈結！"
+msgstr "沒有可用的連結！"
 
 #: src/urlviewformaction.cpp:157
 msgid "Save Bookmark"
@@ -2001,27 +1956,27 @@ msgid "URLs"
 msgstr "網址"
 
 #: src/utils.cpp:792
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to open file: %s"
-msgstr "載入 `%s'的時候發生錯誤: %s"
+msgstr "開啟檔案失敗：%s"
 
 #: src/utils.cpp:796
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to read line %u: %s"
-msgstr "載入 `%s'的時候發生錯誤: %s"
+msgstr "讀取第 %u 行失敗：%s"
 
 #: src/view.cpp:162
 msgid "Error: failed to execute startup commands"
-msgstr ""
+msgstr "錯誤：執行啟動命令失敗"
 
 #: src/view.cpp:307
 msgid "Operation ignored in modal dialog"
-msgstr ""
+msgstr "在強制回應對話框中忽略操作"
 
 #: src/view.cpp:431
 #, c-format
 msgid "Running browser: %s"
-msgstr ""
+msgstr "正在執行瀏覽器：%s"
 
 #: src/view.cpp:482
 msgid "No results."
@@ -2032,9 +1987,8 @@ msgid "Error: feed contains no items!"
 msgstr "錯誤: 來源裡沒有任何項目！"
 
 #: src/view.cpp:531
-#, fuzzy
 msgid "Error: feed contains no items! You can try reloading the feed"
-msgstr "錯誤: 來源裡沒有任何項目！"
+msgstr "錯誤：來源不含任何項目！你可以嘗試重新載入來源"
 
 #: src/view.cpp:669
 msgid "No tags defined."
@@ -2045,9 +1999,9 @@ msgid "Updating query feed..."
 msgstr "更新查詢的來源..."
 
 #: src/view.cpp:1019
-#, fuzzy, c-format
+#, c-format
 msgid "Error: couldn't prepare query feed: %s"
-msgstr "錯誤：無法將來源%s標記為已讀"
+msgstr "錯誤：無法準備查詢來源：%s"
 
 #: rss/atomparser.cpp:17 rss/parser.cpp:394 rss/rss09xparser.cpp:21
 #: rss/rss10parser.cpp:18 rss/rss20parser.cpp:17
@@ -2087,87 +2041,84 @@ msgid "unsupported feed format"
 msgstr "不支援的來源格式"
 
 #: rust/libnewsboat/src/cliargsparser.rs:236
-#, fuzzy
 msgid "%s: %s: invalid loglevel value"
-msgstr "`%s' 不是有效的對話類別"
+msgstr "%s：%s：無效的記錄層級值"
 
 #: rust/libnewsboat/src/colormanager.rs:97
 msgid "`%s' is not a valid configuration element"
 msgstr "`%s'不是一個有效的組態項目"
 
 #: rust/libnewsboat/src/configpaths.rs:85
-#, fuzzy
 msgid ""
 "Fatal error: couldn't determine home directory!\n"
 "Please set the HOME environment variable or add a valid user for UID %u!"
-msgstr "請設定主目錄的環境變數，或者增加一個UID為 %u的有效使用者!"
+msgstr ""
+"嚴重錯誤：無法確定家目錄！\n請設定 HOME 環境變數，或為 UID %u 新增有效使"
+"用者！"
 
 #: rust/libnewsboat/src/configpaths.rs:146
 msgid "Migrating configs and data from Newsbeuter's XDG dirs..."
-msgstr ""
+msgstr "正在從 Newsbeuter 的 XDG 目錄遷移設定和資料..."
 
 #: rust/libnewsboat/src/configpaths.rs:202
 msgid "Migrating configs and data from ~/.newsbeuter/..."
-msgstr ""
+msgstr "正在從 ~/.newsbeuter/ 遷移設定和資料..."
 
 #: rust/libnewsboat/src/configpaths.rs:214
-#, fuzzy
 msgid "Aborting migration because mkdir on `%s' failed: %s"
-msgstr "錯誤:打開快取檔案`%s' 失敗:%s"
+msgstr "因在 `%s' 上執行 mkdir 失敗而中止遷移：%s"
 
 #: rust/libnewsboat/src/filterparser.rs:129
-#, fuzzy
 msgid "attribute name"
-msgstr "未發現屬性"
+msgstr "屬性名稱"
 
 #. Don't translate "between" -- it's a keyword, not an English word.
 #: rust/libnewsboat/src/filterparser.rs:131
 msgid "one of: =~, ==, =, !~, !=, <=, >=, <, >, between, #, !#"
-msgstr ""
+msgstr "其中之一：=~, ==, =, !~, !=, <=, >=, <, >, between, #, !#"
 
 #. The options ("quoted string" etc.) are not keywords, so please translate them.
 #: rust/libnewsboat/src/filterparser.rs:133
 msgid "one of: quoted string, range, number"
-msgstr ""
+msgstr "其中之一：引號字串、範圍、數字"
 
 #. The first %s is an integer offset at which trailing characters start, the
 #. second %s is the tail itself.
 #: rust/libnewsboat/src/filterparser.rs:432
 msgid "Parse error: trailing characters after position %s: %s"
-msgstr ""
+msgstr "解析錯誤：位置 %s 之後有多餘字元：%s"
 
 #. The first %s is a zero-based offset into the string, the second %s is the
 #. description of what the program expected at that point.
 #: rust/libnewsboat/src/filterparser.rs:439
 msgid "Parse error at position %s: expected %s"
-msgstr ""
+msgstr "位置 %s 解析錯誤：預期 %s"
 
 #: rust/libnewsboat/src/filterparser.rs:443
 msgid "Internal parse error"
-msgstr ""
+msgstr "內部解析錯誤"
 
 #: rust/libnewsboat/src/fslock.rs:57
-#, fuzzy
 msgid "Failed to open lock file '%s': %s"
-msgstr "載入 `%s'的時候發生錯誤: %s"
+msgstr "開啟鎖定檔案 '%s' 失敗：%s"
 
 #: rust/libnewsboat/src/fslock.rs:60 rust/libnewsboat/src/fslock.rs:80
 #: rust/libnewsboat/src/fslock.rs:112
 msgid "<filename containing invalid UTF-8 codepoint>"
-msgstr ""
+msgstr "<含有無效 UTF-8 碼點的檔案名稱>"
 
 #: rust/libnewsboat/src/fslock.rs:77
 msgid "Failed to write PID to lock file '%s': %s"
-msgstr ""
+msgstr "將 PID 寫入鎖定檔案 '%s' 失敗：%s"
 
 #: rust/libnewsboat/src/fslock.rs:109
 msgid "Failed to lock '%s', already locked by process with PID %s"
-msgstr ""
+msgstr "鎖定 '%s' 失敗，已被 PID 為 %s 的程序鎖定"
 
 #: rust/regex-rs/src/lib.rs:161 rust/regex-rs/src/lib.rs:166
 msgid "regcomp returned code %i"
-msgstr ""
+msgstr "regcomp 回傳碼 %i"
 
 #: rust/regex-rs/src/lib.rs:246 rust/regex-rs/src/lib.rs:250
 msgid "regexec returned code %i"
-msgstr ""
+msgstr "regexec 回傳碼 %i"
