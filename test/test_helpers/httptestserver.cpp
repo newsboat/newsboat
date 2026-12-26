@@ -38,10 +38,12 @@ HttpTestServer::MockRegistration HttpTestServer::add_endpoint(const std::string&
 	std::vector<std::pair<std::string, std::string>> expectedHeaders,
 	std::uint16_t status,
 	std::vector<std::pair<std::string, std::string>> responseHeaders,
-	std::vector<std::uint8_t> body)
+	std::vector<std::uint8_t> body,
+	const std::string& method)
 {
 	process.write_line("add_endpoint");
 	process.write_line(path);
+	process.write_line(method);
 
 	process.write_line(std::to_string(expectedHeaders.size()));
 	for (const auto& header : expectedHeaders) {
