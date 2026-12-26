@@ -1,4 +1,4 @@
-use httpmock::{Method::GET, Mock, MockServer};
+use httpmock::{Mock, MockServer};
 use std::io::{Read, stdin};
 
 fn main() {
@@ -40,6 +40,7 @@ fn read_line() -> String {
 
 fn add_endpoint(server: &MockServer) {
     let path = read_line();
+    let method = read_line();
 
     let num_expected_headers: usize = read_line().parse().unwrap();
     let mut expected_headers = vec![];
@@ -75,7 +76,7 @@ fn add_endpoint(server: &MockServer) {
     eprintln!("---------------------------------");
 
     let mock = server.mock(|when, then| {
-        let mut when = when.method(GET).path(path);
+        let mut when = when.method(method.as_str()).path(path);
         for header in expected_headers {
             when = when.header(header.0, header.1)
         }
