@@ -6,6 +6,9 @@ Lists below only mention user-visible changes, but the full list of contributors
 for this release also includes TK
 
 ### Added
+
+- Indonesian translation (#3532) (Faturahman Alfareza)
+
 ### Changed
 - Bumped minimum supported Rust version to 1.97.0
 ### Deprecated
