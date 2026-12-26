@@ -19,8 +19,8 @@ public:
 		~Form();
 
 		// Make sure this class cannot accidentally get copied.
-		// Copying this class would be bad because the `f` and `ipool` member
-		// variables are managed manually.
+		// Copying this class would be bad because the `f` member
+		// variable is managed manually.
 		Form(const Form&) = delete;
 		Form& operator=(const Form&) = delete;
 		// The move operations are not needed at the moment but can be added when necessary.
