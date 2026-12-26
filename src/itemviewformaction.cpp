@@ -42,6 +42,13 @@ ItemViewFormAction::ItemViewFormAction(View& vv,
 	register_format_styles();
 }
 
+ItemViewFormAction::~ItemViewFormAction()
+{
+	if (item) {
+		item->unload_description();
+	}
+}
+
 void ItemViewFormAction::init()
 {
 	set_status("");
@@ -62,6 +69,9 @@ void ItemViewFormAction::init()
 		update_percent();
 	}
 	set_keymap_hints();
+	if (item) {
+		item->unload_description();
+	}
 	item = feed->get_item_by_guid(guid);
 }
 
@@ -83,6 +93,8 @@ void ItemViewFormAction::update_head(RssItem& item)
 
 void ItemViewFormAction::prepare()
 {
+	item->load_description();
+
 	/*
 	 * whenever necessary, the item view is regenerated. This is done
 	 * by putting together the feed name, title, link, author, optional

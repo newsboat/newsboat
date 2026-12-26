@@ -22,7 +22,7 @@ public:
 		Cache* cc,
 		ConfigContainer& cfg,
 		RegexManager& r);
-	~ItemViewFormAction() override = default;
+	~ItemViewFormAction() override;
 	void prepare() override;
 	void init() override;
 	void set_guid(const std::string& guid_)

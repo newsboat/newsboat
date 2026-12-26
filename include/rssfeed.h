@@ -193,9 +193,6 @@ public:
 		status_ = st;
 	}
 
-	void unload();
-	void load();
-
 	void mark_all_items_read();
 
 	// this is ugly, but makes it possible to lock items use e.g. from the Cache class

@@ -460,7 +460,7 @@ TEST_CASE(
 	}
 }
 
-TEST_CASE("fetch_descriptions fills out feed item's descriptions", "[Cache]")
+TEST_CASE("fetch_description returns an item's description including mime_type", "[Cache]")
 {
 	ConfigContainer cfg;
 	auto rsscache = Cache::in_memory(cfg);
@@ -472,14 +472,13 @@ TEST_CASE("fetch_descriptions fills out feed item's descriptions", "[Cache]")
 
 	rsscache->externalize_rssfeed(*feed, false);
 
-	for (auto& item : feed->items()) {
-		item->set_description("your test failed!", "text/plain");
-	}
+	for (const auto& imported_item : feed->items()) {
+		RssItem item(rsscache.get());
+		item.set_guid(imported_item->guid());
+		const auto description = rsscache->fetch_description(item);
 
-	REQUIRE_NOTHROW(rsscache->fetch_descriptions(feed.get()));
-
-	for (auto& item : feed->items()) {
-		REQUIRE(item->description().text != "your test failed!");
+		REQUIRE(description.text == imported_item->description().text);
+		REQUIRE(description.mime == imported_item->description().mime);
 	}
 }
 
@@ -805,14 +804,13 @@ TEST_CASE(
 
 		for (; fst_it != fst_end && snd_it != snd_end;
 			++fst_it, ++snd_it) {
+			INFO("guid:" << (*fst_it)->guid());
 			REQUIRE((*fst_it)->guid() == (*snd_it)->guid());
 			REQUIRE((*fst_it)->title() == (*snd_it)->title());
 			REQUIRE((*fst_it)->link() == (*snd_it)->link());
 			REQUIRE((*fst_it)->author() == (*snd_it)->author());
 			REQUIRE((*fst_it)->description().text == (*snd_it)->description().text);
 			REQUIRE((*fst_it)->description().mime == (*snd_it)->description().mime);
-			REQUIRE((*fst_it)->size() == (*snd_it)->size());
-			REQUIRE((*fst_it)->length() == (*snd_it)->length());
 			REQUIRE((*fst_it)->pubDate() == (*snd_it)->pubDate());
 			REQUIRE((*fst_it)->pubDate_timestamp() ==
 				(*snd_it)->pubDate_timestamp());
@@ -828,6 +826,12 @@ TEST_CASE(
 		}
 	};
 
+	auto load_item_descriptions = [](RssFeed& feed) {
+		for (auto& item : feed.items()) {
+			item->load_description();
+		}
+	};
+
 	test_helpers::TempFile dbfile;
 	ConfigContainer cfg;
 	auto rsscache = std::make_unique<Cache>(dbfile.get_path(), cfg);
@@ -836,16 +840,13 @@ TEST_CASE(
 	FeedRetriever feed_retriever(cfg, *rsscache, easyHandle);
 	RssParser parser(feedurl, *rsscache, cfg, nullptr);
 	auto initial_feed = parser.parse(feed_retriever.retrieve(feedurl));
-	initial_feed->load();
-	initial_feed->unload();
-	initial_feed->load();
 
 	SECTION("Simple case") {
 		rsscache->externalize_rssfeed(*initial_feed, false);
 
 		rsscache = std::make_unique<Cache>(dbfile.get_path(), cfg);
 		auto new_feed = rsscache->internalize_rssfeed(feedurl, nullptr);
-		new_feed->load();
+		load_item_descriptions(*new_feed);
 
 		feeds_are_the_same(initial_feed, new_feed);
 	}
@@ -857,7 +858,7 @@ TEST_CASE(
 
 		rsscache = std::make_unique<Cache>(dbfile.get_path(), cfg);
 		auto new_feed = rsscache->internalize_rssfeed(feedurl, nullptr);
-		new_feed->load();
+		load_item_descriptions(*new_feed);
 
 		feeds_are_the_same(initial_feed, new_feed);
 	}
@@ -992,7 +993,6 @@ TEST_CASE(
 
 	rsscache = std::make_unique<Cache>(dbfile.get_path(), cfg);
 	feed = rsscache->internalize_rssfeed(feedurl, nullptr);
-	feed->load();
 	REQUIRE_FALSE(feed->items()[0]->unread());
 	feed->items()[0]->set_unread_nowrite(true);
 	feed->items()[0]->set_description("changed!", "text/plain");

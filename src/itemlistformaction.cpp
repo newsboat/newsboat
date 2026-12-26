@@ -441,7 +441,6 @@ bool ItemListFormAction::process_operation(Operation op,
 		LOG(Level::INFO, "ItemListFormAction: quitting");
 		v.feedlist_mark_pos_if_visible(pos);
 		feed->purge_deleted_items();
-		feed->unload();
 		quit = true;
 		break;
 	case OP_HARDQUIT:
@@ -1557,7 +1556,6 @@ void ItemListFormAction::set_feed(std::shared_ptr<RssFeed> fd)
 		fd.get(),
 		fd->title());
 	feed = fd;
-	feed->load();
 	invalidate_list();
 	do_update_visible_items();
 }
