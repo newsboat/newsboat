@@ -1,0 +1,2160 @@
+# Faturahman Alfareza <alfareza.my.id>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: newsboat\n"
+"Report-Msgid-Bugs-To: https://github.com/newsboat/newsboat/issues\n"
+"POT-Creation-Date: 2026-12-13 14:01+0300\n"
+"PO-Revision-Date: 2026-12-26 14:55+0700\n"
+"Last-Translator: Faturahman Alfareza <alfareza.my.id>\n"
+"Language-Team: Indonesian\n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: newsboat.cpp:33
+#, c-format
+msgid ""
+"%s %s\n"
+"usage: %s [-i <file>|-e] [-u <urlfile>] [-c <cachefile>] [-x <command> ...] "
+"[-h]\n"
+msgstr ""
+"%s %s\n"
+"penggunaan: %s [-i <file>|-e] [-u <file-url>] [-c <file-cache>] [-x "
+"<perintah> ...] [-h]\n"
+
+#: newsboat.cpp:48
+msgid "export OPML feed to stdout"
+msgstr "ekspor umpan OPML ke stdout"
+
+#: newsboat.cpp:49
+msgid "export OPML 2.0 feed including tags to stdout"
+msgstr "ekspor umpan OPML 2.0 termasuk tag ke stdout"
+
+#: newsboat.cpp:50
+msgid "refresh feeds on start"
+msgstr "segarkan umpan saat mulai"
+
+#: newsboat.cpp:51 newsboat.cpp:55 newsboat.cpp:61 newsboat.cpp:67
+#: newsboat.cpp:73 newsboat.cpp:79 newsboat.cpp:85 newsboat.cpp:107
+#: newsboat.cpp:113 newsboat.cpp:119 src/pbcontroller.cpp:338
+#: src/pbcontroller.cpp:344 src/pbcontroller.cpp:350 src/pbcontroller.cpp:364
+msgid "<file>"
+msgstr "<file>"
+
+#: newsboat.cpp:51
+msgid "import OPML file"
+msgstr "impor file OPML"
+
+#: newsboat.cpp:56
+msgid "read RSS feed URLs from <file>"
+msgstr "baca URL umpan RSS dari <file>"
+
+#: newsboat.cpp:62
+msgid "use <file> as cache file"
+msgstr "gunakan <file> sebagai file cache"
+
+#: newsboat.cpp:68 src/pbcontroller.cpp:339
+msgid "read configuration from <file>"
+msgstr "baca konfigurasi dari <file>"
+
+#: newsboat.cpp:74 src/pbcontroller.cpp:345
+msgid "use <file> as podcast queue file"
+msgstr "gunakan <file> sebagai file antrean podcast"
+
+#: newsboat.cpp:80
+msgid "save the input history of the search to <file>"
+msgstr "simpan riwayat input pencarian ke <file>"
+
+#: newsboat.cpp:86
+msgid "save the input history of the command line to <file>"
+msgstr "simpan riwayat input baris perintah ke <file>"
+
+#: newsboat.cpp:88
+msgid "compact the cache"
+msgstr "padatkan cache"
+
+#: newsboat.cpp:92
+msgid "<command>..."
+msgstr "<perintah>..."
+
+#: newsboat.cpp:93
+msgid "execute list of commands"
+msgstr "jalankan daftar perintah"
+
+#: newsboat.cpp:95
+msgid "quiet startup"
+msgstr "mulai secara senyap"
+
+#: newsboat.cpp:96
+msgid "get version information"
+msgstr "lihat informasi versi"
+
+#: newsboat.cpp:100 src/pbcontroller.cpp:357
+msgid "<loglevel>"
+msgstr "<level-log>"
+
+#: newsboat.cpp:101 src/pbcontroller.cpp:358
+msgid ""
+"write a log with a certain log level (valid values: 1 to 6, for user error, "
+"critical, error, warning, info, and debug respectively)"
+msgstr ""
+"tulis log dengan tingkat log tertentu (nilai valid: 1 hingga 6, berturut-"
+"turut untuk kesalahan pengguna, kritis, kesalahan, peringatan, info, dan "
+"debug)"
+
+#: newsboat.cpp:108 src/pbcontroller.cpp:365
+msgid "use <file> as output log file"
+msgstr "gunakan <file> sebagai file log keluaran"
+
+#: newsboat.cpp:114
+msgid "export list of read articles to <file>"
+msgstr "ekspor daftar artikel yang sudah dibaca ke <file>"
+
+#: newsboat.cpp:120
+msgid "import list of read articles from <file>"
+msgstr "impor daftar artikel yang sudah dibaca dari <file>"
+
+#: newsboat.cpp:122 src/pbcontroller.cpp:367
+msgid "this help"
+msgstr "bantuan ini"
+
+#: newsboat.cpp:123
+msgid "remove unreferenced items from cache"
+msgstr "hapus item yang tidak dirujuk dari cache"
+
+#: newsboat.cpp:151
+msgid "Files:"
+msgstr "File:"
+
+#. i18n: This is printed out by --help before the path to the config file
+#: newsboat.cpp:153
+msgid "configuration"
+msgstr "konfigurasi"
+
+#. i18n This is printed out by --help before the path to the urls file
+#: newsboat.cpp:155
+msgid "feed URLs"
+msgstr "URL umpan"
+
+#. i18n This is printed out by --help before the path to the cache file
+#: newsboat.cpp:157
+msgid "cache"
+msgstr "cache"
+
+#. i18n: This is printed out by --help before the path to the queue file
+#: newsboat.cpp:159
+msgid "podcast queue"
+msgstr "antrean podcast"
+
+#. i18n: This is printed out by --help before the path to the search history file
+#: newsboat.cpp:161
+msgid "search history"
+msgstr "riwayat pencarian"
+
+#. i18n: This is printed out by --help before the path to the cmdline history file
+#: newsboat.cpp:163
+msgid "command line history"
+msgstr "riwayat baris perintah"
+
+#: newsboat.cpp:181 src/pbcontroller.cpp:395
+msgid ""
+"Support at #newsboat at https://libera.chat or on our mailing list https://"
+"groups.google.com/g/newsboat"
+msgstr ""
+"Dukungan tersedia di #newsboat pada https://libera.chat atau di milis kami "
+"https://groups.google.com/g/newsboat"
+
+#: newsboat.cpp:184 src/pbcontroller.cpp:398
+msgid "For more information, check out https://newsboat.org/"
+msgstr "Untuk informasi selengkapnya, kunjungi https://newsboat.org/"
+
+#: newsboat.cpp:205
+#, c-format
+msgid ""
+"Newsboat is free software licensed under the MIT License. (Type `%s -vv' to "
+"see the full text.)"
+msgstr ""
+"Newsboat adalah perangkat lunak bebas berlisensi MIT. (Ketik `%s -vv' untuk "
+"melihat teks lengkapnya.)"
+
+#: newsboat.cpp:210
+msgid "It bundles:"
+msgstr "Menyertakan:"
+
+#: newsboat.cpp:211
+msgid ""
+"- JSON for Modern C++ library, licensed under the MIT License: https://"
+"github.com/nlohmann/json"
+msgstr ""
+"- pustaka JSON for Modern C++, berlisensi MIT: https://github.com/nlohmann/"
+"json"
+
+#: newsboat.cpp:214
+msgid ""
+"- expected-lite library, licensed under the Boost Software License: https://"
+"github.com/martinmoene/expected-lite"
+msgstr ""
+"- pustaka expected-lite, berlisensi Boost Software License: https://"
+"github.com/martinmoene/expected-lite"
+
+#: newsboat.cpp:288
+#, c-format
+msgid "Caught newsboat::DbException with message: %s"
+msgstr "Tertangkap newsboat::DbException dengan pesan: %s"
+
+#: newsboat.cpp:295
+#, c-format
+msgid "Caught newsboat::MatcherException with message: %s"
+msgstr "Tertangkap newsboat::MatcherException dengan pesan: %s"
+
+#: newsboat.cpp:301 podboat.cpp:40
+#, c-format
+msgid "Caught newsboat::Exception with message: %s"
+msgstr "Tertangkap newsboat::Exception dengan pesan: %s"
+
+#: src/configcontainer.cpp:176
+#, c-format
+msgid "Newsboat: finished reload, %f unread feeds (%n unread articles total)"
+msgstr ""
+"Newsboat: muat ulang selesai, %f umpan belum dibaca (total %n artikel belum "
+"dibaca)"
+
+#: src/configcontainer.cpp:205
+msgid "%4i [%6dMB/%6tMB] [%5p %%] [%12K] %-20S %u -> %F"
+msgstr "%4i [%6dMB/%6tMB] [%5p %%] [%12K] %-20S %u -> %F"
+
+#: src/configcontainer.cpp:317
+msgid ""
+"%N %V - Articles in feed '%T' (%u unread, %t total)%?F? matching filter "
+"'%F'&? - %U"
+msgstr ""
+"%N %V - Artikel di umpan '%T' (%u belum dibaca, total %t)%?F? sesuai filter "
+"'%F'&? - %U"
+
+#: src/configcontainer.cpp:321
+msgid "%N %V - Dialogs"
+msgstr "%N %V - Dialog"
+
+#: src/configcontainer.cpp:324
+msgid ""
+"%N %V - %?F?Feeds&Your feeds? (%u unread, %t total)%?F? matching filter "
+"'%F'&?%?T? - tag '%T'&?"
+msgstr ""
+"%N %V - %?F?Umpan&Daftar Umpan? (%u belum dibaca, total %t)%?F? sesuai "
+"filter '%F'&?%?T? - tag '%T'&?"
+
+#: src/configcontainer.cpp:328
+msgid "%N %V - %?O?Open File&Save File? - %f"
+msgstr "%N %V - %?O?Buka File&Simpan File? - %f"
+
+#: src/configcontainer.cpp:332
+msgid "%N %V - %?O?Open Directory&Save File? - %f"
+msgstr "%N %V - %?O?Buka Direktori&Simpan File? - %f"
+
+#: src/configcontainer.cpp:336
+msgid "%N %V - Help"
+msgstr "%N %V - Bantuan"
+
+#: src/configcontainer.cpp:339
+msgid "%N %V - Article '%T' (%u unread, %t total)"
+msgstr "%N %V - Artikel '%T' (%u belum dibaca, total %t)"
+
+#: src/configcontainer.cpp:343
+msgid ""
+"%N %V - Search results for '%s' (%u unread, %t total)%?F? matching filter "
+"'%F'&?"
+msgstr ""
+"%N %V - Hasil pencarian untuk '%s' (%u belum dibaca, total %t)%?F? sesuai "
+"filter '%F'&?"
+
+#: src/configcontainer.cpp:347
+msgid "%N %V - Select Filter"
+msgstr "%N %V - Pilih Filter"
+
+#: src/configcontainer.cpp:351
+msgid "%N %V - Select Tag"
+msgstr "%N %V - Pilih Tag"
+
+#: src/configcontainer.cpp:355
+msgid "%N %V - URLs"
+msgstr "%N %V - URL"
+
+#: src/configcontainer.cpp:492
+#, c-format
+msgid "unknown config option: %s"
+msgstr "opsi konfigurasi tidak dikenal: %s"
+
+#: src/configdata.cpp:54
+#, c-format
+msgid "expected boolean value, found `%s' instead"
+msgstr "seharusnya nilai boolean, tetapi ditemukan `%s'"
+
+#: src/configdata.cpp:64
+#, c-format
+msgid "expected integer value, found `%s' instead"
+msgstr "seharusnya nilai bilangan bulat, tetapi ditemukan `%s'"
+
+#: src/configdata.cpp:74
+#, c-format
+msgid "invalid configuration value `%s'"
+msgstr "nilai konfigurasi tidak valid: `%s'"
+
+#: src/confighandlerexception.cpp:19
+msgid "invalid parameters."
+msgstr "parameter tidak valid."
+
+#: src/confighandlerexception.cpp:21
+msgid "too few parameters."
+msgstr "parameter terlalu sedikit."
+
+#: src/confighandlerexception.cpp:23
+msgid "too many parameters."
+msgstr "parameter terlalu banyak."
+
+#: src/confighandlerexception.cpp:25
+msgid "unknown command (bug)."
+msgstr "perintah tidak dikenal (bug)."
+
+#: src/confighandlerexception.cpp:27
+msgid "file couldn't be opened."
+msgstr "file tidak dapat dibuka."
+
+#: src/configparser.cpp:101
+#, c-format
+msgid "%s line %u"
+msgstr "%s baris %u"
+
+#: src/configparser.cpp:128
+#, c-format
+msgid "unknown command `%s'"
+msgstr "perintah tidak dikenal: `%s'"
+
+#: src/configparser.cpp:135
+#, c-format
+msgid "Error while processing command `%s' (%s): %s"
+msgstr "Kesalahan saat memproses perintah `%s' (%s): %s"
+
+#: src/controller.cpp:142 src/pbcontroller.cpp:235
+#, c-format
+msgid "Starting %s %s..."
+msgstr "Memulai %s %s..."
+
+#: src/controller.cpp:149 src/pbcontroller.cpp:255
+msgid "Loading configuration..."
+msgstr "Memuat konfigurasi..."
+
+#: src/controller.cpp:187 src/controller.cpp:237 src/controller.cpp:380
+#: src/controller.cpp:441 src/controller.cpp:445 src/controller.cpp:484
+#: src/controller.cpp:491 src/controller.cpp:506 src/controller.cpp:524
+#: src/controller.cpp:535 src/controller.cpp:579 src/pbcontroller.cpp:292
+#: src/pbcontroller.cpp:308
+msgid "done."
+msgstr "selesai."
+
+#: src/controller.cpp:201 src/pbcontroller.cpp:244
+#, c-format
+msgid "Error: an instance of %s is already running (PID: %s)"
+msgstr "Kesalahan: instans %s sudah berjalan (PID: %s)"
+
+#: src/controller.cpp:207 src/pbcontroller.cpp:250
+msgid "Error: "
+msgstr "Kesalahan: "
+
+#: src/controller.cpp:213 src/controller.cpp:440
+msgid "Opening cache..."
+msgstr "Membuka cache..."
+
+#: src/controller.cpp:220 src/controller.cpp:228
+#, c-format
+msgid "Error: opening the cache file `%s' failed: %s"
+msgstr "Kesalahan: gagal membuka file cache `%s': %s"
+
+#: src/controller.cpp:258
+msgid "ERROR: You must set `cookie-cache` to use NewsBlur.\n"
+msgstr "KESALAHAN: `cookie-cache` harus diatur untuk menggunakan NewsBlur.\n"
+
+#: src/controller.cpp:266
+#, c-format
+msgid "%s is inaccessible and can't be created\n"
+msgstr "%s tidak dapat diakses dan tidak dapat dibuat\n"
+
+#: src/controller.cpp:285
+msgid ""
+"ERROR: You must set `feedbin-login` and one of `feedbin-password`, `feedbin-"
+"passwordfile` or `feedbin-passwordeval` to use Feedbin\n"
+msgstr ""
+"KESALAHAN: `feedbin-login` dan salah satu dari `feedbin-password`, `feedbin-"
+"passwordfile`, atau `feedbin-passwordeval` harus diatur untuk menggunakan "
+"Feedbin\n"
+
+#: src/controller.cpp:297
+msgid "ERROR: You must set `freshrss-url` to use FreshRSS\n"
+msgstr "KESALAHAN: `freshrss-url` harus diatur untuk menggunakan FreshRSS\n"
+
+#: src/controller.cpp:309
+msgid ""
+"ERROR: You must set `freshrss-login` and one of `freshrss-password`, "
+"`freshrss-passwordfile` or `freshrss-passwordeval` to use FreshRSS\n"
+msgstr ""
+"KESALAHAN: `freshrss-login` dan salah satu dari `freshrss-password`, "
+"`freshrss-passwordfile`, atau `freshrss-passwordeval` harus diatur untuk "
+"menggunakan FreshRSS\n"
+
+#: src/controller.cpp:325
+msgid "ERROR: You must set `miniflux-url` to use Miniflux\n"
+msgstr "KESALAHAN: `miniflux-url` harus diatur untuk menggunakan Miniflux\n"
+
+#: src/controller.cpp:342
+msgid ""
+"ERROR: You must provide an API token or a login/password pair to use "
+"Miniflux. Please set the appropriate miniflux-* settings\n"
+msgstr ""
+"KESALAHAN: Token API atau pasangan login/kata sandi harus diberikan untuk "
+"menggunakan Miniflux. Sesuaikan opsi miniflux-* yang diperlukan\n"
+
+#: src/controller.cpp:353
+msgid ""
+"ERROR: You must set *both* `inoreader-app-id` and `inoreader-app-key` to use "
+"Inoreader.\n"
+msgstr ""
+"KESALAHAN: *Baik* `inoreader-app-id` *maupun* `inoreader-app-key` harus "
+"diatur untuk menggunakan Inoreader.\n"
+
+#: src/controller.cpp:360
+#, c-format
+msgid "ERROR: Unknown urls-source `%s'"
+msgstr "KESALAHAN: urls-source tidak dikenal: `%s'"
+
+#: src/controller.cpp:367
+#, c-format
+msgid "Loading URLs from %s..."
+msgstr "Memuat URL dari %s..."
+
+#: src/controller.cpp:372
+msgid "Authentication failed."
+msgstr "Autentikasi gagal."
+
+#: src/controller.cpp:388
+#, c-format
+msgid ""
+"Error: no URLs configured. Please fill the file %s with RSS feed URLs or "
+"import an OPML file."
+msgstr ""
+"Kesalahan: belum ada URL yang dikonfigurasi. Isi file %s dengan URL umpan "
+"RSS atau impor file OPML."
+
+#: src/controller.cpp:394
+msgid ""
+"It looks like the OPML feed you subscribed contains no feeds. Please fill it "
+"with feeds, and try again."
+msgstr ""
+"Umpan OPML langganan tidak berisi umpan. Tambahkan umpan lalu coba lagi."
+
+#: src/controller.cpp:399
+msgid ""
+"It looks like you haven't configured any feeds in your The Old Reader "
+"account. Please do so, and try again."
+msgstr ""
+"Belum ada umpan yang dikonfigurasi di akun The Old Reader. Konfigurasikan "
+"dulu lalu coba lagi."
+
+#: src/controller.cpp:404
+msgid ""
+"It looks like you haven't configured any feeds in your Tiny Tiny RSS "
+"account. Please do so, and try again."
+msgstr ""
+"Belum ada umpan yang dikonfigurasi di akun Tiny Tiny RSS. Konfigurasikan "
+"dulu lalu coba lagi."
+
+#: src/controller.cpp:409
+msgid ""
+"It looks like you haven't configured any feeds in your NewsBlur account. "
+"Please do so, and try again."
+msgstr ""
+"Belum ada umpan yang dikonfigurasi di akun NewsBlur. Konfigurasikan dulu "
+"lalu coba lagi."
+
+#: src/controller.cpp:414
+msgid ""
+"It looks like you haven't configured any feeds in your Inoreader account. "
+"Please do so, and try again."
+msgstr ""
+"Belum ada umpan yang dikonfigurasi di akun Inoreader. Konfigurasikan dulu "
+"lalu coba lagi."
+
+#: src/controller.cpp:419
+msgid ""
+"It looks like you haven't configured any feeds in your Miniflux account. "
+"Please do so, and try again."
+msgstr ""
+"Belum ada umpan yang dikonfigurasi di akun Miniflux. Konfigurasikan dulu "
+"lalu coba lagi."
+
+#: src/controller.cpp:424
+msgid ""
+"It looks like you haven't configured any feeds in your Feedbin account. "
+"Please do so, and try again."
+msgstr ""
+"Belum ada umpan yang dikonfigurasi di akun Feedbin. Konfigurasikan dulu lalu "
+"coba lagi."
+
+#: src/controller.cpp:429
+msgid ""
+"It looks like you haven't configured any feeds in your Owncloud/Nextcloud "
+"account. Please do so, and try again."
+msgstr ""
+"Belum ada umpan yang dikonfigurasi di akun Owncloud/Nextcloud. "
+"Konfigurasikan dulu lalu coba lagi."
+
+#: src/controller.cpp:442
+msgid "Cleaning up cache thoroughly..."
+msgstr "Membersihkan cache secara menyeluruh..."
+
+#: src/controller.cpp:450
+msgid "Loading articles from cache..."
+msgstr "Memuat artikel dari cache..."
+
+#: src/controller.cpp:468
+msgid "Error while loading feeds from database: "
+msgstr "Kesalahan saat memuat umpan dari basis data: "
+
+#: src/controller.cpp:474
+#, c-format
+msgid "Error while loading feed '%s': %s"
+msgstr "Kesalahan saat memuat umpan '%s': %s"
+
+#: src/controller.cpp:488 src/controller.cpp:572
+msgid "Cleaning up cache..."
+msgstr "Membersihkan cache..."
+
+#: src/controller.cpp:499
+msgid "Prepopulating query feeds..."
+msgstr "Mengisi awal umpan kueri..."
+
+#: src/controller.cpp:521
+msgid "Importing list of read articles..."
+msgstr "Mengimpor daftar artikel yang sudah dibaca..."
+
+#: src/controller.cpp:532
+msgid "Exporting list of read articles..."
+msgstr "Mengekspor daftar artikel yang sudah dibaca..."
+
+#: src/controller.cpp:587
+#, c-format
+msgid ""
+"%<PRIu64> unreachable feeds found. See `cleanup-on-quit` in newsboat(1) for "
+"details."
+msgstr ""
+"Ditemukan %<PRIu64> umpan yang tidak dapat dijangkau. Lihat `cleanup-on-"
+"quit` di newsboat(1) untuk detail."
+
+#: src/controller.cpp:591
+msgid "Press any key to continue"
+msgstr "Tekan sembarang tombol untuk melanjutkan"
+
+#: src/controller.cpp:599
+msgid "failed: "
+msgstr "gagal: "
+
+#: src/controller.cpp:623
+#, c-format
+msgid "Error: couldn't mark all feeds read: %s"
+msgstr "Kesalahan: tidak dapat menandai semua umpan dibaca: %s"
+
+#: src/controller.cpp:728 src/itemutils.cpp:34
+#, c-format
+msgid "Generated filename (%s) is used already."
+msgstr "Nama file yang dibuat (%s) sudah digunakan."
+
+#: src/controller.cpp:733 src/itemutils.cpp:39
+#, c-format
+msgid "Failed to open queue file: %s."
+msgstr "Gagal membuka file antrean: %s."
+
+#: src/controller.cpp:737 src/itemutils.cpp:43
+msgid "Item has a non-HTTP enclosure URL."
+msgstr "Item memiliki URL lampiran non-HTTP."
+
+#: src/controller.cpp:759
+#, c-format
+msgid "Error importing OPML to urls file %s: %s"
+msgstr "Kesalahan saat mengimpor OPML ke file urls %s: %s"
+
+#: src/controller.cpp:768
+#, c-format
+msgid "An error occurred while parsing %s: %s"
+msgstr "Kesalahan saat mengurai %s: %s"
+
+#: src/controller.cpp:775
+#, c-format
+msgid "Import of %s finished."
+msgstr "Impor %s selesai."
+
+#: src/controller.cpp:922
+#, c-format
+msgid "%u unread articles"
+msgstr "%u artikel belum dibaca"
+
+#: src/controller.cpp:927
+#, c-format
+msgid "%s: %s: unknown command"
+msgstr "%s: %s: perintah tidak dikenal"
+
+#: src/controller.cpp:1030
+#, c-format
+msgid "Error: couldn't open configuration file `%s'!"
+msgstr "Kesalahan: tidak dapat membuka file konfigurasi `%s'!"
+
+#: src/dialogsformaction.cpp:66
+msgid "Close"
+msgstr "Tutup"
+
+#: src/dialogsformaction.cpp:67
+msgid "Goto Dialog"
+msgstr "Buka Dialog"
+
+#: src/dialogsformaction.cpp:68
+msgid "Close Dialog"
+msgstr "Tutup Dialog"
+
+#: src/dialogsformaction.cpp:90
+msgid "Error: you can't remove the feed list!"
+msgstr "Kesalahan: daftar umpan tidak dapat dikeluarkan!"
+
+#: src/dialogsformaction.cpp:121 src/feedlistformaction.cpp:1039
+#: src/itemlistformaction.cpp:1411 src/urlviewformaction.cpp:168
+msgid "Invalid position!"
+msgstr "Posisi tidak valid!"
+
+#: src/download.cpp:58
+msgid "queued"
+msgstr "mengantre"
+
+#: src/download.cpp:60
+msgid "downloading"
+msgstr "mengunduh"
+
+#: src/download.cpp:62
+msgid "cancelled"
+msgstr "dibatalkan"
+
+#: src/download.cpp:64
+msgid "deleted"
+msgstr "dihapus"
+
+#: src/download.cpp:66
+msgid "finished"
+msgstr "selesai"
+
+#: src/download.cpp:68
+msgid "failed"
+msgstr "gagal"
+
+#: src/download.cpp:70
+msgid "missing"
+msgstr "hilang"
+
+#: src/download.cpp:72
+msgid "ready"
+msgstr "siap"
+
+#: src/download.cpp:74
+msgid "played"
+msgstr "diputar"
+
+#: src/download.cpp:76
+msgid "rename failed"
+msgstr "gagal ganti nama"
+
+#: src/download.cpp:78
+msgid "unknown (bug)."
+msgstr "tidak dikenal (bug)."
+
+#: src/feedhqurlreader.cpp:35 src/oldreaderurlreader.cpp:34
+msgid "People you follow"
+msgstr "Orang yang diikuti"
+
+#: src/feedhqurlreader.cpp:36 src/freshrssurlreader.cpp:27
+#: src/inoreaderurlreader.cpp:35 src/minifluxurlreader.cpp:25
+#: src/oldreaderurlreader.cpp:35
+msgid "Starred items"
+msgstr "Item berbintang"
+
+#: src/feedhqurlreader.cpp:37 src/oldreaderurlreader.cpp:36
+msgid "Shared items"
+msgstr "Item yang dibagikan"
+
+#: src/feedlistformaction.cpp:106 src/feedlistformaction.cpp:118
+#: src/feedlistformaction.cpp:245 src/feedlistformaction.cpp:320
+#: src/feedlistformaction.cpp:539 src/feedlistformaction.cpp:546
+msgid "No feed selected!"
+msgstr "Tidak ada umpan yang dipilih!"
+
+#. i18n: This string is related to the letters in parentheses in the
+#. "Sort by (f)irsttag/..." and "Reverse Sort by
+#. (f)irsttag/..." messages
+#: src/feedlistformaction.cpp:129 src/feedlistformaction.cpp:172
+msgid "ftaulsn"
+msgstr "ftaulsn"
+
+#: src/feedlistformaction.cpp:131
+msgid ""
+"Sort by (f)irsttag/(t)itle/(a)rticlecount/(u)nreadarticlecount/(l)astupdated/"
+"late(s)tunread/(n)one?"
+msgstr ""
+"Urutkan: tag(f)/judul(t)/artikel(a)/belum dibaca(u)/pembaruan(l)/terbaru(s)/"
+"bawaan(n)?"
+
+#: src/feedlistformaction.cpp:174
+msgid ""
+"Reverse Sort by (f)irsttag/(t)itle/(a)rticlecount/(u)nreadarticlecount/"
+"(l)astupdated/late(s)tunread/(n)one?"
+msgstr ""
+"Urutkan terbalik: tag(f)/judul(t)/artikel(a)/belum dibaca(u)/pembaruan(l)/"
+"terbaru(s)/bawaan(n)?"
+
+#: src/feedlistformaction.cpp:236 src/feedlistformaction.cpp:263
+#: src/feedlistformaction.cpp:592 src/itemlistformaction.cpp:182
+#: src/itemlistformaction.cpp:205 src/itemlistformaction.cpp:885
+#: src/itemviewformaction.cpp:565
+msgid "Failed to spawn browser"
+msgstr "Gagal membuka browser"
+
+#: src/feedlistformaction.cpp:239 src/feedlistformaction.cpp:266
+#: src/feedlistformaction.cpp:595 src/itemlistformaction.cpp:185
+#: src/itemlistformaction.cpp:208 src/itemlistformaction.cpp:888
+#: src/itemviewformaction.cpp:568
+#, c-format
+msgid "Browser returned error code %i"
+msgstr "Browser mengembalikan kode kesalahan %i"
+
+#: src/feedlistformaction.cpp:298 src/itemlistformaction.cpp:518
+msgid "Do you really want to mark this feed as read (y:Yes n:No)? "
+msgstr "Yakin ingin menandai umpan ini sebagai dibaca (y:Ya n:Tidak)? "
+
+#: src/feedlistformaction.cpp:299 src/feedlistformaction.cpp:384
+#: src/feedlistformaction.cpp:513 src/filebrowserformaction.cpp:113
+#: src/itemlistformaction.cpp:107 src/itemlistformaction.cpp:519
+#: src/view.cpp:186
+msgid "yn"
+msgstr "yn"
+
+#: src/feedlistformaction.cpp:299 src/feedlistformaction.cpp:384
+#: src/feedlistformaction.cpp:513 src/filebrowserformaction.cpp:113
+#: src/itemlistformaction.cpp:107 src/itemlistformaction.cpp:519
+#: src/view.cpp:186
+msgid "y"
+msgstr "y"
+
+#: src/feedlistformaction.cpp:305 src/itemlistformaction.cpp:523
+msgid "Marking feed read..."
+msgstr "Menandai umpan dibaca..."
+
+#: src/feedlistformaction.cpp:315 src/itemlistformaction.cpp:569
+#, c-format
+msgid "Error: couldn't mark feed read: %s"
+msgstr "Kesalahan: tidak dapat menandai umpan dibaca: %s"
+
+#: src/feedlistformaction.cpp:341 src/feedlistformaction.cpp:350
+#: src/feedlistformaction.cpp:376
+msgid "No feeds with unread items."
+msgstr "Tidak ada umpan dengan item belum dibaca."
+
+#: src/feedlistformaction.cpp:358 src/itemlistformaction.cpp:507
+msgid "Already on last feed."
+msgstr "Sudah di umpan terakhir."
+
+#: src/feedlistformaction.cpp:367 src/itemlistformaction.cpp:512
+msgid "Already on first feed."
+msgstr "Sudah di umpan pertama."
+
+#: src/feedlistformaction.cpp:383
+msgid "Do you really want to mark all feeds as read (y:Yes n:No)? "
+msgstr "Yakin ingin menandai semua umpan sebagai dibaca (y:Ya n:Tidak)? "
+
+#: src/feedlistformaction.cpp:387
+msgid "Marking all feeds read..."
+msgstr "Menandai semua umpan dibaca..."
+
+#: src/feedlistformaction.cpp:430 src/itemlistformaction.cpp:709
+#, c-format
+msgid "No filter found with name `%s'."
+msgstr "Filter dengan nama `%s' tidak ditemukan."
+
+#: src/feedlistformaction.cpp:438 src/itemlistformaction.cpp:717
+msgid "No filters defined."
+msgstr "Belum ada filter yang ditentukan."
+
+#: src/feedlistformaction.cpp:452 src/helpformaction.cpp:41
+#: src/itemlistformaction.cpp:644 src/itemlistformaction.cpp:659
+#: src/itemviewformaction.cpp:278 src/itemviewformaction.cpp:293
+msgid "Search for: "
+msgstr "Cari: "
+
+#: src/feedlistformaction.cpp:462 src/feedlistformaction.cpp:478
+#: src/formaction.cpp:724 src/formaction.cpp:726 src/itemlistformaction.cpp:671
+#: src/itemlistformaction.cpp:687 src/itemrenderer.cpp:77
+msgid "Title: "
+msgstr "Judul: "
+
+#: src/feedlistformaction.cpp:495 src/itemlistformaction.cpp:726
+#: src/itemlistformaction.cpp:743
+msgid "Filter: "
+msgstr "Filter: "
+
+#: src/feedlistformaction.cpp:512 src/view.cpp:184
+msgid "Do you really want to quit (y:Yes n:No)? "
+msgstr "Yakin ingin keluar (y:Ya n:Tidak)? "
+
+#: src/feedlistformaction.cpp:551
+msgid "Cannot open query feeds in the browser!"
+msgstr "Tidak dapat membuka umpan kueri di browser!"
+
+#: src/feedlistformaction.cpp:569
+msgid "Cannot open exec feeds in the browser!"
+msgstr "Tidak dapat membuka umpan exec di browser!"
+
+#: src/feedlistformaction.cpp:656 src/itemlistformaction.cpp:1387
+msgid "Clear filter"
+msgstr "Hapus filter"
+
+#: src/feedlistformaction.cpp:659
+msgid "Clear tag"
+msgstr "Hapus tag"
+
+#: src/feedlistformaction.cpp:661 src/helpformaction.cpp:162
+#: src/itemlistformaction.cpp:1389 src/itemviewformaction.cpp:577
+#: src/pbview.cpp:432 src/pbview.cpp:439 src/searchresultslistformaction.cpp:18
+#: src/urlviewformaction.cpp:155
+msgid "Quit"
+msgstr "Keluar"
+
+#: src/feedlistformaction.cpp:662 src/itemlistformaction.cpp:1390
+#: src/searchresultslistformaction.cpp:19
+msgid "Open"
+msgstr "Buka"
+
+#: src/feedlistformaction.cpp:663 src/itemlistformaction.cpp:1393
+#: src/itemviewformaction.cpp:579
+msgid "Next Unread"
+msgstr "Berikutnya"
+
+#: src/feedlistformaction.cpp:664 src/itemlistformaction.cpp:1392
+msgid "Reload"
+msgstr "Muat ulang"
+
+#: src/feedlistformaction.cpp:665
+msgid "Reload All"
+msgstr "Muat ulang semua"
+
+#: src/feedlistformaction.cpp:666
+msgid "Mark Read"
+msgstr "Tandai dibaca"
+
+#: src/feedlistformaction.cpp:667 src/itemlistformaction.cpp:1394
+msgid "Mark All Read"
+msgstr "Tandai semua dibaca"
+
+#: src/feedlistformaction.cpp:668 src/helpformaction.cpp:163
+#: src/itemlistformaction.cpp:1395 src/searchresultslistformaction.cpp:21
+msgid "Search"
+msgstr "Cari"
+
+#: src/feedlistformaction.cpp:669 src/helpformaction.cpp:187
+#: src/itemlistformaction.cpp:1396 src/itemviewformaction.cpp:582
+#: src/pbview.cpp:336 src/pbview.cpp:447 src/searchresultslistformaction.cpp:22
+#: src/urlviewformaction.cpp:158
+msgid "Help"
+msgstr "Bantuan"
+
+#: src/feedlistformaction.cpp:1012 src/itemlistformaction.cpp:981
+msgid "Searching..."
+msgstr "Mencari..."
+
+#: src/feedlistformaction.cpp:1018 src/itemlistformaction.cpp:987
+#, c-format
+msgid "Error while searching for `%s': %s"
+msgstr "Kesalahan saat mencari `%s': %s"
+
+#: src/feedlistformaction.cpp:1034 src/itemlistformaction.cpp:1406
+msgid "Position not visible!"
+msgstr "Posisi tidak terlihat!"
+
+#: src/feedlistformaction.cpp:1114
+#, c-format
+msgid "Feed List - %u unread, %u total"
+msgstr "Daftar Umpan - %u belum dibaca, total %u"
+
+#: src/feedlistformaction.cpp:1130 src/itemlistformaction.cpp:1682
+#, c-format
+msgid "Error: couldn't parse filter expression `%s': %s"
+msgstr "Kesalahan: tidak dapat mengurai ekspresi filter `%s': %s"
+
+#: src/feedlistformaction.cpp:1149
+#, c-format
+msgid "Error: Some filter attributes are not available in feedlist: %s"
+msgstr "Kesalahan: beberapa atribut filter tidak tersedia di daftar umpan: %s"
+
+#: src/feedretriever.cpp:81
+#, c-format
+msgid "Error: unsupported URL: %s"
+msgstr "Kesalahan: URL tidak didukung: %s"
+
+#: src/filebrowserformaction.cpp:110
+#, c-format
+msgid "Do you really want to overwrite `%s' (y:Yes n:No)? "
+msgstr "Yakin ingin menimpa `%s' (y:Ya n:Tidak)? "
+
+#: src/filebrowserformaction.cpp:352
+msgid "Filename: "
+msgstr "Nama file: "
+
+#: src/filebrowserformaction.cpp:355
+msgid "Directory: "
+msgstr "Direktori: "
+
+#: src/filebrowserformaction.cpp:383 src/pbview.cpp:441
+#: src/selectformaction.cpp:250 src/selectformaction.cpp:253
+msgid "Cancel"
+msgstr "Batal"
+
+#: src/filebrowserformaction.cpp:384 src/itemlistformaction.cpp:1391
+#: src/itemviewformaction.cpp:578
+msgid "Save"
+msgstr "Simpan"
+
+#: src/filebrowserformaction.cpp:385
+msgid "Switch focus"
+msgstr "Pindah fokus"
+
+#: src/filebrowserformaction.cpp:437
+#, c-format
+msgid "Save File - %s"
+msgstr "Simpan File - %s"
+
+#: src/filebrowserformaction.cpp:440
+#, c-format
+msgid "Save Files - %s"
+msgstr "Simpan Beberapa File - %s"
+
+#: src/fileurlreader.cpp:60 src/remoteapiurlreader.cpp:41
+#, c-format
+msgid "Warning: Duplicate URL found: %s. Merging tags."
+msgstr "Peringatan: URL duplikat ditemukan: %s. Menggabungkan tag."
+
+#: src/fileurlwriter.cpp:18
+#, c-format
+msgid "Error: failed to open file \"%s\": %s"
+msgstr "Kesalahan: gagal membuka file \"%s\": %s"
+
+#: src/filtercontainer.cpp:37 src/regexmanager.cpp:185 src/rssfeed.cpp:57
+#: src/rssignores.cpp:33
+#, c-format
+msgid "couldn't parse filter expression `%s': %s"
+msgstr "tidak dapat mengurai ekspresi filter `%s': %s"
+
+#: src/formaction.cpp:61
+#, c-format
+msgid "Operation \"%s\" not handled in dialog \"%s\""
+msgstr "Operasi \"%s\" tidak ditangani di dialog \"%s\""
+
+#: src/formaction.cpp:101
+#, c-format
+msgid "Too many arguments for %s"
+msgstr "Terlalu banyak argumen untuk %s"
+
+#: src/formaction.cpp:169
+#, c-format
+msgid "Too many arguments to \"cmdline\" command: %s"
+msgstr "Terlalu banyak argumen untuk perintah \"cmdline\": %s"
+
+#: src/formaction.cpp:188
+msgid "usage: set <config-option> <value>"
+msgstr "penggunaan: set <opsi-konfigurasi> <nilai>"
+
+#: src/formaction.cpp:314
+#, c-format
+msgid "error setting '%s' to '%s': %s"
+msgstr "kesalahan saat mengatur '%s' ke '%s': %s"
+
+#: src/formaction.cpp:323
+msgid "usage: set <variable>[=<value>]"
+msgstr "penggunaan: set <variabel>[=<nilai>]"
+
+#: src/formaction.cpp:337
+msgid "usage: source <file> [...]"
+msgstr "penggunaan: source <file> [...]"
+
+#: src/formaction.cpp:354
+msgid "usage: dumpconfig <file>"
+msgstr "penggunaan: dumpconfig <file>"
+
+#: src/formaction.cpp:359
+#, c-format
+msgid "Saved configuration to %s"
+msgstr "Konfigurasi disimpan ke %s"
+
+#: src/formaction.cpp:367
+msgid "usage: exec <operation>"
+msgstr "penggunaan: exec <operasi>"
+
+#: src/formaction.cpp:374
+msgid "Operation not found"
+msgstr "Operasi tidak ditemukan"
+
+#: src/formaction.cpp:398
+#, c-format
+msgid "Not a command: %s"
+msgstr "Bukan perintah: %s"
+
+#: src/formaction.cpp:672
+msgid "Saving bookmark..."
+msgstr "Menyimpan bookmark..."
+
+#: src/formaction.cpp:678 src/formaction.cpp:750
+msgid "Saved bookmark."
+msgstr "Bookmark disimpan."
+
+#: src/formaction.cpp:681 src/formaction.cpp:753
+msgid "Error while saving bookmark: "
+msgstr "Kesalahan saat menyimpan bookmark: "
+
+#: src/formaction.cpp:721
+msgid "URL: "
+msgstr "URL: "
+
+#: src/formaction.cpp:728
+msgid "Description: "
+msgstr "Deskripsi: "
+
+#: src/formaction.cpp:729
+msgid "Feed title: "
+msgstr "Judul umpan: "
+
+#: src/formaction.cpp:744
+msgid "Saving bookmark on autopilot..."
+msgstr "Menyimpan bookmark secara otomatis..."
+
+#: src/formaction.cpp:885
+msgid ""
+"bookmarking support is not configured. Please set the configuration variable "
+"`bookmark-cmd' accordingly."
+msgstr ""
+"dukungan bookmark belum dikonfigurasi. Atur variabel konfigurasi `bookmark-"
+"cmd' sesuai kebutuhan."
+
+#: src/helpformaction.cpp:124
+msgid "Unbound functions:"
+msgstr "Fungsi tanpa ikatan tombol:"
+
+#: src/helpformaction.cpp:138
+msgid "Macros:"
+msgstr "Makro:"
+
+#: src/helpformaction.cpp:165
+msgid "Clear"
+msgstr "Hapus"
+
+#: src/htmlrenderer.cpp:207
+msgid "embedded flash:"
+msgstr "flash tersemat:"
+
+#: src/htmlrenderer.cpp:1031 src/htmlrenderer.cpp:1034
+msgid "link"
+msgstr "tautan"
+
+#: src/inoreaderurlreader.cpp:36
+msgid "Broadcast items"
+msgstr "Item siaran"
+
+#: src/inoreaderurlreader.cpp:37
+msgid "Liked items"
+msgstr "Item yang disukai"
+
+#: src/inoreaderurlreader.cpp:38
+msgid "Saved web pages"
+msgstr "Halaman web tersimpan"
+
+#: src/itemlistformaction.cpp:77 src/itemlistformaction.cpp:100
+#: src/itemlistformaction.cpp:308 src/itemlistformaction.cpp:355
+#: src/itemlistformaction.cpp:393 src/itemlistformaction.cpp:636
+#: src/itemlistformaction.cpp:840 src/itemlistformaction.cpp:894
+#: src/itemlistformaction.cpp:955 src/searchresultslistformaction.cpp:56
+msgid "No item selected!"
+msgstr "Tidak ada item yang dipilih!"
+
+#: src/itemlistformaction.cpp:106
+msgid "Do you really want to delete all articles (y:Yes n:No)? "
+msgstr "Yakin ingin menghapus semua artikel (y:Ya n:Tidak)? "
+
+#: src/itemlistformaction.cpp:221 src/itemviewformaction.cpp:436
+msgid "Toggling read flag for article..."
+msgstr "Mengubah status dibaca artikel..."
+
+#: src/itemlistformaction.cpp:260
+#, c-format
+msgid "Error while toggling read flag: %s"
+msgstr "Kesalahan saat mengubah status dibaca: %s"
+
+#: src/itemlistformaction.cpp:298 src/itemviewformaction.cpp:361
+msgid "URL list empty."
+msgstr "Daftar URL kosong."
+
+#: src/itemlistformaction.cpp:366 src/itemlistformaction.cpp:385
+#: src/itemrenderer.cpp:82 src/itemviewformaction.cpp:332
+#: src/itemviewformaction.cpp:349
+msgid "Flags: "
+msgstr "Penanda: "
+
+#: src/itemlistformaction.cpp:425 src/itemlistformaction.cpp:1486
+msgid "Error: no item selected!"
+msgstr "Kesalahan: tidak ada item yang dipilih!"
+
+#: src/itemlistformaction.cpp:458 src/itemlistformaction.cpp:467
+#: src/itemlistformaction.cpp:491 src/itemviewformaction.cpp:384
+#: src/itemviewformaction.cpp:396 src/itemviewformaction.cpp:429
+#: src/view.cpp:805 src/view.cpp:876
+msgid "No unread items."
+msgstr "Tidak ada item belum dibaca."
+
+#: src/itemlistformaction.cpp:475 src/itemviewformaction.cpp:407
+#: src/view.cpp:947
+msgid "Already on last item."
+msgstr "Sudah di item terakhir."
+
+#: src/itemlistformaction.cpp:484 src/itemviewformaction.cpp:418
+#: src/view.cpp:913
+msgid "Already on first item."
+msgstr "Sudah di item pertama."
+
+#: src/itemlistformaction.cpp:497 src/itemlistformaction.cpp:502
+msgid "No unread feeds."
+msgstr "Tidak ada umpan belum dibaca."
+
+#: src/itemlistformaction.cpp:578
+msgid "Marking all above as read..."
+msgstr "Menandai semua di atas sebagai dibaca..."
+
+#: src/itemlistformaction.cpp:614 src/itemlistformaction.cpp:630
+#: src/itemviewformaction.cpp:305 src/itemviewformaction.cpp:321
+msgid "Pipe article to command: "
+msgstr "Salurkan artikel ke perintah: "
+
+#. i18n: This string is related to the letters in parentheses in the
+#. "Sort by (d)ate/..." and "Reverse Sort by (d)ate/..."
+#. messages
+#: src/itemlistformaction.cpp:758 src/itemlistformaction.cpp:796
+msgid "dtfalgr"
+msgstr "dtfalgr"
+
+#: src/itemlistformaction.cpp:760
+msgid "Sort by (d)ate/(t)itle/(f)lags/(a)uthor/(l)ink/(g)uid/(r)andom?"
+msgstr ""
+"Urutkan: tanggal(d)/judul(t)/penanda(f)/penulis(a)/tautan(l)/guid(g)/acak(r)?"
+
+#: src/itemlistformaction.cpp:798
+msgid "Reverse Sort by (d)ate/(t)itle/(f)lags/(a)uthor/(l)ink/(g)uid/(r)andom?"
+msgstr ""
+"Urutkan terbalik: tanggal(d)/judul(t)/penanda(f)/penulis(a)/tautan(l)/"
+"guid(g)/acak(r)?"
+
+#: src/itemlistformaction.cpp:963 src/itemviewformaction.cpp:651
+msgid "Flags updated."
+msgstr "Penanda diperbarui."
+
+#: src/itemlistformaction.cpp:1093 src/view.cpp:445 src/view.cpp:468
+#, c-format
+msgid "Error: applying the filter failed: %s"
+msgstr "Kesalahan: gagal menerapkan filter: %s"
+
+#: src/itemlistformaction.cpp:1153
+#, c-format
+msgid "1 day ago"
+msgid_plural "%u days ago"
+msgstr[0] "%u hari yang lalu"
+
+#: src/itemlistformaction.cpp:1465 src/itemviewformaction.cpp:211
+#: src/itemviewformaction.cpp:631
+msgid "Aborted saving."
+msgstr "Penyimpanan dibatalkan."
+
+#: src/itemlistformaction.cpp:1470 src/itemviewformaction.cpp:635
+#, c-format
+msgid "Saved article to %s"
+msgstr "Artikel disimpan ke %s"
+
+#: src/itemlistformaction.cpp:1473 src/itemviewformaction.cpp:637
+#, c-format
+msgid "Error: couldn't save article to %s"
+msgstr "Kesalahan: tidak dapat menyimpan artikel ke %s"
+
+#: src/itemlistformaction.cpp:1482
+msgid "Error: no filename provided"
+msgstr "Kesalahan: nama file tidak diberikan"
+
+#: src/itemlistformaction.cpp:1568
+#, c-format
+msgid "Query Feed - %s"
+msgstr "Umpan Kueri - %s"
+
+#: src/itemlistformaction.cpp:1575
+#, c-format
+msgid "Article List - %s"
+msgstr "Daftar Artikel - %s"
+
+#: src/itemlistformaction.cpp:1616
+msgid "yanq"
+msgstr "yanq"
+
+#: src/itemlistformaction.cpp:1638
+#, c-format
+msgid ""
+"Overwrite `%s' in `%s'? There are %d more conflicts like this (y:Yes a:Yes "
+"to all n:No q:No to all)"
+msgstr ""
+"Timpa `%s' di `%s'? Masih ada %d konflik serupa (y:Ya a:Ya semua n:Tidak "
+"q:Tidak semua)"
+
+#: src/itemlistformaction.cpp:1645
+#, c-format
+msgid "Overwrite `%s' in `%s'? (y:Yes n:No)"
+msgstr "Timpa `%s' di `%s'? (y:Ya n:Tidak)"
+
+#: src/itemlistformaction.cpp:1701
+#, c-format
+msgid "Error: Some filter attributes are not available in itemlist: %s"
+msgstr "Kesalahan: beberapa atribut filter tidak tersedia di daftar item: %s"
+
+#: src/itemrenderer.cpp:75
+msgid "Feed: "
+msgstr "Umpan: "
+
+#: src/itemrenderer.cpp:79
+msgid "Author: "
+msgstr "Penulis: "
+
+#: src/itemrenderer.cpp:80
+msgid "Date: "
+msgstr "Tanggal: "
+
+#: src/itemrenderer.cpp:81
+msgid "Link: "
+msgstr "Tautan: "
+
+#: src/itemrenderer.cpp:90
+msgid "Podcast Download URL: "
+msgstr "URL Unduhan Podcast: "
+
+#: src/itemrenderer.cpp:95
+msgid "type: "
+msgstr "tipe: "
+
+#: src/itemrenderer.cpp:129
+msgid "Image"
+msgstr "Gambar"
+
+#: src/itemrenderer.cpp:129
+msgid "Link"
+msgstr "Tautan"
+
+#: src/itemrenderer.cpp:223
+msgid "Links: "
+msgstr "Tautan: "
+
+#: src/itemutils.cpp:12
+msgid "Item has no enclosures."
+msgstr "Item tidak memiliki lampiran."
+
+#: src/itemutils.cpp:16
+#, c-format
+msgid "Item's enclosure has non-http link: '%s'"
+msgstr "Lampiran item memiliki tautan non-http: '%s'"
+
+#: src/itemutils.cpp:24
+#, c-format
+msgid "Added %s to download queue."
+msgstr "%s ditambahkan ke antrean unduhan."
+
+#: src/itemutils.cpp:29
+#, c-format
+msgid "%s is already queued."
+msgstr "%s sudah ada di antrean."
+
+#: src/itemviewformaction.cpp:60 src/itemviewformaction.cpp:722
+msgid "Top"
+msgstr "Atas"
+
+#: src/itemviewformaction.cpp:61 src/itemviewformaction.cpp:724
+msgid "Bottom"
+msgstr "Bawah"
+
+#: src/itemviewformaction.cpp:177 src/view.cpp:586
+#, c-format
+msgid "Error while marking article as read: %s"
+msgstr "Kesalahan saat menandai artikel dibaca: %s"
+
+#: src/itemviewformaction.cpp:216
+#, c-format
+msgid "Saved article to %s."
+msgstr "Artikel disimpan ke %s."
+
+#: src/itemviewformaction.cpp:219
+#, c-format
+msgid "Error: couldn't write article to file %s"
+msgstr "Kesalahan: tidak dapat menulis artikel ke file %s"
+
+#: src/itemviewformaction.cpp:452
+#, c-format
+msgid "Error while marking article as unread: %s"
+msgstr "Kesalahan saat menandai artikel belum dibaca: %s"
+
+#: src/itemviewformaction.cpp:497 src/itemviewformaction.cpp:512
+#: src/keymap.cpp:282
+msgid "Goto URL #"
+msgstr "Buka URL #"
+
+#: src/itemviewformaction.cpp:580 src/urlviewformaction.cpp:156
+msgid "Open in Browser"
+msgstr "Buka di browser"
+
+#: src/itemviewformaction.cpp:581
+msgid "Enqueue"
+msgstr "Antrekan"
+
+#. i18n: `%3u` gets replaced by a number between 0 and 100.
+#. The `%%` is replaced by a single percent sign.
+#: src/itemviewformaction.cpp:728
+#, c-format
+msgid "%3u %% "
+msgstr "%3u %% "
+
+#: src/itemviewformaction.cpp:737
+#, c-format
+msgid "Article - %s"
+msgstr "Artikel - %s"
+
+#: src/itemviewformaction.cpp:787
+msgid "Error: invalid regular expression!"
+msgstr "Kesalahan: ekspresi reguler tidak valid!"
+
+#: src/keymap.cpp:39
+#, c-format
+msgid "`%s' is not a valid operation"
+msgstr "`%s' bukan operasi yang valid"
+
+#: src/keymap.cpp:70
+msgid "Open feed/article"
+msgstr "Buka umpan/artikel"
+
+#: src/keymap.cpp:78
+msgid "Switch focus between widgets"
+msgstr "Pindah fokus antarwidget"
+
+#: src/keymap.cpp:85
+msgid "Return to previous dialog/Quit"
+msgstr "Kembali ke dialog sebelumnya/Keluar"
+
+#: src/keymap.cpp:92
+msgid "Quit program, no confirmation"
+msgstr "Keluar dari program tanpa konfirmasi"
+
+#: src/keymap.cpp:99
+msgid "Reload currently selected feed"
+msgstr "Muat ulang umpan yang sedang dipilih"
+
+#: src/keymap.cpp:106
+msgid "Reload all feeds"
+msgstr "Muat ulang semua umpan"
+
+#: src/keymap.cpp:113
+msgid "Mark feed read"
+msgstr "Tandai umpan dibaca"
+
+#: src/keymap.cpp:120
+msgid "Mark all feeds read"
+msgstr "Tandai semua umpan dibaca"
+
+#: src/keymap.cpp:127
+msgid "Mark all above as read"
+msgstr "Tandai semua di atas dibaca"
+
+#: src/keymap.cpp:134
+msgid "Save article"
+msgstr "Simpan artikel"
+
+#: src/keymap.cpp:141
+msgid "Save articles"
+msgstr "Simpan beberapa artikel"
+
+#: src/keymap.cpp:148
+msgid "Go to next entry"
+msgstr "Ke entri berikutnya"
+
+#: src/keymap.cpp:155
+msgid "Go to previous entry"
+msgstr "Ke entri sebelumnya"
+
+#: src/keymap.cpp:162
+msgid "Go to next unread article"
+msgstr "Ke artikel belum dibaca berikutnya"
+
+#: src/keymap.cpp:169
+msgid "Go to previous unread article"
+msgstr "Ke artikel belum dibaca sebelumnya"
+
+#: src/keymap.cpp:176
+msgid "Go to a random unread article"
+msgstr "Ke artikel belum dibaca secara acak"
+
+#: src/keymap.cpp:183
+msgid "Open URL of article, or entry in URL view. Mark read"
+msgstr "Buka URL artikel atau entri di tampilan URL, lalu tandai dibaca"
+
+#: src/keymap.cpp:190
+msgid "Open all unread items of selected feed in browser"
+msgstr "Buka semua item belum dibaca dari umpan terpilih di browser"
+
+#: src/keymap.cpp:197
+msgid "Open all unread items of selected feed in browser and mark read"
+msgstr ""
+"Buka semua item belum dibaca dari umpan terpilih di browser dan tandai dibaca"
+
+#: src/keymap.cpp:205
+msgid "Open URL of article, feed, or entry in URL view"
+msgstr "Buka URL artikel, umpan, atau entri di tampilan URL"
+
+#: src/keymap.cpp:212
+msgid "Open URL of article, feed, or entry in a browser, non-interactively"
+msgstr "Buka URL artikel, umpan, atau entri di browser secara noninteraktif"
+
+#: src/keymap.cpp:219
+msgid "Open help dialog"
+msgstr "Buka dialog bantuan"
+
+#: src/keymap.cpp:226
+msgid "Toggle source view"
+msgstr "Tampilkan/sembunyikan sumber"
+
+#: src/keymap.cpp:233
+msgid "Toggle read status for article"
+msgstr "Ubah status dibaca artikel"
+
+#: src/keymap.cpp:240
+msgid "Toggle show read feeds/articles"
+msgstr "Tampilkan/sembunyikan umpan/artikel dibaca"
+
+#: src/keymap.cpp:247
+msgid "Show URLs in current article"
+msgstr "Tampilkan URL di artikel ini"
+
+#: src/keymap.cpp:254
+msgid "Clear current tag"
+msgstr "Hapus tag saat ini"
+
+#: src/keymap.cpp:261 src/keymap.cpp:268
+msgid "Select tag"
+msgstr "Pilih tag"
+
+#: src/keymap.cpp:275
+msgid "Open search dialog"
+msgstr "Buka dialog pencarian"
+
+#: src/keymap.cpp:289
+msgid "Goto item with title"
+msgstr "Buka item berdasarkan judul"
+
+#: src/keymap.cpp:296
+msgid "Add download to queue"
+msgstr "Tambahkan unduhan ke antrean"
+
+#: src/keymap.cpp:303
+msgid "Reload the list of URLs from the configuration"
+msgstr "Muat ulang daftar URL dari konfigurasi"
+
+#: src/keymap.cpp:310
+msgid "Download file"
+msgstr "Unduh file"
+
+#: src/keymap.cpp:317
+msgid "Cancel download"
+msgstr "Batalkan unduhan"
+
+#: src/keymap.cpp:324
+msgid "Mark download as deleted"
+msgstr "Tandai unduhan sebagai dihapus"
+
+#: src/keymap.cpp:331
+msgid "Reload the queue"
+msgstr "Muat ulang antrean"
+
+#: src/keymap.cpp:338
+msgid "Purge finished and deleted downloads from queue"
+msgstr "Bersihkan unduhan yang selesai dan dihapus dari antrean"
+
+#: src/keymap.cpp:345
+msgid "Toggle automatic download on/off"
+msgstr "Aktifkan/nonaktifkan unduhan otomatis"
+
+#: src/keymap.cpp:352
+msgid "Start player with currently selected download"
+msgstr "Jalankan pemutar dengan unduhan yang sedang dipilih"
+
+#: src/keymap.cpp:359
+msgid "Mark file as finished (not played)"
+msgstr "Tandai file sebagai selesai (tidak diputar)"
+
+#: src/keymap.cpp:366
+msgid "Increase the number of concurrent downloads"
+msgstr "Tambah jumlah unduhan bersamaan"
+
+#: src/keymap.cpp:373
+msgid "Decrease the number of concurrent downloads"
+msgstr "Kurangi jumlah unduhan bersamaan"
+
+#: src/keymap.cpp:380
+msgid "Redraw screen"
+msgstr "Gambar ulang layar"
+
+#: src/keymap.cpp:387
+msgid "Open the commandline"
+msgstr "Buka baris perintah"
+
+#: src/keymap.cpp:394
+msgid "Set a filter"
+msgstr "Atur filter"
+
+#: src/keymap.cpp:401
+msgid "Select a predefined filter"
+msgstr "Pilih filter yang sudah ditentukan"
+
+#: src/keymap.cpp:408
+msgid "Clear currently set filter"
+msgstr "Hapus filter yang sedang aktif"
+
+#: src/keymap.cpp:415
+msgid "Bookmark current link/article"
+msgstr "Bookmark tautan/artikel saat ini"
+
+#: src/keymap.cpp:422
+msgid "Edit flags"
+msgstr "Ubah penanda"
+
+#: src/keymap.cpp:429
+msgid "Go to next feed"
+msgstr "Ke umpan berikutnya"
+
+#: src/keymap.cpp:436
+msgid "Go to previous feed"
+msgstr "Ke umpan sebelumnya"
+
+#: src/keymap.cpp:443
+msgid "Go to next unread feed"
+msgstr "Ke umpan belum dibaca berikutnya"
+
+#: src/keymap.cpp:450
+msgid "Go to previous unread feed"
+msgstr "Ke umpan belum dibaca sebelumnya"
+
+#: src/keymap.cpp:457
+msgid "Call a macro"
+msgstr "Jalankan makro"
+
+#: src/keymap.cpp:464
+msgid "Delete article"
+msgstr "Hapus artikel"
+
+#: src/keymap.cpp:471
+msgid "Delete all articles"
+msgstr "Hapus semua artikel"
+
+#: src/keymap.cpp:478
+msgid "Purge deleted articles"
+msgstr "Bersihkan artikel yang dihapus"
+
+#: src/keymap.cpp:485
+msgid "Edit subscribed URLs"
+msgstr "Ubah URL langganan"
+
+#: src/keymap.cpp:492
+msgid "Close currently selected dialog"
+msgstr "Tutup dialog yang sedang dipilih"
+
+#: src/keymap.cpp:499
+msgid "View list of open dialogs"
+msgstr "Lihat daftar dialog terbuka"
+
+#: src/keymap.cpp:506
+msgid "Go to next dialog"
+msgstr "Ke dialog berikutnya"
+
+#: src/keymap.cpp:513
+msgid "Go to previous dialog"
+msgstr "Ke dialog sebelumnya"
+
+#: src/keymap.cpp:520
+msgid "Pipe article to command"
+msgstr "Salurkan artikel ke perintah"
+
+#: src/keymap.cpp:527
+msgid "Sort current list"
+msgstr "Urutkan daftar saat ini"
+
+#: src/keymap.cpp:534
+msgid "Sort current list (reverse)"
+msgstr "Urutkan daftar saat ini (terbalik)"
+
+#: src/keymap.cpp:542
+msgid "Return to previous search results (if any)"
+msgstr "Kembali ke hasil pencarian sebelumnya (jika ada)"
+
+#: src/keymap.cpp:549
+msgid "Go to the feed of the article"
+msgstr "Ke umpan artikel ini"
+
+#: src/keymap.cpp:557
+msgid "Open URL 1"
+msgstr "Buka URL 1"
+
+#: src/keymap.cpp:564
+msgid "Open URL 2"
+msgstr "Buka URL 2"
+
+#: src/keymap.cpp:571
+msgid "Open URL 3"
+msgstr "Buka URL 3"
+
+#: src/keymap.cpp:578
+msgid "Open URL 4"
+msgstr "Buka URL 4"
+
+#: src/keymap.cpp:585
+msgid "Open URL 5"
+msgstr "Buka URL 5"
+
+#: src/keymap.cpp:592
+msgid "Open URL 6"
+msgstr "Buka URL 6"
+
+#: src/keymap.cpp:599
+msgid "Open URL 7"
+msgstr "Buka URL 7"
+
+#: src/keymap.cpp:606
+msgid "Open URL 8"
+msgstr "Buka URL 8"
+
+#: src/keymap.cpp:613
+msgid "Open URL 9"
+msgstr "Buka URL 9"
+
+#: src/keymap.cpp:620
+msgid "Open URL 10"
+msgstr "Buka URL 10"
+
+#: src/keymap.cpp:628
+msgid "Start cmdline with 1"
+msgstr "Mulai baris perintah dengan 1"
+
+#: src/keymap.cpp:635
+msgid "Start cmdline with 2"
+msgstr "Mulai baris perintah dengan 2"
+
+#: src/keymap.cpp:642
+msgid "Start cmdline with 3"
+msgstr "Mulai baris perintah dengan 3"
+
+#: src/keymap.cpp:649
+msgid "Start cmdline with 4"
+msgstr "Mulai baris perintah dengan 4"
+
+#: src/keymap.cpp:656
+msgid "Start cmdline with 5"
+msgstr "Mulai baris perintah dengan 5"
+
+#: src/keymap.cpp:663
+msgid "Start cmdline with 6"
+msgstr "Mulai baris perintah dengan 6"
+
+#: src/keymap.cpp:670
+msgid "Start cmdline with 7"
+msgstr "Mulai baris perintah dengan 7"
+
+#: src/keymap.cpp:677
+msgid "Start cmdline with 8"
+msgstr "Mulai baris perintah dengan 8"
+
+#: src/keymap.cpp:684
+msgid "Start cmdline with 9"
+msgstr "Mulai baris perintah dengan 9"
+
+#: src/keymap.cpp:692
+msgid "Move to the previous entry"
+msgstr "Pindah ke entri sebelumnya"
+
+#: src/keymap.cpp:699
+msgid "Move to the next entry"
+msgstr "Pindah ke entri berikutnya"
+
+#: src/keymap.cpp:706
+msgid "Move to the previous page"
+msgstr "Pindah ke halaman sebelumnya"
+
+#: src/keymap.cpp:713
+msgid "Move to the next page"
+msgstr "Pindah ke halaman berikutnya"
+
+#: src/keymap.cpp:720
+msgid "Move half page up"
+msgstr "Geser setengah halaman ke atas"
+
+#: src/keymap.cpp:727
+msgid "Move half page down"
+msgstr "Geser setengah halaman ke bawah"
+
+#: src/keymap.cpp:735
+msgid "Move to the start of page/list"
+msgstr "Pindah ke awal halaman/daftar"
+
+#: src/keymap.cpp:742
+msgid "Move to the end of page/list"
+msgstr "Pindah ke akhir halaman/daftar"
+
+#: src/keymap.cpp:1149 src/keymap.cpp:1175 src/keymap.cpp:1204
+#: src/regexmanager.cpp:137
+#, c-format
+msgid "`%s' is not a valid context"
+msgstr "`%s' bukan konteks yang valid"
+
+#: src/keymap.cpp:1155
+#, c-format
+msgid "`%s' is not a valid key command"
+msgstr "`%s' bukan perintah tombol yang valid"
+
+#: src/keymap.cpp:1190
+msgid "failed to parse binding"
+msgstr "gagal mengurai ikatan tombol"
+
+#: src/keymap.cpp:1218
+#, c-format
+msgid "unknown context: %s"
+msgstr "konteks tidak dikenal: %s"
+
+#: src/keymap.cpp:1291
+#, c-format
+msgid "failed to parse operation sequence for %s"
+msgstr "gagal mengurai urutan operasi untuk %s"
+
+#: src/matcherexception.cpp:14
+#, c-format
+msgid "attribute `%s' is not available."
+msgstr "atribut `%s' tidak tersedia."
+
+#: src/matcherexception.cpp:18
+#, c-format
+msgid "regular expression '%s' is invalid: %s"
+msgstr "ekspresi reguler '%s' tidak valid: %s"
+
+#: src/minifluxapi.cpp:58
+#, c-format
+msgid "Authentication check using %s failed (HTTP response code: %s)"
+msgstr "Pemeriksaan autentikasi menggunakan %s gagal (kode respons HTTP: %s)"
+
+#: src/opml.cpp:125 src/opmlurlreader.cpp:80
+#, c-format
+msgid ""
+"Skipping pipe URL '%s' for security reasons; if you trust it, add 'exec:%s' "
+"to your urls file manually."
+msgstr ""
+"Melewati URL pipe '%s' demi alasan keamanan; jika tepercaya, tambahkan 'exec:"
+"%s' ke file urls secara manual."
+
+#: src/opml.cpp:149
+#, c-format
+msgid ""
+"Ignoring 'filtercmd' attribute '%s' on URL '%s' for security reasons; if you "
+"trust it, replace '%s' with 'filter:%s:%s' in your urls file manually."
+msgstr ""
+"Mengabaikan atribut 'filtercmd' '%s' pada URL '%s' demi alasan keamanan; "
+"jika tepercaya, ganti '%s' dengan 'filter:%s:%s' di file urls secara manual."
+
+#: src/opml.cpp:164 src/opmlurlreader.cpp:90
+#, c-format
+msgid "Skipping URL with unsupported schema: '%s'"
+msgstr "Melewati URL dengan skema yang tidak didukung: '%s'"
+
+#: src/opml.cpp:261
+#, c-format
+msgid "Error: failed to parse OPML file \"%s\""
+msgstr "Kesalahan: gagal mengurai file OPML \"%s\""
+
+#: src/opml.cpp:270
+msgid "the <opml> root element is missing"
+msgstr "elemen akar <opml> tidak ada"
+
+#: src/opml.cpp:291
+msgid "the <body> element in the <opml> root element is missing"
+msgstr "elemen <body> dalam elemen akar <opml> tidak ada"
+
+#: src/pbcontroller.cpp:75
+#, c-format
+msgid "XDG: configuration directory '%s' not accessible, using '%s' instead."
+msgstr "XDG: direktori konfigurasi '%s' tidak dapat diakses; beralih ke '%s'."
+
+#: src/pbcontroller.cpp:123
+msgid "Fatal error: couldn't determine home directory!"
+msgstr "Kesalahan fatal: tidak dapat menentukan direktori home!"
+
+#: src/pbcontroller.cpp:126
+#, c-format
+msgid ""
+"Please set the HOME environment variable or add a valid user for UID %u!"
+msgstr ""
+"Atur variabel lingkungan HOME atau tambahkan pengguna yang valid untuk UID "
+"%u!"
+
+#: src/pbcontroller.cpp:144
+#, c-format
+msgid "Fatal error: couldn't create configuration directory `%s': (%i) %s"
+msgstr ""
+"Kesalahan fatal: tidak dapat membuat direktori konfigurasi `%s': (%i) %s"
+
+#: src/pbcontroller.cpp:204
+#, c-format
+msgid "%s: %d: invalid loglevel value"
+msgstr "%s: %d: nilai loglevel tidak valid"
+
+#: src/pbcontroller.cpp:303
+msgid "Cleaning up queue..."
+msgstr "Membersihkan antrean..."
+
+#: src/pbcontroller.cpp:321
+#, c-format
+msgid ""
+"%s %s\n"
+"usage %s [-C <file>] [-q <file>] [-h]\n"
+msgstr ""
+"%s %s\n"
+"penggunaan %s [-C <file>] [-q <file>] [-h]\n"
+
+#: src/pbcontroller.cpp:351
+msgid "use <file> as lock file"
+msgstr "gunakan <file> sebagai file kunci"
+
+#: src/pbcontroller.cpp:353
+msgid "start download on startup"
+msgstr "mulai unduhan saat dijalankan"
+
+#: src/pbview.cpp:66
+#, c-format
+msgid "Queue (%u downloads in progress, %u total) - %.2f %s total"
+msgstr "Antrean (%u unduhan berjalan, %u total) - %.2f %s total"
+
+#: src/pbview.cpp:73
+#, c-format
+msgid " - %u parallel downloads"
+msgstr " - %u unduhan paralel"
+
+#: src/pbview.cpp:194
+msgid "Error: can't quit: download(s) in progress."
+msgstr "Kesalahan: tidak dapat keluar: ada unduhan yang berjalan."
+
+#: src/pbview.cpp:229
+msgid "Error: download needs to be finished before the file can be played."
+msgstr "Kesalahan: unduhan harus selesai sebelum file dapat diputar."
+
+#: src/pbview.cpp:277 src/pbview.cpp:286
+msgid "Error: unable to perform operation: download(s) in progress."
+msgstr "Kesalahan: tidak dapat menjalankan operasi: ada unduhan yang berjalan."
+
+#: src/pbview.cpp:324
+msgid "KB/s"
+msgstr "KB/s"
+
+#: src/pbview.cpp:326
+msgid "MB/s"
+msgstr "MB/s"
+
+#: src/pbview.cpp:328
+msgid "GB/s"
+msgstr "GB/s"
+
+#: src/pbview.cpp:440
+msgid "Download"
+msgstr "Unduh"
+
+#: src/pbview.cpp:442
+msgid "Delete"
+msgstr "Hapus"
+
+#: src/pbview.cpp:443
+msgid "Purge Finished"
+msgstr "Bersihkan selesai"
+
+#: src/pbview.cpp:444
+msgid "Toggle Automatic Download"
+msgstr "Unduhan otomatis"
+
+#: src/pbview.cpp:445
+msgid "Play"
+msgstr "Putar"
+
+#: src/pbview.cpp:446
+msgid "Mark as Finished"
+msgstr "Tandai selesai"
+
+#: src/queueloader.cpp:130
+#, c-format
+msgid ""
+"WARNING: Comment found in %s. The queue file is regenerated when Podboat "
+"exits and comments will be deleted. Press Enter to continue or Ctrl+C to "
+"abort"
+msgstr ""
+"PERINGATAN: Ditemukan komentar di %s. File antrean akan dibuat ulang saat "
+"Podboat keluar, dan komentar akan dihapus. Tekan Enter untuk melanjutkan "
+"atau Ctrl+C untuk membatalkan"
+
+#: src/regexmanager.cpp:145 src/rssignores.cpp:46
+#, c-format
+msgid "`%s' is not a valid regular expression: %s"
+msgstr "`%s' bukan ekspresi reguler yang valid: %s"
+
+#: src/reloader.cpp:92
+#, c-format
+msgid "%sLoading %s..."
+msgstr "%sMemuat %s..."
+
+#: src/reloader.cpp:129 src/reloader.cpp:134 src/reloader.cpp:139
+#, c-format
+msgid "Error while retrieving %s: %s"
+msgstr "Kesalahan saat mengambil %s: %s"
+
+#: src/reloader.cpp:152
+msgid "Error: invalid feed!"
+msgstr "Kesalahan: umpan tidak valid!"
+
+#: src/rssfeed.cpp:42
+msgid "too few arguments"
+msgstr "argumen terlalu sedikit"
+
+#. i18n: do not translate this string. It was a mistake to make it
+#. translatable, but undoing it might break some users' filters.
+#. See 44f8ceed2371de42bac533733bdd18dab4f41c67.
+#: src/rssitem.cpp:128
+msgid "%a, %d %b %Y %T %z"
+msgstr "%a, %d %b %Y %T %z"
+
+#: src/searchresultslistformaction.cpp:20
+msgid "Prev search results"
+msgstr "Hasil pencarian sebelumnya"
+
+#: src/searchresultslistformaction.cpp:65
+msgid "Already in first search result."
+msgstr "Sudah di hasil pencarian pertama."
+
+#: src/searchresultslistformaction.cpp:89
+#, c-format
+msgid "Search Result - '%s'"
+msgstr "Hasil Pencarian - '%s'"
+
+#: src/selectformaction.cpp:251 src/selectformaction.cpp:274
+msgid "Select Tag"
+msgstr "Pilih Tag"
+
+#: src/selectformaction.cpp:254 src/selectformaction.cpp:276
+msgid "Select Filter"
+msgstr "Pilih Filter"
+
+#: src/textstyle.cpp:18 src/textstyle.cpp:23
+#: rust/libnewsboat/src/textstyle.rs:23 rust/libnewsboat/src/textstyle.rs:32
+#, c-format
+msgid "`%s' is not a valid color"
+msgstr "`%s' bukan warna yang valid"
+
+#: src/textstyle.cpp:31 rust/libnewsboat/src/textstyle.rs:44
+#, c-format
+msgid "`%s' is not a valid attribute"
+msgstr "`%s' bukan atribut yang valid"
+
+#: src/urlviewformaction.cpp:61 src/urlviewformaction.cpp:115
+msgid "No links available!"
+msgstr "Tidak ada tautan yang tersedia!"
+
+#: src/urlviewformaction.cpp:157
+msgid "Save Bookmark"
+msgstr "Simpan Bookmark"
+
+#: src/urlviewformaction.cpp:179
+msgid "URLs"
+msgstr "URL"
+
+#: src/utils.cpp:792
+#, c-format
+msgid "Failed to open file: %s"
+msgstr "Gagal membuka file: %s"
+
+#: src/utils.cpp:796
+#, c-format
+msgid "Failed to read line %u: %s"
+msgstr "Gagal membaca baris %u: %s"
+
+#: src/view.cpp:162
+msgid "Error: failed to execute startup commands"
+msgstr "Kesalahan: gagal menjalankan perintah awal"
+
+#: src/view.cpp:307
+msgid "Operation ignored in modal dialog"
+msgstr "Operasi diabaikan dalam dialog modal"
+
+#: src/view.cpp:431
+#, c-format
+msgid "Running browser: %s"
+msgstr "Menjalankan browser: %s"
+
+#: src/view.cpp:482
+msgid "No results."
+msgstr "Tidak ada hasil."
+
+#: src/view.cpp:529
+msgid "Error: feed contains no items!"
+msgstr "Kesalahan: umpan tidak berisi item!"
+
+#: src/view.cpp:531
+msgid "Error: feed contains no items! You can try reloading the feed"
+msgstr "Kesalahan: umpan tidak berisi item! Coba muat ulang umpan"
+
+#: src/view.cpp:669
+msgid "No tags defined."
+msgstr "Belum ada tag yang ditentukan."
+
+#: src/view.cpp:1006
+msgid "Updating query feed..."
+msgstr "Memperbarui umpan kueri..."
+
+#: src/view.cpp:1019
+#, c-format
+msgid "Error: couldn't prepare query feed: %s"
+msgstr "Kesalahan: tidak dapat menyiapkan umpan kueri: %s"
+
+#: rss/atomparser.cpp:17 rss/parser.cpp:394 rss/rss09xparser.cpp:21
+#: rss/rss10parser.cpp:18 rss/rss20parser.cpp:17
+msgid "XML root node is NULL"
+msgstr "Simpul akar XML bernilai NULL"
+
+#: rss/parser.cpp:281
+msgid "could not parse buffer"
+msgstr "tidak dapat mengurai buffer"
+
+#: rss/parser.cpp:304
+msgid "could not parse file"
+msgstr "tidak dapat mengurai file"
+
+#: rss/parser.cpp:327
+msgid "no RSS version"
+msgstr "tidak ada versi RSS"
+
+#: rss/parser.cpp:343
+msgid "invalid RSS version"
+msgstr "versi RSS tidak valid"
+
+#: rss/parser.cpp:364 rss/parser.cpp:375
+msgid "invalid Atom version"
+msgstr "versi Atom tidak valid"
+
+#: rss/parser.cpp:380
+msgid "no Atom version"
+msgstr "tidak ada versi Atom"
+
+#: rss/rss09xparser.cpp:32
+msgid "no RSS channel found"
+msgstr "saluran RSS tidak ditemukan"
+
+#: rss/rssparserfactory.cpp:31
+msgid "unsupported feed format"
+msgstr "format umpan tidak didukung"
+
+#: rust/libnewsboat/src/cliargsparser.rs:236
+msgid "%s: %s: invalid loglevel value"
+msgstr "%s: %s: nilai loglevel tidak valid"
+
+#: rust/libnewsboat/src/colormanager.rs:97
+msgid "`%s' is not a valid configuration element"
+msgstr "`%s' bukan elemen konfigurasi yang valid"
+
+#: rust/libnewsboat/src/configpaths.rs:85
+msgid ""
+"Fatal error: couldn't determine home directory!\n"
+"Please set the HOME environment variable or add a valid user for UID %u!"
+msgstr ""
+"Kesalahan fatal: tidak dapat menentukan direktori home!\n"
+"Atur variabel lingkungan HOME atau tambahkan pengguna yang valid untuk UID "
+"%u!"
+
+#: rust/libnewsboat/src/configpaths.rs:146
+msgid "Migrating configs and data from Newsbeuter's XDG dirs..."
+msgstr "Memigrasikan konfigurasi dan data dari direktori XDG Newsbeuter..."
+
+#: rust/libnewsboat/src/configpaths.rs:202
+msgid "Migrating configs and data from ~/.newsbeuter/..."
+msgstr "Memigrasikan konfigurasi dan data dari ~/.newsbeuter/..."
+
+#: rust/libnewsboat/src/configpaths.rs:214
+msgid "Aborting migration because mkdir on `%s' failed: %s"
+msgstr "Membatalkan migrasi karena mkdir pada `%s' gagal: %s"
+
+#: rust/libnewsboat/src/filterparser.rs:129
+msgid "attribute name"
+msgstr "nama atribut"
+
+#. Don't translate "between" -- it's a keyword, not an English word.
+#: rust/libnewsboat/src/filterparser.rs:131
+msgid "one of: =~, ==, =, !~, !=, <=, >=, <, >, between, #, !#"
+msgstr "salah satu dari: =~, ==, =, !~, !=, <=, >=, <, >, between, #, !#"
+
+#. The options ("quoted string" etc.) are not keywords, so please translate them.
+#: rust/libnewsboat/src/filterparser.rs:133
+msgid "one of: quoted string, range, number"
+msgstr "salah satu dari: string berkutip, rentang, angka"
+
+#. The first %s is an integer offset at which trailing characters start, the
+#. second %s is the tail itself.
+#: rust/libnewsboat/src/filterparser.rs:432
+msgid "Parse error: trailing characters after position %s: %s"
+msgstr "Kesalahan penguraian: karakter sisa setelah posisi %s: %s"
+
+#. The first %s is a zero-based offset into the string, the second %s is the
+#. description of what the program expected at that point.
+#: rust/libnewsboat/src/filterparser.rs:439
+msgid "Parse error at position %s: expected %s"
+msgstr "Kesalahan penguraian pada posisi %s: seharusnya %s"
+
+#: rust/libnewsboat/src/filterparser.rs:443
+msgid "Internal parse error"
+msgstr "Kesalahan penguraian internal"
+
+#: rust/libnewsboat/src/fslock.rs:57
+msgid "Failed to open lock file '%s': %s"
+msgstr "Gagal membuka file kunci '%s': %s"
+
+#: rust/libnewsboat/src/fslock.rs:60 rust/libnewsboat/src/fslock.rs:80
+#: rust/libnewsboat/src/fslock.rs:112
+msgid "<filename containing invalid UTF-8 codepoint>"
+msgstr "<nama file berisi titik kode UTF-8 tidak valid>"
+
+#: rust/libnewsboat/src/fslock.rs:77
+msgid "Failed to write PID to lock file '%s': %s"
+msgstr "Gagal menulis PID ke file kunci '%s': %s"
+
+#: rust/libnewsboat/src/fslock.rs:109
+msgid "Failed to lock '%s', already locked by process with PID %s"
+msgstr "Gagal mengunci '%s', sudah dikunci oleh proses dengan PID %s"
+
+#: rust/regex-rs/src/lib.rs:161 rust/regex-rs/src/lib.rs:166
+msgid "regcomp returned code %i"
+msgstr "regcomp mengembalikan kode %i"
+
+#: rust/regex-rs/src/lib.rs:246 rust/regex-rs/src/lib.rs:250
+msgid "regexec returned code %i"
+msgstr "regexec mengembalikan kode %i"
