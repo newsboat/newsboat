@@ -1,8 +1,6 @@
 #include "stflpp.h"
 
 #include <cerrno>
-#include <langinfo.h>
-#include <memory>
 #include <ncurses.h>
 
 #include "exception.h"
@@ -10,17 +8,6 @@
 #include "utils.h"
 
 namespace newsboat {
-
-namespace {
-stfl_ipool* get_ipool()
-{
-	// One ipool instance per thread to avoid racing issues between stfl_ipool_flush and stfl_ipool_{fromwc,towc}
-	static thread_local std::unique_ptr<stfl_ipool, void(*)(stfl_ipool*)> ipool_tls(
-		stfl_ipool_create(
-			utils::translit(nl_langinfo(CODESET), "WCHAR_T").c_str()), stfl_ipool_destroy);
-	return ipool_tls.get();
-}
-}
 
 /*
  * This is a wrapper around the low-level C functions of STFL.
@@ -33,7 +20,8 @@ stfl_ipool* get_ipool()
 Stfl::Form::Form(const std::string& text)
 	: f(0)
 {
-	f = stfl_create(stfl_ipool_towc(get_ipool(), text.c_str()));
+	const auto wtext = utils::str2wstr(text);
+	f = stfl_create(wtext.c_str());
 	if (!f) {
 		throw Exception(errno);
 	}
@@ -48,9 +36,9 @@ Stfl::Form::~Form()
 
 std::string Stfl::Form::run(int timeout)
 {
-	const auto event = stfl_ipool_fromwc(get_ipool(), stfl_run(f, timeout));
+	const auto event = stfl_run(f, timeout);
 	if (event != nullptr) {
-		return std::string(event);
+		return utils::wstr2str(event);
 	} else {
 		return "";
 	}
@@ -68,8 +56,7 @@ void Stfl::Form::recalculate_widget_dimensions()
 
 std::string Stfl::Form::convert(std::wstring input)
 {
-	const auto output = stfl_ipool_fromwc(get_ipool(), input.c_str());
-	return output == nullptr ? "" : std::string{output};
+	return utils::wstr2str(input);
 }
 
 std::string Stfl::Form::key_to_string(wint_t wch)
@@ -137,38 +124,34 @@ Event Stfl::Form::wait_for_event(int timeout)
 
 std::string Stfl::Form::get(const std::string& name)
 {
-	const char* text = stfl_ipool_fromwc(
-			get_ipool(), stfl_get(f, stfl_ipool_towc(get_ipool(), name.c_str())));
-	std::string retval;
+	const auto wname = utils::str2wstr(name);
+	const auto text = stfl_get(f, wname.c_str());
 	if (text) {
-		retval = text;
+		return utils::wstr2str(text);
 	}
-	stfl_ipool_flush(get_ipool());
-	return retval;
+	return "";
 }
 
 void Stfl::Form::set(const std::string& name, const std::string& value)
 {
-	stfl_set(f,
-		stfl_ipool_towc(get_ipool(), name.c_str()),
-		stfl_ipool_towc(get_ipool(), value.c_str()));
-	stfl_ipool_flush(get_ipool());
+	const auto wname = utils::str2wstr(name);
+	const auto wvalue = utils::str2wstr(value);
+	stfl_set(f, wname.c_str(), wvalue.c_str());
 }
 
 std::string Stfl::Form::get_focus()
 {
-	const char* focus = stfl_ipool_fromwc(get_ipool(), stfl_get_focus(f));
-	std::string retval;
+	const auto focus = stfl_get_focus(f);
 	if (focus) {
-		retval = focus;
+		return utils::wstr2str(focus);
 	}
-	stfl_ipool_flush(get_ipool());
-	return retval;
+	return "";
 }
 
 void Stfl::Form::set_focus(const std::string& name)
 {
-	stfl_set_focus(f, stfl_ipool_towc(get_ipool(), name.c_str()));
+	const auto wname = utils::str2wstr(name);
+	stfl_set_focus(f, wname.c_str());
 	LOG(Level::DEBUG, "Stfl::Form::set_focus: %s", name);
 }
 
@@ -176,12 +159,10 @@ void Stfl::Form::modify(const std::string& name,
 	const std::string& mode,
 	const std::string& text)
 {
-	const wchar_t* wname, *wmode, *wtext;
-	wname = stfl_ipool_towc(get_ipool(), name.c_str());
-	wmode = stfl_ipool_towc(get_ipool(), mode.c_str());
-	wtext = stfl_ipool_towc(get_ipool(), text.c_str());
-	stfl_modify(f, wname, wmode, wtext);
-	stfl_ipool_flush(get_ipool());
+	const auto wname = utils::str2wstr(name);
+	const auto wmode = utils::str2wstr(mode);
+	const auto wtext = utils::str2wstr(text);
+	stfl_modify(f, wname.c_str(), wmode.c_str(), wtext.c_str());
 }
 
 void Stfl::reset()
@@ -191,28 +172,24 @@ void Stfl::reset()
 
 std::string Stfl::quote(const std::string& text)
 {
-	std::string result = stfl_ipool_fromwc(
-			get_ipool(), stfl_quote(stfl_ipool_towc(get_ipool(), text.c_str())));
-
-	stfl_ipool_flush(get_ipool());
-
-	return result;
+	const auto wtext = utils::str2wstr(text);
+	const auto quoted = stfl_quote(wtext.c_str());
+	if (quoted) {
+		return utils::wstr2str(quoted);
+	}
+	return "";
 }
 
 std::string Stfl::Form::dump(const std::string& name, const std::string& prefix,
 	int focus)
 {
-	const char* text = stfl_ipool_fromwc(get_ipool(),
-			stfl_dump(f,
-				stfl_ipool_towc(get_ipool(), name.c_str()),
-				stfl_ipool_towc(get_ipool(), prefix.c_str()),
-				focus));
-	std::string retval;
+	const auto wname = utils::str2wstr(name);
+	const auto wprefix = utils::str2wstr(prefix);
+	const auto text = stfl_dump(f, wname.c_str(), wprefix.c_str(), focus);
 	if (text) {
-		retval = text;
+		return utils::wstr2str(text);
 	}
-	stfl_ipool_flush(get_ipool());
-	return retval;
+	return "";
 }
 
 } // namespace newsboat
