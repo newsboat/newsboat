@@ -28,6 +28,11 @@ the script. Again, if the script requires any parameters,
 
 	"filter:~/bin/filter-script param1 param2:https://url/foobar"
 
+The URL is downloaded using the same settings as ordinary feeds. That includes
+skipping the feed, and thus the script, if the server says that nothing changed
+since the last reload. If you want the script to run every time, pass the entire
+`filter:` URL to <<always-download,`always-download`>>.
+
 In both cases, the tagging feature as described above is still available:
 
 	exec:~/bin/execurl-script tag1 tag2 "quoted tag"

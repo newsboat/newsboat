@@ -1,6 +1,7 @@
 #ifndef NEWSBOAT_FEEDRETRIEVER_H_
 #define NEWSBOAT_FEEDRETRIEVER_H_
 
+#include <functional>
 #include <string>
 
 #include "rss/feed.h"
@@ -28,9 +29,13 @@ private:
 	rsspp::Feed fetch_miniflux(const std::string& feed_id);
 	rsspp::Feed fetch_freshrss(const std::string& feed_id);
 	rsspp::Feed fetch_feedbin(const std::string& feed_id);
-	rsspp::Feed download_http(const std::string& uri);
+	// `feed_url` is the URL under which the feed is known to the cache and to
+	// `always-download`; `uri` is what gets downloaded.
+	rsspp::Feed download_http(const std::string& feed_url, const std::string& uri,
+		const std::function<std::string(const std::string&)>& filter = nullptr);
 	rsspp::Feed get_execplugin(const std::string& plugin);
-	rsspp::Feed download_filterplugin(const std::string& filter, const std::string& uri);
+	rsspp::Feed download_filterplugin(const std::string& feed_url, const std::string& filter,
+		const std::string& uri);
 	rsspp::Feed parse_file(const newsboat::Filepath& file);
 
 	ConfigContainer& cfg;
