@@ -2,6 +2,7 @@
 
 #include <cinttypes>
 #include <limits>
+#include <utility>
 
 #include "3rd-party/catch.hpp"
 
@@ -20,6 +21,17 @@ TEST_CASE("strprintf::fmt()", "[strprintf]")
 	std::string long_input_without_formats(240000, 'x');
 	REQUIRE(strprintf::fmt(long_input_without_formats) ==
 		long_input_without_formats);
+}
+
+TEST_CASE("strprintf::fmt() formats mixed trailing arguments", "[strprintf]")
+{
+	const std::string word = "newsboat";
+	const auto prefix = std::string_view(word).substr(0, 4);
+	const auto formatted_null = strprintf::fmt("%p", static_cast<const void*>(nullptr));
+
+	REQUIRE(strprintf::fmt("%u %s %s %s %s %.1f %p", 1U, word.c_str(), word,
+			prefix, "/tmp"_path, 2.5f, nullptr) ==
+		"1 newsboat newsboat news /tmp 2.5 " + formatted_null);
 }
 
 TEST_CASE("strprintf::split_format()", "[strprintf]")
@@ -226,6 +238,32 @@ TEST_CASE("strprintf::fmt() formats std::string*", "[strprintf]")
 	REQUIRE(strprintf::fmt("%-15s", input) == "Hello, world!  ");
 }
 
+TEST_CASE("strprintf::fmt() formats arguments that share a string", "[strprintf]")
+{
+	std::string input = "hello world";
+	REQUIRE(strprintf::fmt("%s / %s", input, input) == "hello world / hello world");
+	REQUIRE(strprintf::fmt("%s / %s", &input, input) == "hello world / hello world");
+
+	const auto prefix = std::string_view(input).substr(0, 5);
+	REQUIRE(strprintf::fmt("%s / %s", prefix, input) == "hello / hello world");
+}
+
+TEST_CASE("strprintf::fmt() formats a string passed as both an lvalue and an rvalue",
+	"[strprintf]")
+{
+	std::string input = "hello world";
+
+	SECTION("lvalue first") {
+		REQUIRE(strprintf::fmt("%s / %s", input, std::move(input)) ==
+			"hello world / hello world");
+	}
+
+	SECTION("rvalue first") {
+		REQUIRE(strprintf::fmt("%s / %s", std::move(input), input) ==
+			"hello world / hello world");
+	}
+}
+
 TEST_CASE("strprintf::fmt() works fine with 2MB format string", "[strprintf]")
 {
 	const auto spacer = std::string(1024 * 1024, ' ');
@@ -236,6 +274,7 @@ TEST_CASE("strprintf::fmt() works fine with 2MB format string", "[strprintf]")
 
 TEST_CASE("strprintf::fmt() formats Filepath", "[strprintf]")
 {
-	const auto input = "/run/shm/"_path;
+	auto input = "/run/shm/"_path;
 	REQUIRE(strprintf::fmt("%s", input) == "/run/shm/");
+	REQUIRE(strprintf::fmt("%s %s", input, input) == "/run/shm/ /run/shm/");
 }
