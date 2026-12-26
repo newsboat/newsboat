@@ -8,14 +8,12 @@
 #include <curl/curl.h>
 #include <cwchar>
 #include <fcntl.h>
-#include <iconv.h>
 #include <langinfo.h>
 #include <libxml/uri.h>
 #include <mutex>
 #include <ncurses.h>
 #include <pwd.h>
 #include <sstream>
-#include <stfl.h>
 #include <sys/param.h>
 #include <sys/types.h>
 #include <sys/utsname.h>
@@ -448,21 +446,22 @@ std::string utils::preserve_quotes(const std::string& str)
 
 std::wstring utils::str2wstr(const std::string& str)
 {
-	const char* codeset = nl_langinfo(CODESET);
-	struct stfl_ipool* ipool = stfl_ipool_create(codeset);
-	std::wstring result = stfl_ipool_towc(ipool, str.c_str());
-	stfl_ipool_destroy(ipool);
+	const auto converted = convert_text(str, "WCHAR_T", nl_langinfo(CODESET));
+	std::wstring result(converted.size() / sizeof(wchar_t), L'\0');
+	if (!result.empty()) {
+		std::memcpy(result.data(), converted.data(), result.size() * sizeof(wchar_t));
+	}
 	return result;
 }
 
 std::string utils::wstr2str(const std::wstring& wstr)
 {
-	std::string codeset = nl_langinfo(CODESET);
-	codeset = translit(codeset, "WCHAR_T");
-	struct stfl_ipool* ipool = stfl_ipool_create(codeset.c_str());
-	std::string result = stfl_ipool_fromwc(ipool, wstr.c_str());
-	stfl_ipool_destroy(ipool);
-	return result;
+	std::string bytes;
+	if (!wstr.empty()) {
+		bytes.assign(reinterpret_cast<const char*>(wstr.data()),
+			wstr.size() * sizeof(wchar_t));
+	}
+	return convert_text(bytes, nl_langinfo(CODESET), "WCHAR_T");
 }
 
 std::string utils::absolute_url(const std::string& url, const std::string& link)
