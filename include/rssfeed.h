@@ -220,7 +220,6 @@ private:
 	bool is_rtl_;
 	unsigned int idx;
 	unsigned int order;
-	std::mutex items_guid_map_mutex;
 
 	DlStatus status_;
 	std::mutex status_mutex_;
