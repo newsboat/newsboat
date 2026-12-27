@@ -141,7 +141,7 @@ int View::run()
 	formaction_stack.push_back(feedlist_form);
 	current_formaction = formaction_stack_size() - 1;
 
-	get_current_formaction()->init();
+	feedlist_form->init();
 
 	Stfl::reset();
 
@@ -550,14 +550,12 @@ void View::push_itemview(std::shared_ptr<RssFeed> f,
 		assert(itemlist != nullptr);
 		auto itemview = std::make_shared<ItemViewFormAction>(
 				*this, itemlist, itemview_str, rsscache, cfg, rxman);
-		itemview->set_feed(f);
-		itemview->set_guid(guid);
+		itemview->set_item(f, f->get_item_by_guid(guid));
 		itemview->set_parent_formaction(fa);
 		if (searchphrase.length() > 0) {
 			itemview->set_highlightphrase(searchphrase);
 		}
 		apply_colors(itemview);
-		itemview->init();
 		formaction_stack.push_back(itemview);
 		current_formaction = formaction_stack_size() - 1;
 	} else {
@@ -757,14 +755,14 @@ bool View::get_random_unread(ItemListFormAction& itemlist,
 		if (!try_prepare_query_feed(feedlist_form->get_feed())) {
 			return false;
 		}
-		itemlist.set_feed(feedlist_form->get_feed());
+		auto feed = feedlist_form->get_feed();
+		itemlist.set_feed(feed);
 		itemlist.set_pos(feedpos);
 		itemlist.init();
 		if (itemlist.jump_to_random_unread_item()) {
 			if (itemview) {
-				itemview->set_feed(itemlist.get_feed());
-				itemview->set_guid(itemlist.get_guid());
-				itemview->init();
+				auto item = feed->get_item_by_guid(itemlist.get_guid());
+				itemview->set_item(feed, item);
 			}
 			return true;
 		}
@@ -784,9 +782,9 @@ bool View::get_previous_unread(ItemListFormAction& itemlist,
 			"same "
 			"feed");
 		if (itemview) {
-			itemview->set_feed(itemlist.get_feed());
-			itemview->set_guid(itemlist.get_guid());
-			itemview->init();
+			auto feed = itemlist.get_feed();
+			auto item = feed->get_item_by_guid(itemlist.get_guid());
+			itemview->set_item(feed, item);
 		}
 		return true;
 	} else if (cfg.get_configvalue_as_bool("goto-next-feed") == false) {
@@ -805,9 +803,9 @@ bool View::get_previous_unread(ItemListFormAction& itemlist,
 		itemlist.init();
 		if (itemlist.jump_to_previous_unread_item(true)) {
 			if (itemview) {
-				itemview->set_feed(itemlist.get_feed());
-				itemview->set_guid(itemlist.get_guid());
-				itemview->init();
+				auto feed = itemlist.get_feed();
+				auto item = feed->get_item_by_guid(itemlist.get_guid());
+				itemview->set_item(feed, item);
 			}
 			return true;
 		}
@@ -855,9 +853,9 @@ bool View::get_next_unread(ItemListFormAction& itemlist,
 			"View::get_next_unread: found unread article in same "
 			"feed");
 		if (itemview) {
-			itemview->set_feed(itemlist.get_feed());
-			itemview->set_guid(itemlist.get_guid());
-			itemview->init();
+			auto feed = itemlist.get_feed();
+			auto item = feed->get_item_by_guid(itemlist.get_guid());
+			itemview->set_item(feed, item);
 		}
 		return true;
 	} else if (cfg.get_configvalue_as_bool("goto-next-feed") == false) {
@@ -876,9 +874,9 @@ bool View::get_next_unread(ItemListFormAction& itemlist,
 		itemlist.init();
 		if (itemlist.jump_to_next_unread_item(true)) {
 			if (itemview) {
-				itemview->set_feed(itemlist.get_feed());
-				itemview->set_guid(itemlist.get_guid());
-				itemview->init();
+				auto feed = itemlist.get_feed();
+				auto item = feed->get_item_by_guid(itemlist.get_guid());
+				itemview->set_item(feed, item);
 			}
 			return true;
 		}
@@ -893,9 +891,9 @@ bool View::get_previous(ItemListFormAction& itemlist,
 	if (itemlist.jump_to_previous_item(false)) {
 		LOG(Level::DEBUG, "View::get_previous: article in same feed");
 		if (itemview) {
-			itemview->set_feed(itemlist.get_feed());
-			itemview->set_guid(itemlist.get_guid());
-			itemview->init();
+			auto feed = itemlist.get_feed();
+			auto item = feed->get_item_by_guid(itemlist.get_guid());
+			itemview->set_item(feed, item);
 		}
 		return true;
 	} else if (cfg.get_configvalue_as_bool("goto-next-feed") == false) {
@@ -911,9 +909,9 @@ bool View::get_previous(ItemListFormAction& itemlist,
 		itemlist.init();
 		if (itemlist.jump_to_previous_item(true)) {
 			if (itemview) {
-				itemview->set_feed(itemlist.get_feed());
-				itemview->set_guid(itemlist.get_guid());
-				itemview->init();
+				auto feed = itemlist.get_feed();
+				auto item = feed->get_item_by_guid(itemlist.get_guid());
+				itemview->set_item(feed, item);
 			}
 			return true;
 		}
@@ -927,9 +925,9 @@ bool View::get_next(ItemListFormAction& itemlist, ItemViewFormAction* itemview)
 	if (itemlist.jump_to_next_item(false)) {
 		LOG(Level::DEBUG, "View::get_next: article in same feed");
 		if (itemview) {
-			itemview->set_feed(itemlist.get_feed());
-			itemview->set_guid(itemlist.get_guid());
-			itemview->init();
+			auto feed = itemlist.get_feed();
+			auto item = feed->get_item_by_guid(itemlist.get_guid());
+			itemview->set_item(feed, item);
 		}
 		return true;
 	} else if (cfg.get_configvalue_as_bool("goto-next-feed") == false) {
@@ -945,9 +943,9 @@ bool View::get_next(ItemListFormAction& itemlist, ItemViewFormAction* itemview)
 		itemlist.init();
 		if (itemlist.jump_to_next_item(true)) {
 			if (itemview) {
-				itemview->set_feed(itemlist.get_feed());
-				itemview->set_guid(itemlist.get_guid());
-				itemview->init();
+				auto feed = itemlist.get_feed();
+				auto item = feed->get_item_by_guid(itemlist.get_guid());
+				itemview->set_item(feed, item);
 			}
 			return true;
 		}

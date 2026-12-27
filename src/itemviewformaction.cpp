@@ -40,10 +40,16 @@ ItemViewFormAction::ItemViewFormAction(View& vv,
 	valid_cmds.push_back("save");
 	std::sort(valid_cmds.begin(), valid_cmds.end());
 	register_format_styles();
+
+	set_keymap_hints();
 }
 
-void ItemViewFormAction::init()
+void ItemViewFormAction::set_item(std::shared_ptr<RssFeed> new_feed,
+	std::shared_ptr<RssItem> new_item)
 {
+	feed = new_feed;
+	item = new_item;
+
 	set_status("");
 	do_redraw = true;
 	textview.set_scroll_offset(0);
@@ -61,8 +67,10 @@ void ItemViewFormAction::init()
 			strlen(_("Bottom"))})));
 		update_percent();
 	}
-	set_keymap_hints();
-	item = feed->get_item_by_guid(guid);
+}
+
+void ItemViewFormAction::init()
+{
 }
 
 void ItemViewFormAction::update_head(RssItem& item)
@@ -369,7 +377,7 @@ bool ItemViewFormAction::process_operation(Operation op,
 		LOG(Level::INFO,
 			"ItemViewFormAction::process_operation: deleting current article");
 		item->set_deleted(true);
-		rsscache->mark_item_deleted(guid, true);
+		rsscache->mark_item_deleted(item->guid(), true);
 	/* fall-through! */
 	case OP_NEXTUNREAD:
 		LOG(Level::INFO,
@@ -655,7 +663,7 @@ void ItemViewFormAction::finished_qna(QnaFinishAction op)
 	case QnaFinishAction::PipeItemIntoProgram: {
 		std::string cmd = qna_responses[0];
 		std::ostringstream ostr;
-		v.get_ctrl().write_item(*feed->get_item_by_guid(guid), ostr);
+		v.get_ctrl().write_item(*item, ostr);
 		v.push_empty_formaction();
 		Stfl::reset();
 		FILE* f = popen(cmd.c_str(), "w");
