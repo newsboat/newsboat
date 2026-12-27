@@ -23,16 +23,9 @@ public:
 		ConfigContainer& cfg,
 		RegexManager& r);
 	~ItemViewFormAction() override = default;
-	void prepare() override;
+	void set_item(std::shared_ptr<RssFeed> new_feed, std::shared_ptr<RssItem> new_item);
 	void init() override;
-	void set_guid(const std::string& guid_)
-	{
-		guid = guid_;
-	}
-	void set_feed(std::shared_ptr<RssFeed> fd)
-	{
-		feed = fd;
-	}
+	void prepare() override;
 	void set_highlightphrase(const std::string& text);
 	std::vector<KeyMapHintEntry> get_keymap_hint() const override;
 	void handle_cmdline(const std::string& cmd) override;
@@ -82,7 +75,6 @@ private:
 	void do_search();
 	void handle_save(const Filepath& filename_param);
 
-	std::string guid;
 	std::shared_ptr<RssFeed> feed;
 	std::shared_ptr<RssItem> item;
 	bool show_source;
