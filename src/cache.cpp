@@ -197,21 +197,6 @@ static int rssitem_callback(void* myfeed, int argc, char** argv,
 	return 0;
 }
 
-static int fill_content_callback(void* myfeed,
-	int argc,
-	char** argv,
-	char** /* azColName */)
-{
-	RssFeed* feed = static_cast<RssFeed*>(myfeed);
-	assert(argc == 3);
-	if (argv[0]) {
-		std::shared_ptr<RssItem> item =
-			feed->get_item_by_guid_unlocked(argv[0]);
-		item->set_description(argv[1] ? argv[1] : "", argv[2] ? argv[2] : "");
-	}
-	return 0;
-}
-
 static int search_item_callback(void* myfeed,
 	int argc,
 	char** argv,
@@ -1172,35 +1157,20 @@ void Cache::clean_old_articles()
 	}
 }
 
-void Cache::fetch_descriptions(RssFeed* feed)
-{
-	std::lock_guard<std::recursive_mutex> lock(mtx);
-	std::vector<std::string> guids;
-	for (const auto& item : feed->items()) {
-		guids.push_back(prepare_query("'%q'", item->guid()));
-	}
-	const std::string in_clause = utils::join(guids, ", ");
-
-	const std::string query = prepare_query(
-			"SELECT guid, content, content_mime_type FROM rss_item WHERE guid IN (%s);",
-			in_clause);
-
-	run_sql(query, fill_content_callback, feed);
-}
-
-std::string Cache::fetch_description(const RssItem& item)
+Description Cache::fetch_description(const RssItem& item)
 {
 	std::lock_guard<std::recursive_mutex> lock(mtx);
 	const std::string in_clause = prepare_query("'%q'", item.guid());
 
 	const std::string query = prepare_query(
-			"SELECT content FROM rss_item WHERE guid = %s;",
+			"SELECT content, content_mime_type FROM rss_item WHERE guid = %s;",
 			in_clause);
 
-	std::string description;
+	Description description;
 	auto store_description = [](void* d, int, char** argv, char**) -> int {
-		auto& desc = *static_cast<std::string*>(d);
-		desc = argv[0] ? argv[0] : "";
+		auto& desc = *static_cast<Description*>(d);
+		desc.text = argv[0] ? argv[0] : "";
+		desc.mime = argv[1] ? argv[1] : "";
 		return 0;
 	};
 

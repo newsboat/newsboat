@@ -209,8 +209,8 @@ std::optional<std::string> RssItem::attribute_value(const std::string&
 			const std::string content = description_.value().text;
 			return utils::utf8_to_locale(content);
 		} else if (ch) {
-			std::string description = ch->fetch_description(*this);
-			return utils::utf8_to_locale(description);
+			auto description = ch->fetch_description(*this);
+			return utils::utf8_to_locale(description.text);
 		}
 		return "";
 	} else if (attribname == "date") {
@@ -279,6 +279,20 @@ void RssItem::set_feedptr(std::shared_ptr<RssFeed> ptr)
 void RssItem::set_feedptr(const std::weak_ptr<RssFeed>& ptr)
 {
 	feedptr_ = ptr;
+}
+
+void RssItem::load_description()
+{
+	std::lock_guard<std::mutex> guard(description_mutex);
+	if (ch && !description_.has_value()) {
+		description_ = ch->fetch_description(*this);
+	}
+}
+
+void RssItem::unload_description()
+{
+	std::lock_guard<std::mutex> guard(description_mutex);
+	description_.reset();
 }
 
 } // namespace newsboat

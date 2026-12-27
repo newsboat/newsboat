@@ -12,11 +12,10 @@ namespace podboat {
 class PbView;
 }
 
-class View;
-
 namespace newsboat {
 
 class ConfigParser;
+class View;
 
 class ColorManager : public ConfigActionHandler {
 public:

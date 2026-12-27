@@ -395,20 +395,6 @@ std::string RssFeed::get_status()
 	return "?";
 }
 
-void RssFeed::unload()
-{
-	std::lock_guard<std::mutex> lock(item_mutex);
-	for (const auto& item : items_) {
-		item->unload();
-	}
-}
-
-void RssFeed::load()
-{
-	std::lock_guard<std::mutex> lock(item_mutex);
-	ch->fetch_descriptions(this);
-}
-
 void RssFeed::mark_all_items_read()
 {
 	std::lock_guard<std::mutex> lock(item_mutex);

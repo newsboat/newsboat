@@ -5,6 +5,7 @@
 #include <mutex>
 #include <string>
 
+#include "cache.h"
 #include "matchable.h"
 #include "matcher.h"
 
@@ -12,11 +13,6 @@ namespace newsboat {
 
 class Cache;
 class RssFeed;
-
-struct Description {
-	std::string text;
-	std::string mime;
-};
 
 class RssItem : public Matchable {
 public:
@@ -169,11 +165,8 @@ public:
 		return override_unread_;
 	}
 
-	void unload()
-	{
-		std::lock_guard<std::mutex> guard(description_mutex);
-		description_.reset();
-	}
+	void load_description();
+	void unload_description();
 
 private:
 	std::string title_;
