@@ -29,8 +29,8 @@ public:
 		ConfigContainer& cfg,
 		RegexManager& r);
 	~ItemListFormAction() override = default;
+	void init();
 	void prepare() override;
-	void init() override;
 
 	void set_feed(std::shared_ptr<RssFeed> fd);
 

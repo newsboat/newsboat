@@ -17,10 +17,6 @@ DialogsFormAction::DialogsFormAction(View& vv,
 	ConfigContainer& cfg, RegexManager& r)
 	: ListFormAction(vv, Dialog::DialogList, formstr, "dialogs", cfg, r)
 {
-}
-
-void DialogsFormAction::init()
-{
 	set_keymap_hints();
 
 	recalculate_widget_dimensions();

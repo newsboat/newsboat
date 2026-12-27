@@ -15,7 +15,6 @@ public:
 		ConfigContainer& cfg);
 	~UrlViewFormAction() override = default;
 	void prepare() override;
-	void init() override;
 	std::vector<KeyMapHintEntry> get_keymap_hint() const override;
 	void set_links(const Links& l)
 	{

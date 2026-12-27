@@ -11,10 +11,9 @@ class SelectFormAction : public FormAction {
 public:
 	enum class SelectionType { TAG, FILTER };
 
-	SelectFormAction(View&, std::string formstr, ConfigContainer& cfg);
+	SelectFormAction(View&, std::string formstr, ConfigContainer& cfg, SelectionType t);
 	~SelectFormAction() override = default;
 	void prepare() override;
-	void init() override;
 	std::vector<KeyMapHintEntry> get_keymap_hint() const override;
 	void set_selected_value(const std::string& new_value)
 	{
@@ -31,10 +30,6 @@ public:
 	void set_filters(const std::vector<FilterNameExprPair>& ff)
 	{
 		filters = ff;
-	}
-	void set_type(SelectionType t)
-	{
-		type = t;
 	}
 	void handle_cmdline(const std::string& cmd) override;
 	Dialog id() const override

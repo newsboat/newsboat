@@ -24,7 +24,6 @@ public:
 		RegexManager& r);
 	~FeedListFormAction() override = default;
 	void prepare() override;
-	void init() override;
 	void set_feedlist(std::vector<std::shared_ptr<RssFeed>>& feeds);
 	void update_visible_feeds(std::vector<std::shared_ptr<RssFeed>>& feeds);
 	std::vector<KeyMapHintEntry> get_keymap_hint() const override;

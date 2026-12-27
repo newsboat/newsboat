@@ -13,7 +13,6 @@ public:
 	Dialog id() const override;
 	std::string title() override;
 
-	void init() override;
 	void prepare() override;
 
 	std::vector<KeyMapHintEntry> get_keymap_hint() const override;

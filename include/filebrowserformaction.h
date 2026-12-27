@@ -20,16 +20,11 @@ public:
 		FileSelection,
 		DirectorySelection,
 	};
-	FileBrowserFormAction(View&, std::string formstr, ConfigContainer& cfg, Variant variant);
+	FileBrowserFormAction(View&, std::string formstr, ConfigContainer& cfg, Variant variant,
+		const Filepath& default_filename = {});
 	~FileBrowserFormAction() override = default;
 	void prepare() override;
-	void init() override;
 	std::vector<KeyMapHintEntry> get_keymap_hint() const override;
-
-	void set_default_filename(const Filepath& fn)
-	{
-		default_filename = fn;
-	}
 
 	std::optional<Filepath> get_result()
 	{

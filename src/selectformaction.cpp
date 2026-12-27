@@ -23,13 +23,16 @@ namespace newsboat {
 
 SelectFormAction::SelectFormAction(View& vv,
 	std::string formstr,
-	ConfigContainer& cfg)
+	ConfigContainer& cfg, SelectionType t)
 	: FormAction(vv, formstr, cfg)
 	, is_first_draw(true)
-	, type(SelectionType::TAG)
+	, type(t)
 	, value("")
 	, tags_list("taglist", FormAction::f, cfg.get_configvalue_as_int("scrolloff"))
 {
+	recalculate_widget_dimensions();
+
+	set_keymap_hints();
 }
 
 void SelectFormAction::handle_cmdline(const std::string& cmd)
@@ -183,15 +186,6 @@ void SelectFormAction::prepare()
 		is_first_draw = false;
 		do_redraw = false;
 	}
-}
-
-void SelectFormAction::init()
-{
-	do_redraw = true;
-
-	recalculate_widget_dimensions();
-
-	set_keymap_hints();
 }
 
 std::string SelectFormAction::format_line(const std::string& selecttag_format,

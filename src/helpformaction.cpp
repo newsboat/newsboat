@@ -152,10 +152,6 @@ void HelpFormAction::prepare()
 	}
 }
 
-void HelpFormAction::init()
-{
-}
-
 std::vector<KeyMapHintEntry> HelpFormAction::get_keymap_hint() const
 {
 	std::vector<KeyMapHintEntry> hints;

@@ -62,7 +62,6 @@ public:
 	FormAction(View&, std::string formstr, ConfigContainer& cfg);
 	virtual ~FormAction() = default;
 	virtual void prepare() = 0;
-	virtual void init() = 0;
 	virtual void set_redraw(bool b)
 	{
 		do_redraw = b;

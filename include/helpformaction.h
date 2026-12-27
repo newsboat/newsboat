@@ -12,7 +12,6 @@ public:
 	HelpFormAction(View&, std::string formstr, ConfigContainer& cfg, Dialog ctx);
 	~HelpFormAction() override = default;
 	void prepare() override;
-	void init() override;
 	std::vector<KeyMapHintEntry> get_keymap_hint() const override;
 	Dialog id() const override
 	{

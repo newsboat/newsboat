@@ -69,10 +69,6 @@ void ItemViewFormAction::set_item(std::shared_ptr<RssFeed> new_feed,
 	}
 }
 
-void ItemViewFormAction::init()
-{
-}
-
 void ItemViewFormAction::update_head(RssItem& item)
 {
 	const std::string feedtitle = item_renderer::get_feedtitle(item);

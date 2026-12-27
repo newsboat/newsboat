@@ -24,7 +24,6 @@ public:
 		RegexManager& r);
 	~ItemViewFormAction() override = default;
 	void set_item(std::shared_ptr<RssFeed> new_feed, std::shared_ptr<RssItem> new_item);
-	void init() override;
 	void prepare() override;
 	void set_highlightphrase(const std::string& text);
 	std::vector<KeyMapHintEntry> get_keymap_hint() const override;

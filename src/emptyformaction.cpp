@@ -18,10 +18,6 @@ std::string EmptyFormAction::title()
 	return "Empty FormAction";
 }
 
-void EmptyFormAction::init()
-{
-}
-
 void EmptyFormAction::prepare()
 {
 }
