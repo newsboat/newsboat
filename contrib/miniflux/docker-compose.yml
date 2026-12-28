@@ -5,7 +5,8 @@ services:
     ports:
       - "80:8080"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     environment:
       - DATABASE_URL=postgres://miniflux:miniflux@db/miniflux?sslmode=disable
       - RUN_MIGRATIONS=1
@@ -19,5 +20,8 @@ services:
       - POSTGRES_PASSWORD=miniflux
     volumes:
       - miniflux-db2:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready --host db --username postgres"]
+      interval: 1s
 volumes:
   miniflux-db2:
