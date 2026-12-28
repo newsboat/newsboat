@@ -6,6 +6,8 @@ use libc::{
 };
 use md5;
 use percent_encoding::*;
+use std::cell::RefCell;
+use std::collections::HashMap;
 use std::ffi::CString;
 use std::fs::DirBuilder;
 use std::io::{self, Write};
@@ -810,6 +812,23 @@ pub fn extract_filter(line: &str) -> FilterUrlParts {
 #[allow(non_camel_case_types)]
 type iconv_t = *mut c_void;
 
+struct IconvHandle(iconv_t);
+
+impl Drop for IconvHandle {
+    fn drop(&mut self) {
+        unsafe {
+            iconv_close(self.0);
+        }
+    }
+}
+
+thread_local! {
+    // Cache per thread because iconv conversion descriptors are stateful and not safe to use
+    // concurrently from multiple threads.
+    static TRANSLIT_SUPPORTED: RefCell<HashMap<(String, String), bool>> = RefCell::new(HashMap::new());
+    static ICONV_HANDLES: RefCell<HashMap<(String, String), Option<IconvHandle>>> = RefCell::new(HashMap::new());
+}
+
 // On FreeBSD, link with GNU libiconv; the iconv implementation in libc doesn't support //TRANSLIT
 // and WCHAR_T. This is also why we change the symbol names from "iconv" to "libiconv" below.
 #[cfg_attr(target_os = "freebsd", link(name = "iconv"))]
@@ -835,33 +854,26 @@ unsafe extern "C" {
 /// Annotates the target encoding (`tocode`) with `//TRANSLIT` if conversion between `fromcode` and
 /// `tocode` might require transliterating some characters.
 pub fn translit(tocode: &str, fromcode: &str) -> String {
-    #[derive(PartialEq)]
-    enum TranslitState {
-        Unknown,
-        Supported,
-        Unsupported,
-    }
-    // Mutable `static`s are unsafe because they're a global state which might suffer from races.
-    // However, in our case it's okay: even if multiple threads run this function, they will all
-    // arrive at the same result, so we don't care if those threads race to write that result into
-    // the variable.
-    static mut STATE: TranslitState = TranslitState::Unknown;
-
     // TRANSLIT is not needed when converting to unicode encodings
-    if tocode == "utf-8" || tocode == "WCHAR_T" {
+    if tocode.eq_ignore_ascii_case("utf-8") || tocode.eq_ignore_ascii_case("WCHAR_T") {
         return tocode.to_string();
     }
 
-    let tocode_translit = format!("{tocode}//TRANSLIT");
+    let key = (tocode.to_string(), fromcode.to_string());
+    let supported = TRANSLIT_SUPPORTED.with(|cache| {
+        let cached = cache.borrow().get(&key).copied();
+        if let Some(supported) = cached {
+            return supported;
+        }
 
-    unsafe {
-        if STATE == TranslitState::Unknown {
+        let tocode_translit = format!("{tocode}//TRANSLIT");
+        let supported = unsafe {
             // The three calls to expect() can't panic because the input strings come from either:
             //
             // - our code, and we won't deliberately put a NUL byte inside an encoding name; or
             // - the user's locale, which we obtain via C interfaces that would've stripped a NUL byte.
-            let c_tocode = CString::new(tocode.to_string()).expect("tocode String contains NUL");
-            let c_tocode_translit = CString::new(tocode_translit.to_string())
+            let c_tocode = CString::new(tocode).expect("tocode String contains NUL");
+            let c_tocode_translit = CString::new(tocode_translit.as_str())
                 .expect("tocode_translit String contains NUL");
             let c_fromcode = CString::new(fromcode).expect("fromcode String contains NUL");
 
@@ -874,8 +886,8 @@ pub fn translit(tocode: &str, fromcode: &str) -> String {
                 if errno == EINVAL {
                     let cd = iconv_open(c_tocode.as_ptr(), c_fromcode.as_ptr());
                     if cd != -1_isize as iconv_t {
-                        STATE = TranslitState::Unsupported;
                         iconv_close(cd);
+                        false
                     } else {
                         let errno = std::io::Error::last_os_error();
                         eprintln!("iconv_open('{tocode}', '{fromcode}') failed: {errno}");
@@ -887,14 +899,17 @@ pub fn translit(tocode: &str, fromcode: &str) -> String {
                     std::process::abort();
                 }
             } else {
-                STATE = TranslitState::Supported;
                 iconv_close(cd);
+                true
             }
-        }
-    }
+        };
 
-    if unsafe { STATE == TranslitState::Supported } {
-        tocode_translit
+        cache.borrow_mut().insert(key, supported);
+        supported
+    });
+
+    if supported {
+        format!("{tocode}//TRANSLIT")
     } else {
         tocode.to_string()
     }
@@ -923,23 +938,52 @@ pub fn convert_text(text: &[u8], tocode: &str, fromcode: &str) -> Vec<u8> {
         question_mark
     };
 
-    let cd = unsafe {
-        // The following two `expect()`s can't panic because their input string come from trusted
-        // sources:
-        // - from our code, and we obviously won't put NUL inside one of those strings;
-        // - from the locale, which we interrogate via a C API which "filters out" any NULs.
-        let c_tocode_translit =
-            CString::new(tocode_translit).expect("tocode_translit String contained NUL");
-        let c_fromcode = CString::new(fromcode).expect("fromcode str contained NUL");
+    let key = (tocode_translit.clone(), fromcode.to_string());
+    let cd = ICONV_HANDLES.with(|cache| {
+        let cached = cache
+            .borrow()
+            .get(&key)
+            .map(|handle| handle.as_ref().map(|handle| handle.0));
+        if let Some(cd) = cached {
+            return cd;
+        }
 
-        iconv_open(c_tocode_translit.as_ptr(), c_fromcode.as_ptr())
+        let cd = unsafe {
+            // The following two `expect()`s can't panic because their input string come from trusted
+            // sources:
+            // - from our code, and we obviously won't put NUL inside one of those strings;
+            // - from the locale, which we interrogate via a C API which "filters out" any NULs.
+            let c_tocode_translit = CString::new(tocode_translit.as_str())
+                .expect("tocode_translit String contained NUL");
+            let c_fromcode = CString::new(fromcode).expect("fromcode str contained NUL");
+
+            iconv_open(c_tocode_translit.as_ptr(), c_fromcode.as_ptr())
+        };
+
+        let handle = if cd == -1isize as iconv_t {
+            None
+        } else {
+            Some(IconvHandle(cd))
+        };
+        let result = handle.as_ref().map(|handle| handle.0);
+        cache.borrow_mut().insert(key, handle);
+        result
+    });
+
+    let Some(cd) = cd else {
+        return result;
     };
 
-    if cd == -1isize as iconv_t {
-        return result;
-    }
-
     unsafe {
+        // Reset the stateful iconv descriptor before reusing it for a new conversion.
+        iconv(
+            cd,
+            ptr::null_mut(),
+            ptr::null_mut(),
+            ptr::null_mut(),
+            ptr::null_mut(),
+        );
+
         let mut outbuf = vec![0u8; 65536];
         let mut outbufp = outbuf.as_mut_ptr() as *mut c_char;
         let mut outbytesleft = outbuf.len();
@@ -993,8 +1037,6 @@ pub fn convert_text(text: &[u8], tocode: &str, fromcode: &str) -> Vec<u8> {
                 copy_converted_chunk(&outbuf, old_outbufp, outbufp, &mut result);
             }
         }
-
-        iconv_close(cd);
     }
 
     result
@@ -2044,6 +2086,13 @@ mod tests {
         check("UTF-8", "UTF-16");
         check("UTF-8", "KOI8-R");
         check("UTF-8", "ISO-8859-1");
+    }
+
+    #[test]
+    fn t_translit_does_not_append_translit_to_unicode_target_encodings() {
+        for tocode in ["utf-8", "UTF-8", "Utf-8", "WCHAR_T", "wchar_t"] {
+            assert_eq!(translit(tocode, "ISO-8859-1"), tocode);
+        }
     }
 
     #[test]

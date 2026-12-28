@@ -982,6 +982,26 @@ TEST_CASE("strwidth_stfl()", "[utils]")
 	REQUIRE(utils::strwidth_stfl("ＡＢＣＤＥＦ") == 12);
 }
 
+TEST_CASE("str2wstr() and wstr2str() convert between locale encoding and wide strings",
+	"[utils]")
+{
+	test_helpers::LcCtypeEnvVar lc_ctype;
+	if (::setlocale(LC_CTYPE, "en_US.UTF-8") == nullptr) {
+		WARN("Couldn't set locale en_US.UTF-8; test skipped.");
+		return;
+	}
+	lc_ctype.set("en_US.UTF-8");
+
+	// "Привет, мир!" in Russian.
+	const std::string utf8("\xd0\x9f\xd1\x80\xd0\xb8\xd0\xb2\xd0\xb5\xd1\x82"
+		"\x2c\x20\xd0\xbc\xd0\xb8\xd1\x80\x21");
+
+	const std::wstring wide = utils::str2wstr(utf8);
+	REQUIRE(wide.size() == 12);
+	REQUIRE(wide[0] == L'\u041f');
+	REQUIRE(utils::wstr2str(wide) == utf8);
+}
+
 TEST_CASE("is_http_url()", "[utils]")
 {
 	REQUIRE(utils::is_http_url("http://example.com"));
