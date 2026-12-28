@@ -1,10 +1,11 @@
 //! A string that never grows beyond a specified length, if any.
 //!
-//! The length is calculated by summing the "displayed width" of all character.
+//! The length is the display width of the complete string.
 //! This counts the number of "columns" the text would occupy if displayed with a monospace font.
 //! For example, "abc" has length 3, but "ＡＢＣ" has length 6, even though they both contain 3 graphemes.
 
 use crate::utils;
+use unicode_segmentation::UnicodeSegmentation;
 
 pub struct LimitedString {
     /// Maximum length of this string, counted by "displayed width".
@@ -27,28 +28,39 @@ impl LimitedString {
         utils::strwidth(&self.content)
     }
 
-    /// Adds given character to the end of the string, or does nothing if the string length reached
-    /// the limit.
+    /// Appends a character if the resulting string fits the width limit.
     pub fn push(&mut self, c: char) {
-        if let Some(limit) = self.max_length {
-            if self.length() + utils::strwidth(&c.to_string()) <= limit {
-                self.content.push(c);
-            }
-        } else {
-            self.content.push(c);
-        }
+        self.try_push_str(c.encode_utf8(&mut [0; 4]));
     }
 
-    /// Adds given string to the end of the string, or does nothing if the string length reached
-    /// the limit.
+    /// Appends the prefix of the given string that fits the width limit.
     pub fn push_str(&mut self, s: &str) {
         if let Some(limit) = self.max_length {
-            let remaining_length = limit - self.length();
-            self.content
-                .push_str(&utils::substr_with_width(s, remaining_length));
+            // Append the usual prefix in bulk. At the join, a grapheme can change width.
+            let prefix = utils::substr_with_width(s, limit - self.length());
+            let rest = if self.try_push_str(&prefix) {
+                &s[prefix.len()..]
+            } else {
+                s
+            };
+            for grapheme in rest.graphemes(true) {
+                if !self.try_push_str(grapheme) {
+                    break;
+                }
+            }
         } else {
             self.content.push_str(s);
         }
+    }
+
+    fn try_push_str(&mut self, s: &str) -> bool {
+        let old_len = self.content.len();
+        self.content.push_str(s);
+        if self.max_length.is_some_and(|limit| self.length() > limit) {
+            self.content.truncate(old_len);
+            return false;
+        }
+        true
     }
 
     /// Consumes LimitedString and turns it into an ordinary String.
@@ -123,6 +135,30 @@ mod tests {
         assert_eq!(s.length(), limit);
         s.push('は');
         assert_eq!(s.length(), limit);
+    }
+
+    #[test]
+    fn t_push_checks_the_width_of_the_combined_characters() {
+        let mut s = LimitedString::new(Some(1));
+        s.push('*');
+        s.push('\u{fe0f}');
+        assert_eq!(s.into_string(), "*");
+    }
+
+    #[test]
+    fn t_push_str_checks_the_width_across_appends() {
+        let mut s = LimitedString::new(Some(2));
+        s.push_str("*");
+        s.push_str("\u{fe0f}x");
+        assert_eq!(s.into_string(), "*\u{fe0f}");
+    }
+
+    #[test]
+    fn t_push_str_can_complete_an_emoji_at_the_limit() {
+        let mut s = LimitedString::new(Some(2));
+        s.push_str("👩\u{200d}");
+        s.push_str("💻x");
+        assert_eq!(s.into_string(), "👩\u{200d}💻");
     }
 
     proptest::proptest! {
