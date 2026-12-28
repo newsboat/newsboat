@@ -323,7 +323,6 @@ json MinifluxApi::run_op(const std::string& path,
 		std::string header = "X-Auth-Token: " + auth_token;
 
 		headers = curl_slist_append(headers, header.c_str());
-		curl_easy_setopt(easyhandle.ptr(), CURLOPT_HTTPHEADER, headers);
 	}
 
 	const std::string url = server + path;
@@ -333,7 +332,9 @@ json MinifluxApi::run_op(const std::string& path,
 	if (!args.empty()) {
 		arg_dump = args.dump();
 		body = &arg_dump;
+		headers = curl_slist_append(headers, "Content-Type: application/json");
 	}
+	curl_easy_setopt(easyhandle.ptr(), CURLOPT_HTTPHEADER, headers);
 
 	const std::string result = utils::retrieve_url(
 			url, easyhandle, cfg, auth_info, body, method);

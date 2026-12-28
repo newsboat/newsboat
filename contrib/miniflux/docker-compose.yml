@@ -1,3 +1,10 @@
+# Configure Newsboat to use this test instance like this:
+#
+# urls-source "miniflux"
+# miniflux-url "http://localhost"
+# miniflux-login "admin"
+# miniflux-password "admin1234"
+
 version: "3"
 services:
   miniflux:
@@ -5,7 +12,8 @@ services:
     ports:
       - "80:8080"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     environment:
       - DATABASE_URL=postgres://miniflux:miniflux@db/miniflux?sslmode=disable
       - RUN_MIGRATIONS=1
@@ -18,6 +26,9 @@ services:
       - POSTGRES_USER=miniflux
       - POSTGRES_PASSWORD=miniflux
     volumes:
-      - miniflux-db:/var/lib/postgresql/data
+      - miniflux-db2:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready --host db --username postgres"]
+      interval: 1s
 volumes:
-  miniflux-db:
+  miniflux-db2:
