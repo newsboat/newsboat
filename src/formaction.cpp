@@ -94,7 +94,7 @@ void FormAction::edit_urls(const std::vector<std::string>& args,
 		const auto cmdline = fmt.do_format(args[0]);
 
 		LOG(Level::DEBUG, "edit urls command: %s", cmdline);
-		v.get_ctrl().edit_urls_file(cmdline);
+		v.edit_urls_file(cmdline);
 		break;
 	}
 	default:
@@ -122,6 +122,11 @@ void FormAction::set_status(const std::string& text)
 void FormAction::draw_form()
 {
 	f.draw_form();
+}
+
+Event FormAction::get_queued_event_non_blocking()
+{
+	return f.get_event_non_blocking();
 }
 
 Event FormAction::wait_for_event()
@@ -867,7 +872,11 @@ std::string FormAction::bookmark(const std::string& url,
 		if (is_interactive) {
 			v.push_empty_formaction();
 			Stfl::reset();
-			utils::run_interactively(cmdline, "FormAction::bookmark");
+
+			v.run_unlocked([&cmdline] {
+				utils::run_interactively(cmdline, "FormAction::bookmark");
+			});
+
 			v.drop_queued_input();
 			v.pop_current_formaction();
 			return "";
@@ -877,7 +886,12 @@ std::string FormAction::bookmark(const std::string& url,
 			my_argv[1] = "-c";
 			my_argv[2] = cmdline.c_str();
 			my_argv[3] = nullptr;
-			return utils::run_program(my_argv, "");
+
+			std::string output;
+			v.run_unlocked([&my_argv, &output] {
+				output = utils::run_program(my_argv, "");
+			});
+			return output;
 		}
 	} else {
 		return _(

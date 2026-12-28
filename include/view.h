@@ -1,6 +1,8 @@
 #ifndef NEWSBOAT_VIEW_H_
 #define NEWSBOAT_VIEW_H_
 
+#include <atomic>
+#include <condition_variable>
 #include <cstdint>
 #include <mutex>
 #include <optional>
@@ -83,6 +85,7 @@ public:
 		const std::string& feedurl, const std::string& type, const std::string& title,
 		bool interactive);
 	void open_in_pager(const Filepath& filename);
+	void edit_urls_file(const std::string& cmdline);
 
 	Filepath get_filename_suggestion(const std::string& s);
 
@@ -165,7 +168,22 @@ protected:
 	const ColorManager& colorman;
 
 private:
+	Event wait_for_event(FormAction& fa);
 	bool try_prepare_query_feed(std::shared_ptr<RssFeed> feed);
+
+public:
+	[[nodiscard]] std::unique_lock<std::mutex> lock_low_prio();
+	[[nodiscard]] std::unique_lock<std::mutex> lock_high_prio();
+
+	// Unlocks `general_state_mutex`, runs `action()` and relocks `general_state_mutex`.
+	// Should only be called from main thread which is already holding the lock.
+	void run_unlocked(std::function<void()> action);
+
+private:
+	std::atomic<unsigned int> high_prio_waiting;
+	std::condition_variable high_prio_done;
+	std::mutex general_state_mutex;
+	std::unique_lock<std::mutex> general_state_lock;
 };
 
 } // namespace newsboat
