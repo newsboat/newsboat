@@ -18,6 +18,6 @@ services:
       - POSTGRES_USER=miniflux
       - POSTGRES_PASSWORD=miniflux
     volumes:
-      - miniflux-db:/var/lib/postgresql/data
+      - miniflux-db2:/var/lib/postgresql
 volumes:
-  miniflux-db:
+  miniflux-db2:
