@@ -1,3 +1,10 @@
+# Configure Newsboat to use this test instance like this:
+#
+# urls-source "miniflux"
+# miniflux-url "http://localhost"
+# miniflux-login "admin"
+# miniflux-password "admin1234"
+
 version: "3"
 services:
   miniflux:
