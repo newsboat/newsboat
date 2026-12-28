@@ -24,15 +24,53 @@ namespace newsboat {
 FileBrowserFormAction::FileBrowserFormAction(View& vv,
 	std::string formstr,
 	ConfigContainer& cfg,
-	Variant variant)
+	Variant variant, const Filepath& default_filename)
 	: FormAction(vv, formstr, cfg)
 	, variant(variant)
 	, current_directory(f, "current_directory")
 	, file_prompt_line(f, "fileprompt")
 	, filename_input(f, "filename")
+	, default_filename(default_filename)
 	, files_list("files", FormAction::f, cfg.get_configvalue_as_int("scrolloff"))
 	, view(vv)
 {
+	// In filebrowser, keyboard focus is at the input field, so user will be
+	// unable to use alphanumeric keys to confirm or quit the dialog (e.g. they
+	// can't quit with the default `q` bind).
+	KeyMap& keys = view.get_keymap();
+	keys.set_key(OP_OPEN, KeyCombination("ENTER"), FileBrowserFormAction::id());
+	keys.set_key(OP_QUIT, KeyCombination("ESC"), FileBrowserFormAction::id());
+
+	set_keymap_hints();
+
+	switch (variant) {
+	case Variant::FileSelection:
+		file_prompt_line.set_text(_("Filename: "));
+		break;
+	case Variant::DirectorySelection:
+		file_prompt_line.set_text(_("Directory: "));
+		break;
+	}
+
+	const auto save_path = cfg.get_configvalue_as_filepath("save-path");
+
+	LOG(Level::DEBUG, "view::filebrowser: save-path is '%s'", save_path);
+
+	const int status = ::chdir(save_path.to_locale_string().c_str());
+	LOG(Level::DEBUG, "view::filebrowser: chdir(%s) = %i", save_path, status);
+
+	std::string filenametext;
+	if (variant == Variant::FileSelection) {
+		filenametext = default_filename.display();
+	}
+
+	filename_input.set_value(filenametext);
+
+	// Set position to 0 and back to ensure that the text is visible
+	draw_form();
+	// TODO: #2326 use length by graphemes
+	// See: https://github.com/newsboat/newsboat/pull/2561#discussion_r1357376071
+	filename_input.set_position(filenametext.length());
 }
 
 bool FileBrowserFormAction::handle_event(const Event& event)
@@ -333,47 +371,6 @@ void FileBrowserFormAction::prepare()
 	} else {
 		curs_set(1);
 	}
-}
-
-void FileBrowserFormAction::init()
-{
-	// In filebrowser, keyboard focus is at the input field, so user will be
-	// unable to use alphanumeric keys to confirm or quit the dialog (e.g. they
-	// can't quit with the default `q` bind).
-	KeyMap& keys = view.get_keymap();
-	keys.set_key(OP_OPEN, KeyCombination("ENTER"), id());
-	keys.set_key(OP_QUIT, KeyCombination("ESC"), id());
-
-	set_keymap_hints();
-
-	switch (variant) {
-	case Variant::FileSelection:
-		file_prompt_line.set_text(_("Filename: "));
-		break;
-	case Variant::DirectorySelection:
-		file_prompt_line.set_text(_("Directory: "));
-		break;
-	}
-
-	const auto save_path = cfg.get_configvalue_as_filepath("save-path");
-
-	LOG(Level::DEBUG, "view::filebrowser: save-path is '%s'", save_path);
-
-	const int status = ::chdir(save_path.to_locale_string().c_str());
-	LOG(Level::DEBUG, "view::filebrowser: chdir(%s) = %i", save_path, status);
-
-	std::string filenametext;
-	if (variant == Variant::FileSelection) {
-		filenametext = default_filename.display();
-	}
-
-	filename_input.set_value(filenametext);
-
-	// Set position to 0 and back to ensure that the text is visible
-	draw_form();
-	// TODO: #2326 use length by graphemes
-	// See: https://github.com/newsboat/newsboat/pull/2561#discussion_r1357376071
-	filename_input.set_position(filenametext.length());
 }
 
 std::vector<KeyMapHintEntry> FileBrowserFormAction::get_keymap_hint() const

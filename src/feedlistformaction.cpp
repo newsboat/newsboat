@@ -41,10 +41,7 @@ FeedListFormAction::FeedListFormAction(View& vv,
 	valid_cmds.push_back("goto");
 	std::sort(valid_cmds.begin(), valid_cmds.end());
 	register_format_styles();
-}
 
-void FeedListFormAction::init()
-{
 	recalculate_widget_dimensions();
 
 	if (v.get_ctrl().get_refresh_on_start()) {

@@ -141,8 +141,6 @@ int View::run()
 	formaction_stack.push_back(feedlist_form);
 	current_formaction = formaction_stack_size() - 1;
 
-	feedlist_form->init();
-
 	Stfl::reset();
 
 	curs_set(0);
@@ -241,7 +239,6 @@ void View::run_modal(std::shared_ptr<FormAction> f)
 		OP_PREVDIALOG,
 	};
 
-	f->init();
 	unsigned int stacksize = formaction_stack.size();
 
 	formaction_stack.push_back(f);
@@ -586,7 +583,6 @@ void View::view_dialogs()
 				*this, dialogs_str, cfg, rxman);
 		dialogs->set_parent_formaction(fa);
 		apply_colors(dialogs);
-		dialogs->init();
 		formaction_stack.push_back(dialogs);
 		current_formaction = formaction_stack_size() - 1;
 	}
@@ -599,7 +595,6 @@ void View::push_empty_formaction()
 	auto empty_view = std::make_shared<EmptyFormAction>(
 			*this, empty_str, cfg);
 	empty_view->set_parent_formaction(fa);
-	empty_view->init();
 	formaction_stack.push_back(empty_view);
 	current_formaction = formaction_stack_size() - 1;
 }
@@ -612,7 +607,6 @@ void View::push_help()
 			*this, help_str, cfg, fa->id());
 	apply_colors(helpview);
 	helpview->set_parent_formaction(fa);
-	helpview->init();
 	formaction_stack.push_back(helpview);
 	current_formaction = formaction_stack_size() - 1;
 }
@@ -624,7 +618,6 @@ void View::push_urlview(const Links& links,
 			*this, feed, urlview_str, cfg);
 	apply_colors(urlview);
 	urlview->set_parent_formaction(get_current_formaction());
-	urlview->init();
 	urlview->set_links(links);
 	formaction_stack.push_back(urlview);
 	current_formaction = formaction_stack_size() - 1;
@@ -633,9 +626,9 @@ void View::push_urlview(const Links& links,
 std::optional<Filepath> View::run_filebrowser(const Filepath& default_filename)
 {
 	auto filebrowser = std::make_shared<FileBrowserFormAction>(
-			*this, filebrowser_str, cfg, FileBrowserFormAction::Variant::FileSelection);
+			*this, filebrowser_str, cfg, FileBrowserFormAction::Variant::FileSelection,
+			default_filename);
 	apply_colors(filebrowser);
-	filebrowser->set_default_filename(default_filename);
 	filebrowser->set_parent_formaction(get_current_formaction());
 	run_modal(filebrowser);
 	return filebrowser->get_result();
@@ -658,8 +651,7 @@ std::string View::select_tag(const std::string& current_tag)
 		return "";
 	}
 	auto selecttag = std::make_shared<SelectFormAction>(
-			*this, selecttag_str, cfg);
-	selecttag->set_type(SelectFormAction::SelectionType::TAG);
+			*this, selecttag_str, cfg, SelectFormAction::SelectionType::TAG);
 	apply_colors(selecttag);
 	selecttag->set_parent_formaction(get_current_formaction());
 	selecttag->set_tags(tags);
@@ -671,8 +663,7 @@ std::string View::select_tag(const std::string& current_tag)
 std::string View::select_filter(const std::vector<FilterNameExprPair>& filters)
 {
 	auto selecttag = std::make_shared<SelectFormAction>(
-			*this, selecttag_str, cfg);
-	selecttag->set_type(SelectFormAction::SelectionType::FILTER);
+			*this, selecttag_str, cfg, SelectFormAction::SelectionType::FILTER);
 	apply_colors(selecttag);
 	selecttag->set_parent_formaction(get_current_formaction());
 	selecttag->set_filters(filters);

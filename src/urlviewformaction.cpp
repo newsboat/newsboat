@@ -26,6 +26,9 @@ UrlViewFormAction::UrlViewFormAction(View& vv,
 	, feed(feed)
 	, urls_list("urls", FormAction::f, cfg.get_configvalue_as_int("scrolloff"))
 {
+	recalculate_widget_dimensions();
+
+	set_keymap_hints();
 }
 
 bool UrlViewFormAction::process_operation(Operation op,
@@ -129,14 +132,6 @@ void UrlViewFormAction::prepare()
 
 		urls_list.invalidate_list_content(links.size(), render_line);
 	}
-}
-
-void UrlViewFormAction::init()
-{
-	recalculate_widget_dimensions();
-
-	do_redraw = true;
-	set_keymap_hints();
 }
 
 void UrlViewFormAction::update_heading()
