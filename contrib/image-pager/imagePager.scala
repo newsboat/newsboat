@@ -36,23 +36,22 @@ def imagePager(kittyString: String, newsboatArticle: String) = {
     if (!filteredImages.isEmpty) {
         kitty match {
             case true => {
-                //val cols = s"tput cols".!!
-                //val lines = s"tput lines".!!
-                //val dimensions = s"${cols}x${lines}@0x0".replaceAll("\n", "")
+                val cols = Seq("tput", "cols").!!.trim
+                val lines = Seq("tput", "lines").!!.trim
+                val dimensions = s"${cols}x${lines}@0x0"
 
                 // This code is mostly from @heussd's kitty-imager-pager.sh bash script
                 // for rendering images with kitty (pull request #1956 on newsboat)
                 val kittyImages = filteredImages
-                    .map(image => s"kitty +kitten icat --hold --scale-up --place \"$$dims\" $image")
+                    .map(image => Seq("kitty", "+kitten", "icat", "--hold", "--scale-up", "--place", dimensions, image))
                     .toSeq
 
                 (Seq(
-                    "dims=\"$(tput cols)x$(tput lines)@0x0\"",
-                    "clear",
-                    "kitty +kitten icat --clear",
-                ) ++ kittyImages :+ "clear").foreach(println)
+                    Seq("clear"),
+                    Seq("kitty", "+kitten", "icat", "--clear"),
+                ) ++ kittyImages :+ Seq("clear")).foreach(command => command.!)
             }
-            case false => s"feh ${filteredImages.mkString(" ")}".!!
+            case false => (Seq("feh") ++ filteredImages).!
         }
     }
 }
