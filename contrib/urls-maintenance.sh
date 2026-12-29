@@ -51,10 +51,14 @@ _replace () {
 	response=$(curl -A "$useragent" --connect-timeout "$timeout" --max-time "$timeout" --write-out "%{http_code}" --silent -D "$headers" --output "$rss" "$url2")
 	if [ "$response" = "200" ]; then
 		if grep -qiE "content-type: .*xml" "$headers"; then
-			#escape any & found in url, this is a special character in sed
-			url2=$( echo "$url2" | sed -e 's/[&\\/]/\\&/g' )
-			sed -i "s,^$url,$url2," "$u"
-			sqlite3 "$db" "update rss_feed set rssurl='$url2' where rssurl = '$url' ; update rss_item set feedurl='$url2' where feedurl='$url'"
+			# Quote each URL for its sed and SQL context.
+			url_pattern=$(printf '%s\n' "$url" | sed 's/[][\\.^$*,]/\\&/g')
+			url_replacement=$(printf '%s\n' "$url2" | sed 's/[\\&,]/\\&/g')
+			sed -i -e "s,^$url_pattern\([[:space:]]\),$url_replacement\1," \
+				-e "s,^$url_pattern$,$url_replacement," "$u"
+			sql_url=$(printf '%s\n' "$url" | sed "s/'/''/g")
+			sql_url2=$(printf '%s\n' "$url2" | sed "s/'/''/g")
+			sqlite3 "$db" "update rss_feed set rssurl='$sql_url2' where rssurl = '$sql_url' ; update rss_item set feedurl='$sql_url2' where feedurl='$sql_url'"
 		else
 			echo "            not replacing that feed url because feed reply is not recognised as rss content"
 		fi
