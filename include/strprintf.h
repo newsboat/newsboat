@@ -15,7 +15,7 @@ namespace strprintf {
 namespace detail {
 template<typename T, typename... Args>
 std::string fmt_impl(std::string_view format, const T& argument,
-	Args&& ... args);
+	const Args& ... args);
 }
 
 std::pair<std::string, std::string> split_format(
@@ -24,109 +24,111 @@ std::pair<std::string, std::string> split_format(
 std::string fmt(std::string_view format);
 
 template<typename... Args>
-std::string fmt(std::string_view format, const char* argument, Args&& ... args)
+std::string fmt(std::string_view format, const char* argument, const Args& ... args)
 {
-	return detail::fmt_impl(format, argument, std::forward<Args>(args)...);
+	return detail::fmt_impl(format, argument, args...);
 }
 
 template<typename... Args>
-std::string fmt(std::string_view format, const int32_t argument, Args&& ... args)
+std::string fmt(std::string_view format, const int32_t argument, const Args& ... args)
 {
-	return detail::fmt_impl(format, argument, std::forward<Args>(args)...);
+	return detail::fmt_impl(format, argument, args...);
 }
 
 template<typename... Args>
 std::string fmt(std::string_view format, const std::uint32_t argument,
-	Args&& ... args)
+	const Args& ... args)
 {
-	return detail::fmt_impl(format, argument, std::forward<Args>(args)...);
+	return detail::fmt_impl(format, argument, args...);
 }
 
 template<typename... Args>
-std::string fmt(std::string_view format, const int64_t argument, Args&& ... args)
+std::string fmt(std::string_view format, const int64_t argument, const Args& ... args)
 {
-	return detail::fmt_impl(format, argument, std::forward<Args>(args)...);
+	return detail::fmt_impl(format, argument, args...);
 }
 
 template<typename... Args>
 std::string fmt(std::string_view format, const uint64_t argument,
-	Args&& ... args)
+	const Args& ... args)
 {
-	return detail::fmt_impl(format, argument, std::forward<Args>(args)...);
+	return detail::fmt_impl(format, argument, args...);
 }
 
 #if defined(__APPLE__) || defined(__OpenBSD__)
 template<typename... Args>
 std::string fmt(std::string_view format, const std::size_t argument,
-	Args&& ... args)
+	const Args& ... args)
 {
-	return detail::fmt_impl(format, argument, std::forward<Args>(args)...);
+	return detail::fmt_impl(format, argument, args...);
 }
 #endif
 
 template<typename... Args>
-std::string fmt(std::string_view format, const void* argument, Args&& ... args)
+std::string fmt(std::string_view format, const void* argument, const Args& ... args)
 {
-	return detail::fmt_impl(format, argument, std::forward<Args>(args)...);
+	return detail::fmt_impl(format, argument, args...);
 }
 
 template<typename... Args>
 std::string fmt(std::string_view format, const std::nullptr_t argument,
-	Args&& ... args)
+	const Args& ... args)
 {
-	return detail::fmt_impl(format, argument, std::forward<Args>(args)...);
+	return detail::fmt_impl(format, argument, args...);
 }
 
 template<typename... Args>
-std::string fmt(std::string_view format, const float argument, Args&& ... args)
+std::string fmt(std::string_view format, const float argument, const Args& ... args)
 {
 	// Variadic functions (like snprintf) do not accept `float`, so let's
 	// convert that.
-	return detail::fmt_impl(format, static_cast<double>(argument),
-			std::forward<Args>(args)...);
+	return detail::fmt_impl(format, static_cast<double>(argument), args...);
 }
 
 template<typename... Args>
-std::string fmt(std::string_view format, const double argument, Args&& ... args)
+std::string fmt(std::string_view format, const double argument, const Args& ... args)
 {
-	return detail::fmt_impl(format, argument, std::forward<Args>(args)...);
+	return detail::fmt_impl(format, argument, args...);
 }
 
 template<typename... Args>
 std::string fmt(std::string_view format,
 	const std::string& argument,
-	Args&& ... args)
+	const Args& ... args)
 {
-	return fmt(format, argument.c_str(), std::forward<Args>(args)...);
+	return detail::fmt_impl(format, argument.c_str(), args...);
 }
 
 template<typename... Args>
 std::string fmt(std::string_view format,
 	std::string_view argument,
-	Args&& ... args)
+	const Args& ... args)
 {
-	return fmt(format, argument.data(), std::forward<Args>(args)...);
+	// The view can end before the next NUL in the underlying buffer.
+	const std::string copy(argument);
+	return detail::fmt_impl(format, copy.c_str(), args...);
 }
 
 template<typename... Args>
 std::string fmt(std::string_view format,
 	const std::string* argument,
-	Args&& ... args)
+	const Args& ... args)
 {
-	return fmt(format, argument->c_str(), std::forward<Args>(args)...);
+	return detail::fmt_impl(format, argument->c_str(), args...);
 }
 
 template<typename... Args>
 std::string fmt(std::string_view format,
 	const Filepath& argument,
-	Args&& ... args)
+	const Args& ... args)
 {
-	return fmt(format, argument.display(), std::forward<Args>(args)...);
+	const auto path = argument.display();
+	return detail::fmt_impl(format, path.c_str(), args...);
 }
 
 namespace detail {
 template<typename T, typename... Args>
-std::string fmt_impl(std::string_view format, const T& argument, Args&& ... args)
+std::string fmt_impl(std::string_view format, const T& argument, const Args& ... args)
 {
 	std::string local_format, remaining_format;
 	std::tie(local_format, remaining_format) = split_format(format);
@@ -153,7 +155,7 @@ std::string fmt_impl(std::string_view format, const T& argument, Args&& ... args
 		result = buf.data();
 	}
 
-	return result + fmt(remaining_format, std::forward<Args>(args)...);
+	return result + fmt(remaining_format, args...);
 }
 }
 };
