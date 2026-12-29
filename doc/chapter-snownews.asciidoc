@@ -41,6 +41,9 @@ and
 https://sourceforge.net/p/snownews/code/ci/9fb45e4cdf1cf9dea55b9af66c13a4c238809851/tree/docs/filters/[filters]
 might help, too.
 
+There is a snownews extension to help newsboat get around CDN protections that
+block non-browser clients called https://github.com/alrs/feedaround[feedaround].
+
 Newsboat comes with an example exec script which shows one way to generate an
 RSS channel. It also includes a way to see which exact arguments are passed to
 the script by Newsboat. This example can be found in the _doc/examples_
