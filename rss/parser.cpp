@@ -31,13 +31,17 @@ Parser::Parser(unsigned int timeout,
 	const std::string& proxy,
 	const std::string& proxy_auth,
 	long int proxy_type,
-	const bool ssl_verify)
+	const bool ssl_verify,
+	const bool ssl_verify_host,
+	const unsigned long proxy_auth_method)
 	: to(timeout)
 	, ua(user_agent)
 	, prx(proxy)
 	, prxauth(proxy_auth)
 	, prxtype(proxy_type)
 	, verify_ssl(ssl_verify)
+	, verify_ssl_host(ssl_verify_host)
+	, prxauthmethod(proxy_auth_method)
 	, doc(0)
 	, lm(0)
 {
@@ -55,7 +59,8 @@ nonstd::expected<Feed, Parser::Error> Parser::parse_url(const std::string& url,
 	time_t lastmodified,
 	const std::string& etag,
 	newsboat::RemoteApi* api,
-	const std::string& cookie_cache)
+	const std::string& cookie_cache,
+	const std::function<std::string(const std::string&)>& filter)
 {
 	CURLcode ret;
 	curl_slist* custom_headers{};
@@ -71,6 +76,7 @@ nonstd::expected<Feed, Parser::Error> Parser::parse_url(const std::string& url,
 	}
 	curl_easy_setopt(easyhandle.ptr(), CURLOPT_URL, url.c_str());
 	curl_easy_setopt(easyhandle.ptr(), CURLOPT_SSL_VERIFYPEER, verify_ssl);
+	curl_easy_setopt(easyhandle.ptr(), CURLOPT_SSL_VERIFYHOST, verify_ssl_host ? 2 : 0);
 	curl_easy_setopt(easyhandle.ptr(), CURLOPT_NOSIGNAL, 1);
 	curl_easy_setopt(easyhandle.ptr(), CURLOPT_FOLLOWLOCATION, 1);
 	curl_easy_setopt(easyhandle.ptr(), CURLOPT_MAXREDIRS, 10);
@@ -92,7 +98,7 @@ nonstd::expected<Feed, Parser::Error> Parser::parse_url(const std::string& url,
 	}
 
 	if (!prxauth.empty()) {
-		curl_easy_setopt(easyhandle.ptr(), CURLOPT_PROXYAUTH, CURLAUTH_ANY);
+		curl_easy_setopt(easyhandle.ptr(), CURLOPT_PROXYAUTH, prxauthmethod);
 		curl_easy_setopt(
 			easyhandle.ptr(), CURLOPT_PROXYUSERPWD, prxauth.c_str());
 	}
@@ -223,6 +229,10 @@ nonstd::expected<Feed, Parser::Error> Parser::parse_url(const std::string& url,
 		"Parser::parse_url: retrieved data for %s: %s",
 		url,
 		buf);
+
+	if (filter && !buf.empty()) {
+		return parse_buffer(filter(buf));
+	}
 
 	const std::vector<std::uint8_t> data(buf.begin(), buf.end());
 	const auto charset_xml_declaration = charencoding::charset_from_xml_declaration(data);

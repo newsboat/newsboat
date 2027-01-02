@@ -6,6 +6,7 @@
 #include "curlhandle.h"
 #include "rss/exception.h"
 #include "rssfeed.h"
+#include "rssignores.h"
 #include "strprintf.h"
 #include "test_helpers/httptestserver.h"
 #include "test_helpers/misc.h"
@@ -279,4 +280,131 @@ TEST_CASE("Feed retriever with exec: feed", "[FeedRetriever]")
 		REQUIRE(feed.items.size() == 1);
 		REQUIRE(feed.title == title_utf8);
 	}
+}
+
+TEST_CASE("Feed retriever with filter: feed", "[FeedRetriever]")
+{
+	auto feed_xml = test_helpers::read_binary_file("data/atom10_1.xml"_path);
+
+	ConfigContainer cfg;
+	auto rsscache = Cache::in_memory(cfg);
+	CurlHandle easyHandle;
+	RssIgnores ignores;
+	FeedRetriever feedRetriever(cfg, *rsscache, easyHandle, &ignores);
+
+	auto& testServer = test_helpers::HttpTestServer::get_instance();
+	const auto address = testServer.get_address();
+	const auto filter_url = strprintf::fmt("filter:cat:http://%s/feed", address);
+
+	const auto stored_etag = [&](const std::string& url) {
+		time_t t{};
+		std::string etag;
+		rsscache->fetch_lastmodified(url, t, etag);
+		return etag;
+	};
+
+	SECTION("Passes downloaded data through the filter") {
+		auto mockRegistration = testServer.add_endpoint("/feed", {}, 200, {
+			{"content-type", "text/xml"},
+		}, feed_xml);
+
+		const auto feed = feedRetriever.retrieve(
+				strprintf::fmt("filter:sed 's/test atom/filtered/':http://%s/feed", address));
+		REQUIRE(testServer.num_hits(mockRegistration) == 1);
+		REQUIRE(feed.title == "filtered");
+		REQUIRE(feed.items.size() == 3);
+	}
+
+	SECTION("Retries download if no data is received") {
+		auto mockRegistration = testServer.add_endpoint("/feed", {}, 200, {
+			{"content-type", "text/xml"},
+		}, {});
+		cfg.set_configvalue("download-retries", "3");
+
+		feedRetriever.retrieve(filter_url);
+		REQUIRE(testServer.num_hits(mockRegistration) == 3);
+	}
+
+	SECTION("Throws on HTTP error status codes") {
+		const auto http_status = GENERATE(as<std::uint16_t> {}, 404, 429, 500);
+		auto mockRegistration = testServer.add_endpoint("/feed", {}, http_status, {}, feed_xml);
+		cfg.set_configvalue("download-retries", "3");
+
+		REQUIRE_THROWS_AS(feedRetriever.retrieve(filter_url), rsspp::Exception);
+		REQUIRE(testServer.num_hits(mockRegistration) == 1);
+	}
+
+	SECTION("Stores the etag for the whole filter: URL") {
+		auto mockRegistration = testServer.add_endpoint("/feed", {}, 200, {
+			{"ETag", "some-etag"},
+		}, feed_xml);
+
+		feedRetriever.retrieve(filter_url);
+		REQUIRE(stored_etag(filter_url) == "some-etag");
+		REQUIRE(stored_etag(strprintf::fmt("http://%s/feed", address)) == "");
+	}
+
+	SECTION("Does not store the etag if the filter fails, so that it runs again next time") {
+		auto mockRegistration = testServer.add_endpoint("/feed", {}, 200, {
+			{"ETag", "some-etag"},
+		}, feed_xml);
+		const auto failing_url = strprintf::fmt("filter:cat /dev/null:http://%s/feed", address);
+
+		REQUIRE_THROWS_AS(feedRetriever.retrieve(failing_url), rsspp::Exception);
+		REQUIRE(testServer.num_hits(mockRegistration) == 1);
+		REQUIRE(stored_etag(failing_url) == "");
+	}
+
+	SECTION("Sends the stored etag, unless the feed is in always-download") {
+		rsscache->update_lastmodified(filter_url, {}, "some-etag");
+		auto mockRegistration = testServer.add_endpoint("/feed", {
+			{"If-None-Match", "some-etag"},
+		}, 304, {}, {});
+
+		REQUIRE_THROWS_AS(feedRetriever.retrieve(filter_url), rsspp::NotModifiedException);
+		REQUIRE(testServer.num_hits(mockRegistration) == 1);
+
+		ignores.handle_action("always-download", {filter_url});
+		REQUIRE_THROWS_AS(feedRetriever.retrieve(filter_url), rsspp::Exception);
+		REQUIRE(testServer.num_hits(mockRegistration) == 1);
+	}
+
+	SECTION("Runs the filter on every retrieval of a local file") {
+		test_helpers::TempFile feed_file;
+		std::ofstream file(feed_file.get_path().to_locale_string(), std::ios::binary);
+		file.write(reinterpret_cast<const char*>(feed_xml.data()), feed_xml.size());
+		file.close();
+		const auto file_url = strprintf::fmt("filter:cat:file://%s",
+				feed_file.get_path().to_locale_string());
+
+		REQUIRE(feedRetriever.retrieve(file_url).items.size() == 3);
+		REQUIRE(feedRetriever.retrieve(file_url).items.size() == 3);
+	}
+}
+
+TEST_CASE("Feed retriever uses proxy-auth-method", "[FeedRetriever]")
+{
+	auto feed_xml = test_helpers::read_binary_file("data/atom10_1.xml"_path);
+	const std::string url = GENERATE("http://example.invalid/feed",
+			"filter:cat:http://example.invalid/feed");
+
+	auto& testServer = test_helpers::HttpTestServer::get_instance();
+
+	ConfigContainer cfg;
+	cfg.set_configvalue("use-proxy", "yes");
+	cfg.set_configvalue("proxy", testServer.get_address());
+	cfg.set_configvalue("proxy-auth", "user:password");
+	cfg.set_configvalue("proxy-auth-method", "basic");
+	auto rsscache = Cache::in_memory(cfg);
+	CurlHandle easyHandle;
+	FeedRetriever feedRetriever(cfg, *rsscache, easyHandle);
+
+	auto mockRegistration = testServer.add_endpoint("/feed", {
+		{"Proxy-Authorization", "Basic dXNlcjpwYXNzd29yZA=="},
+	}, 200, {
+		{"content-type", "text/xml"},
+	}, feed_xml);
+
+	REQUIRE(feedRetriever.retrieve(url).items.size() == 3);
+	REQUIRE(testServer.num_hits(mockRegistration) == 1);
 }

@@ -66,12 +66,13 @@ rsspp::Feed FeedRetriever::retrieve(const std::string& uri)
 	} else if (urls_source == "freshrss") {
 		return fetch_freshrss(uri);
 	} else if (utils::is_http_url(uri)) {
-		return download_http(uri);
+		return download_http(uri, uri);
 	} else if (utils::is_exec_url(uri)) {
 		return get_execplugin(uri.substr(5, uri.length() - 5));
 	} else if (utils::is_filter_url(uri)) {
 		const auto parts = utils::extract_filter(uri);
-		return download_filterplugin(std::string(parts.script_name), std::string(parts.url));
+		return download_filterplugin(uri, std::string(parts.script_name),
+				std::string(parts.url));
 	} else if (utils::is_query_url(uri)) {
 		return {};
 	} else if (utils::is_file_url(uri)) {
@@ -166,17 +167,21 @@ rsspp::Feed FeedRetriever::fetch_freshrss(const std::string& feed_id)
 	return f;
 }
 
-rsspp::Feed FeedRetriever::download_http(const std::string& uri)
+rsspp::Feed FeedRetriever::download_http(const std::string& feed_url,
+	const std::string& uri,
+	const std::function<std::string(const std::string&)>& filter)
 {
 	rsspp::Feed f;
 	const unsigned int retrycount = cfg.get_configvalue_as_int("download-retries");
 	std::string proxy;
 	std::string proxy_auth;
+	std::string proxy_auth_method;
 	std::string proxy_type;
 
 	if (cfg.get_configvalue_as_bool("use-proxy") == true) {
 		proxy = cfg.get_configvalue("proxy");
 		proxy_auth = cfg.get_configvalue("proxy-auth");
+		proxy_auth_method = cfg.get_configvalue("proxy-auth-method");
 		proxy_type = cfg.get_configvalue("proxy-type");
 	}
 
@@ -193,11 +198,15 @@ rsspp::Feed FeedRetriever::download_http(const std::string& uri)
 			proxy_auth,
 			utils::get_proxy_type(proxy_type),
 			cfg.get_configvalue_as_bool(
-				"ssl-verifypeer"));
+				"ssl-verifypeer"),
+			cfg.get_configvalue_as_bool(
+				"ssl-verifyhost"),
+			utils::get_auth_method(proxy_auth_method));
 		time_t lm = 0;
 		std::string etag;
-		if (!ign || !ign->matches_lastmodified(uri)) {
-			ch.fetch_lastmodified(uri, lm, etag);
+		// Filters can also read e.g. file:// URLs, which never result in HTTP 304
+		if (utils::is_http_url(uri) && (!ign || !ign->matches_lastmodified(feed_url))) {
+			ch.fetch_lastmodified(feed_url, lm, etag);
 		}
 		const auto result = p.parse_url(
 				uri,
@@ -205,7 +214,8 @@ rsspp::Feed FeedRetriever::download_http(const std::string& uri)
 				lm,
 				etag,
 				api,
-				cfg.get_configvalue_as_filepath("cookie-cache").to_locale_string());
+				cfg.get_configvalue_as_filepath("cookie-cache").to_locale_string(),
+				filter);
 
 		auto store_lm_etag = [&]() {
 			LOG(Level::DEBUG,
@@ -234,7 +244,7 @@ rsspp::Feed FeedRetriever::download_http(const std::string& uri)
 					"new %s",
 					etag,
 					p.get_etag());
-				ch.update_lastmodified(uri,
+				ch.update_lastmodified(feed_url,
 					(p.get_last_modified() != lm) ? p.get_last_modified() : 0,
 					(etag != p.get_etag()) ? p.get_etag() : "");
 			}
@@ -275,23 +285,24 @@ rsspp::Feed FeedRetriever::get_execplugin(const std::string& plugin)
 	return f;
 }
 
-rsspp::Feed FeedRetriever::download_filterplugin(const std::string& filter,
+rsspp::Feed FeedRetriever::download_filterplugin(const std::string& feed_url,
+	const std::string& filter,
 	const std::string& uri)
 {
-	std::string buf = utils::retrieve_url(uri, cfg);
-
-	const char* argv[4] = {"/bin/sh",
-			"-c",
-			filter.c_str(),
-			nullptr
-		};
-	const std::string result = utils::run_program(argv, buf);
-	LOG(Level::DEBUG,
-		"FeedRetriever::download_filterplugin: output of `%s' is: %s",
-		filter,
-		result);
-	rsspp::Parser p;
-	const rsspp::Feed f = p.parse_buffer(result);
+	auto run_filter = [&](const std::string& data) {
+		const char* argv[4] = {"/bin/sh",
+				"-c",
+				filter.c_str(),
+				nullptr
+			};
+		const std::string result = utils::run_program(argv, data);
+		LOG(Level::DEBUG,
+			"FeedRetriever::download_filterplugin: output of `%s' is: %s",
+			filter,
+			result);
+		return result;
+	};
+	const rsspp::Feed f = download_http(feed_url, uri, run_filter);
 	LOG(Level::DEBUG,
 		"FeedRetriever::download_filterplugin: filterplugin %s, valid = %s",
 		filter,
