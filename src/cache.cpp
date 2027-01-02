@@ -107,18 +107,21 @@ static int rssfeed_callback(void* myfeed, int argc, char** argv,
 	auto feed = static_cast<RssFeed*>(myfeed);
 	// normaly, this shouldn't happen, but we keep the assert()s here
 	// nevertheless
-	assert(argc == 3);
+	assert(argc == 4);
 	assert(argv[0] != nullptr);
 	assert(argv[1] != nullptr);
 	assert(argv[2] != nullptr);
 	feed->set_title(argv[0]);
 	feed->set_link(argv[1]);
 	feed->set_rtl(strcmp(argv[2], "1") == 0);
+	feed->set_description(argv[3] ? argv[3] : "");
 	LOG(Level::INFO,
-		"rssfeed_callback: title = %s link = %s is_rtl = %s",
+		"rssfeed_callback: title = %s link = %s is_rtl = %s "
+		"description = %s",
 		argv[0],
 		argv[1],
-		argv[2]);
+		argv[2],
+		argv[3] ? argv[3] : "");
 	return 0;
 }
 
@@ -395,6 +398,11 @@ static const schema_patches schemaPatches{
 			"ALTER TABLE rss_item ADD COLUMN enclosure_description_mime_type VARCHAR(128) NOT NULL DEFAULT \"\";",
 		}
 	},
+	{	{2, 46},
+		{
+			"ALTER TABLE rss_feed ADD COLUMN description VARCHAR(1024) NOT NULL DEFAULT \"\";",
+		}
+	},
 
 	// Note: schema changes should use the version number of the release that introduced them.
 };
@@ -534,21 +542,24 @@ void Cache::externalize_rssfeed(RssFeed& feed,
 	if (count > 0) {
 		const std::string updatequery = prepare_query(
 				"UPDATE rss_feed "
-				"SET title = '%q', url = '%q', is_rtl = %u "
+				"SET title = '%q', url = '%q', is_rtl = %u, "
+				"description = '%q' "
 				"WHERE rssurl = '%q';",
 				feed.title_raw(),
 				feed.link(),
 				feed.is_rtl() ? 1 : 0,
+				feed.description(),
 				feed.rssurl());
 		run_sql(updatequery);
 	} else {
 		const std::string insertquery = prepare_query(
-				"INSERT INTO rss_feed (rssurl, url, title, is_rtl) "
-				"VALUES ( '%q', '%q', '%q', %u );",
+				"INSERT INTO rss_feed (rssurl, url, title, is_rtl, description) "
+				"VALUES ( '%q', '%q', '%q', %u, '%q' );",
 				feed.rssurl(),
 				feed.link(),
 				feed.title_raw(),
-				feed.is_rtl() ? 1 : 0);
+				feed.is_rtl() ? 1 : 0,
+				feed.description());
 		run_sql(insertquery);
 	}
 
@@ -618,7 +629,7 @@ std::shared_ptr<RssFeed> Cache::internalize_rssfeed(std::string rssurl,
 
 	/* then we first read the feed from the database */
 	query = prepare_query(
-			"SELECT title, url, is_rtl FROM rss_feed WHERE rssurl = '%q';",
+			"SELECT title, url, is_rtl, description FROM rss_feed WHERE rssurl = '%q';",
 			rssurl);
 	run_sql(query, rssfeed_callback, feed.get());
 

@@ -6,6 +6,10 @@ Lists below only mention user-visible changes, but the full list of contributors
 for this release also includes TK
 
 ### Added
+- Feed description (RSS `<description>` or Atom `<subtitle>`) is now stored in
+    the cache and can be displayed in the feed list with `%d` in
+    `feedlist-format` and in the article list title with `%d` in
+    `articlelist-title-format` (#3342)
 ### Changed
 - Bumped minimum supported Rust version to 1.97.0
 ### Deprecated

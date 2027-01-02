@@ -891,3 +891,30 @@ TEST_CASE_METHOD(CliArgsParserTest,
 		REQUIRE(item3->unread());
 	}
 }
+
+TEST_CASE_METHOD(CliArgsParserTest,
+	"articlelist-title-format %d expands to feed description (Atom subtitle)",
+	"[ItemListFormAction][issue3342]")
+{
+	auto rsscache = Cache::in_memory(c.get_config());
+	FilterContainer filters;
+	RegexManager rxman;
+
+	std::shared_ptr<RssFeed> feed = std::make_shared<RssFeed>(rsscache.get(), "");
+	feed->set_title("Example Feed");
+	feed->set_description("A subtitle.");
+
+	c.set_view(&v);
+
+	struct TestableItemListFormAction : public ItemListFormAction {
+		using ItemListFormAction::ItemListFormAction;
+		using ItemListFormAction::setup_head_formatter;
+	};
+
+	TestableItemListFormAction itemlist(v, itemlist_str, rsscache.get(), filters,
+		c.get_config(), rxman);
+	itemlist.set_feed(feed);
+
+	auto fmt = itemlist.setup_head_formatter(feed->title(), 0, 0, feed->rssurl());
+	REQUIRE(fmt.do_format("%d", 80) == "A subtitle.");
+}
